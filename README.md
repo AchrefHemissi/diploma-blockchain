@@ -164,7 +164,7 @@ Each node represents a different organization and has a different **type**. We s
 
 | Level | 🎓 University | 🏛️ Ministry | 🔎 Verifier (public) |
 |---|---|---|---|
-| **Network: PoW** | Miner | Miner | Miner (mining needs no unlocked key) |
+| **Network: PoW** | Miner | Miner | **Non-mining node**: receives and checks every block |
 | **Network: Clique** | **Signer** | **Signer** ("independent witness") | **Non-signer**: reads and checks every block |
 | **Contract: issue / revoke** | `ISSUER_ROLE` | — | — |
 | **Contract: governance** | — | `DEFAULT_ADMIN_ROLE` (**deployer**): grants/revokes `ISSUER_ROLE` | — |
@@ -220,12 +220,15 @@ docker compose up -d
 
 **PoW notes**
 - The first start takes about 40 s: each miner builds its Ethash DAG before the first block.
-- The Verifier node does **not** mine (deviation from the table in §4.1, decided by M1): it only receives and checks blocks.
+- The Verifier node does **not** mine, in both networks: it only receives and checks blocks.
 - PoW mining needs no key on the node, so the signer keys are **not** imported; the University and Ministry nodes only use the signer *addresses* as reward accounts.
-- Geth 1.11 ignores `static-nodes.json`. `connect-peers.sh` also writes `config.toml` (`P2P.StaticNodes`), which is what reconnects the peers after a restart. After `init.sh --force` the node identities change: rerun `connect-peers.sh` and commit both files.
-- `genesis.json`: chainId 42, difficulty `0x20000`, gas limit 30M, forks up to London (no Shanghai, so no `PUSH0`), 1000 ETH pre-funded to `ministry-admin` and `university-issuer`.
+- **Fixed node identities:** each node uses a committed key from `network/pow/nodekeys/` (`--nodekey`), so the `enode` URLs are the same on every machine. These keys only identify a node to its peers: they cannot sign or spend, so committing them is safe. A fresh clone connects with no extra step.
+- Geth 1.11 ignores `static-nodes.json`; `config.toml` (`P2P.StaticNodes`) is what reconnects the peers after a restart. `static-nodes.json` is kept as a readable list. `connect-peers.sh` only calls `admin.addPeer` (useful right after the first start).
+- `genesis.json`: chainId 42, difficulty `0x20000`, gas limit 30M, forks up to London (no Shanghai, so no `PUSH0`), 1000 ETH pre-funded to `ministry-admin`, `university-issuer` and `outsider` (the outsider needs gas to send test traffic and to show a rejected issuance).
 
 ### 4.4 Check connectivity and sync (evidence)
+
+For the PoW network, `network/pow/scripts/snapshot.sh` queries the 3 nodes at the same instant and prints peers, syncing, latest block number and hash. It retries until the three agree. Put its output in a screenshot.
 
 On **each** node:
 
