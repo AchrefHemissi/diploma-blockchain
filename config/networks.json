@@ -1,0 +1,19 @@
+{
+  "pow": {
+    "chainId": 42,
+    "university": "http://127.0.0.1:8042",
+    "ministry": "http://127.0.0.1:8043",
+    "verifierFilter": "http://127.0.0.1:8080"
+  },
+  "clique": {
+    "chainId": 43,
+    "university": "http://127.0.0.1:9042",
+    "ministry": "http://127.0.0.1:9043",
+    "verifierFilter": "http://127.0.0.1:9080"
+  },
+  "testnet": {
+    "chainId": null,
+    "rpcFromEnv": "TESTNET_RPC_URL",
+    "verifierFilter": "http://127.0.0.1:7080"
+  }
+}
