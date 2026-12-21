@@ -23,9 +23,31 @@ function loadKey(name, keysDir) {
   }
 }
 
-/** @param {string[]} names key folder names; returns private keys found (possibly []) */
+/**
+ * All-or-nothing: returns the private keys in the SAME order as `names`, or [] if any is
+ * missing. Never skips one silently, so positions in getSigners() cannot shift.
+ */
 function loadKeys(names, keysDir) {
-  return names.map((n) => loadKey(n, keysDir)).filter(Boolean);
+  const keys = names.map((n) => loadKey(n, keysDir));
+  if (keys.some((k) => !k)) {
+    if (keys.some(Boolean)) {
+      const missing = names.filter((_, i) => !keys[i]);
+      console.warn(`[load-keys] missing keys (${missing.join(", ")}): network accounts left empty`);
+    }
+    return [];
+  }
+  return keys;
 }
 
-module.exports = { loadKey, loadKeys };
+/**
+ * Pick an account BY NAME instead of by position. Throws a clear error if the key is missing.
+ * @param {string} name e.g. "ministry-admin"
+ * @param {import("ethers").Provider} [provider] e.g. hre.ethers.provider
+ */
+function getWallet(name, provider, keysDir) {
+  const pk = loadKey(name, keysDir);
+  if (!pk) throw new Error(`Key "${name}" not found or unreadable in KEYS_DIR (${process.env.KEYS_DIR || "./keys"})`);
+  return new Wallet(pk, provider);
+}
+
+module.exports = { loadKey, loadKeys, getWallet };
