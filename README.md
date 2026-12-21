@@ -150,6 +150,8 @@ npm test
 
 `scripts/create-accounts.sh` creates 5 accounts (`university-signer`, `ministry-signer`, `university-issuer`, `ministry-admin`, `outsider`) with the Geth 1.11.6 image. Each gets a random password in `keys/<name>/password.txt`. It refuses to overwrite existing accounts unless run with `--force`. **Never commit `keys/` or `.env`.** Compile, tests and the `hardhat`/`localhost` networks work without any keys.
 
+**Sharing keys (one person creates, the other receives).** Only the machine that ran `accounts:create` has `keys/`. Send the folder to your teammate as an encrypted zip or through a password manager, **never through Git**. The teammate must **not** run the script (it would create different accounts that no longer match `config/accounts.json`). Scripts should pick accounts by name with `getWallet("ministry-admin", provider)` from `config/load-keys.js`, not by position. On `pow`/`clique`/`testnet`, `getSigners()` order is admin, issuer, outsider (admin, issuer on testnet); if any key is missing the list is empty. `--network testnet` stops with an error if `TESTNET_RPC_URL` is unset.
+
 Shared interfaces fixed on Day 0: `contracts/ICertificateRegistry.sol`, `samples/proofs/example.json`, `deployments/example.json`, `config/networks.json`, `config/accounts.json`. `scripts/make-example-proof.js` regenerates the example proof.
 
 ---
