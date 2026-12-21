@@ -200,21 +200,30 @@ P2P traffic stays inside each Docker network (static IPs), so no P2P port needs 
 
 **RPC namespaces:** `--http.api eth,net,web3` on every node. `admin`, `personal`, `miner` and `clique` are used **only** from the local console (`docker exec … geth attach`), never over HTTP.
 
-### 4.3 Run it *(planned)*
+### 4.3 Run it
 
 ```bash
-# PoW
+# PoW (built)
 cd network/pow
-./scripts/init.sh            # geth init genesis.json for the 3 datadirs
-docker compose up -d
-./scripts/connect-peers.sh   # admin.addPeer (or static-nodes.json)
+./scripts/init.sh            # geth init genesis.json for the 3 datadirs (--force wipes the chain)
+./scripts/start.sh           # docker compose up -d; miner rewards go to the signer addresses
+./scripts/connect-peers.sh   # writes static-nodes.json + config.toml, then admin.addPeer
+./scripts/stop.sh            # stops the nodes, keeps the chain data
+# Console on a node: docker exec pow-university geth attach /data/geth.ipc
 
-# Clique
+# Clique (planned)
 cd network/clique
 ./scripts/init.sh
 docker compose up -d
 ./scripts/connect-peers.sh
 ```
+
+**PoW notes**
+- The first start takes about 40 s: each miner builds its Ethash DAG before the first block.
+- The Verifier node does **not** mine (deviation from the table in §4.1, decided by M1): it only receives and checks blocks.
+- PoW mining needs no key on the node, so the signer keys are **not** imported; the University and Ministry nodes only use the signer *addresses* as reward accounts.
+- Geth 1.11 ignores `static-nodes.json`. `connect-peers.sh` also writes `config.toml` (`P2P.StaticNodes`), which is what reconnects the peers after a restart. After `init.sh --force` the node identities change: rerun `connect-peers.sh` and commit both files.
+- `genesis.json`: chainId 42, difficulty `0x20000`, gas limit 30M, forks up to London (no Shanghai, so no `PUSH0`), 1000 ETH pre-funded to `ministry-admin` and `university-issuer`.
 
 ### 4.4 Check connectivity and sync (evidence)
 
