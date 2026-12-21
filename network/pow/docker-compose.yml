@@ -1,0 +1,65 @@
+# Variant A, PoW network (chainId / networkid 42). Geth 1.11.6.
+# Start through scripts/start.sh, which exports the variables used below.
+name: pow
+
+x-geth: &geth
+  image: ethereum/client-go:v1.11.6
+  restart: unless-stopped
+  user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"   # data files belong to you, not root
+  environment:
+    HOME: /tmp                                    # geth attach needs a writable home
+
+networks:
+  pow-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.25.0.0/24          # static IPs keep the enode URLs stable
+
+services:
+  university:
+    <<: *geth
+    container_name: pow-university
+    networks:
+      pow-net:
+        ipv4_address: 172.25.0.11
+    ports:
+      - "127.0.0.1:8042:8545"            # host scripts only
+    volumes:
+      - ./data/university:/data
+    command: >
+      --datadir /data --networkid 42 --nodiscover --syncmode full
+      --http --http.addr 0.0.0.0 --http.port 8545 --http.api eth,net,web3
+      --http.vhosts * --verbosity 3
+      --mine --miner.threads 1 --miner.etherbase ${UNIVERSITY_SIGNER:?run scripts/start.sh}
+
+  ministry:
+    <<: *geth
+    container_name: pow-ministry
+    networks:
+      pow-net:
+        ipv4_address: 172.25.0.12
+    ports:
+      - "127.0.0.1:8043:8545"            # host scripts only
+    volumes:
+      - ./data/ministry:/data
+    command: >
+      --datadir /data --networkid 42 --nodiscover --syncmode full
+      --http --http.addr 0.0.0.0 --http.port 8545 --http.api eth,net,web3
+      --http.vhosts * --verbosity 3
+      --mine --miner.threads 1 --miner.etherbase ${MINISTRY_SIGNER:?run scripts/start.sh}
+
+  verifier:
+    <<: *geth
+    container_name: pow-verifier
+    networks:
+      pow-net:
+        ipv4_address: 172.25.0.13
+    # No published port: reached only through the RPC filter (A1 Step 4).
+    # Read-only node: does not mine (deviation from the README table, decided by M1).
+    volumes:
+      - ./data/verifier:/data
+    command: >
+      --datadir /data --networkid 42 --nodiscover --syncmode full
+      --http --http.addr 0.0.0.0 --http.port 8545 --http.api eth,net,web3
+      --http.vhosts * --verbosity 3
