@@ -27,8 +27,9 @@ services:
       - "127.0.0.1:8042:8545"            # host scripts only
     volumes:
       - ./data/university:/data
+      - ./config.toml:/config.toml:ro        # StaticNodes: reconnects peers after a restart
     command: >
-      --datadir /data --networkid 42 --nodiscover --syncmode full
+      --config /config.toml --datadir /data --networkid 42 --nodiscover --syncmode full
       --http --http.addr 0.0.0.0 --http.port 8545 --http.api eth,net,web3
       --http.vhosts * --verbosity 3
       --mine --miner.threads 1 --miner.etherbase ${UNIVERSITY_SIGNER:?run scripts/start.sh}
@@ -43,8 +44,9 @@ services:
       - "127.0.0.1:8043:8545"            # host scripts only
     volumes:
       - ./data/ministry:/data
+      - ./config.toml:/config.toml:ro        # StaticNodes: reconnects peers after a restart
     command: >
-      --datadir /data --networkid 42 --nodiscover --syncmode full
+      --config /config.toml --datadir /data --networkid 42 --nodiscover --syncmode full
       --http --http.addr 0.0.0.0 --http.port 8545 --http.api eth,net,web3
       --http.vhosts * --verbosity 3
       --mine --miner.threads 1 --miner.etherbase ${MINISTRY_SIGNER:?run scripts/start.sh}
@@ -59,7 +61,8 @@ services:
     # Read-only node: does not mine (deviation from the README table, decided by M1).
     volumes:
       - ./data/verifier:/data
+      - ./config.toml:/config.toml:ro        # StaticNodes: reconnects peers after a restart
     command: >
-      --datadir /data --networkid 42 --nodiscover --syncmode full
+      --config /config.toml --datadir /data --networkid 42 --nodiscover --syncmode full
       --http --http.addr 0.0.0.0 --http.port 8545 --http.api eth,net,web3
       --http.vhosts * --verbosity 3
