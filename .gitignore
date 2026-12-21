@@ -1,0 +1,11 @@
+node_modules/
+.env
+keys/
+network/**/data/
+**/keystore/
+**/password*.txt
+artifacts/
+cache/
+coverage/
+typechain-types/
+*.log
