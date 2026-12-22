@@ -18,9 +18,12 @@ networks:
 
 # Signers only (University, Ministry): the signer key is unlocked on the node so it can seal blocks.
 # --allow-insecure-unlock is required because Geth refuses to unlock an account while the HTTP
-# server is enabled, unless this flag is given. It is acceptable here because the RPC is published
-# only on 127.0.0.1 (host scripts) and the personal API is NOT exposed (--http.api eth,net,web3),
-# so nobody can use the unlocked key over HTTP. The signer key holds no contract role.
+# server is enabled, unless this flag is given. Note that the eth API can still use the unlocked
+# key (eth_sendTransaction, eth_sign): anything that reaches this RPC can make the node sign.
+# This is acceptable here because the RPC is bound to 127.0.0.1 (host only, plus clique-net), the
+# signer accounts are unfunded in genesis (no gas, so transactions fail) and hold no contract role,
+# eth_sign adds a fixed prefix so it cannot forge a block seal, and the RPC filter only ever
+# points to the Verifier, never to a signer node.
 services:
   university:
     <<: *geth
