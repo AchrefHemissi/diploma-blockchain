@@ -1,0 +1,85 @@
+# Variant A, Clique (PoA) network (chainId / networkid 43). Geth 1.11.6.
+# Start through scripts/start.sh, which exports the variables used below.
+name: clique
+
+x-geth: &geth
+  image: ethereum/client-go:v1.11.6
+  restart: unless-stopped
+  user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"   # data files belong to you, not root
+  environment:
+    HOME: /tmp                                    # geth attach needs a writable home
+
+networks:
+  clique-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.26.0.0/24          # static IPs keep the enode URLs stable
+
+# Signers only (University, Ministry): the signer key is unlocked on the node so it can seal blocks.
+# --allow-insecure-unlock is required because Geth refuses to unlock an account while the HTTP
+# server is enabled, unless this flag is given. Note that the eth API can still use the unlocked
+# key (eth_sendTransaction, eth_sign): anything that reaches this RPC can make the node sign.
+# This is acceptable here because the RPC is bound to 127.0.0.1 (host only, plus clique-net), the
+# signer accounts are unfunded in genesis (no gas, so transactions fail) and hold no contract role,
+# eth_sign adds a fixed prefix so it cannot forge a block seal, and the RPC filter only ever
+# points to the Verifier, never to a signer node.
+services:
+  university:
+    <<: *geth
+    container_name: clique-university
+    networks:
+      clique-net:
+        ipv4_address: 172.26.0.11
+    ports:
+      - "127.0.0.1:9042:8545"            # host scripts only
+    volumes:
+      - ./data/university:/data
+      - ./nodekeys/university.key:/nodekey:ro            # fixed node identity: same enode on every machine
+      - ./config.toml:/config.toml:ro        # StaticNodes: reconnects peers after a restart
+      - ../../keys/university-signer:/signer:ro  # signer keystore + password.txt (never committed)
+    command: >
+      --config /config.toml --nodekey /nodekey --datadir /data --networkid 43 --nodiscover --syncmode full
+      --http --http.addr 0.0.0.0 --http.port 8545 --http.api eth,net,web3
+      --http.vhosts * --verbosity 3
+      --mine --miner.etherbase ${UNIVERSITY_SIGNER:?run scripts/start.sh}
+      --unlock ${UNIVERSITY_SIGNER} --keystore /signer --password /signer/password.txt
+      --allow-insecure-unlock
+
+  ministry:
+    <<: *geth
+    container_name: clique-ministry
+    networks:
+      clique-net:
+        ipv4_address: 172.26.0.12
+    ports:
+      - "127.0.0.1:9043:8545"            # host scripts only
+    volumes:
+      - ./data/ministry:/data
+      - ./nodekeys/ministry.key:/nodekey:ro            # fixed node identity: same enode on every machine
+      - ./config.toml:/config.toml:ro        # StaticNodes: reconnects peers after a restart
+      - ../../keys/ministry-signer:/signer:ro  # signer keystore + password.txt (never committed)
+    command: >
+      --config /config.toml --nodekey /nodekey --datadir /data --networkid 43 --nodiscover --syncmode full
+      --http --http.addr 0.0.0.0 --http.port 8545 --http.api eth,net,web3
+      --http.vhosts * --verbosity 3
+      --mine --miner.etherbase ${MINISTRY_SIGNER:?run scripts/start.sh}
+      --unlock ${MINISTRY_SIGNER} --keystore /signer --password /signer/password.txt
+      --allow-insecure-unlock
+
+  verifier:
+    <<: *geth
+    container_name: clique-verifier
+    networks:
+      clique-net:
+        ipv4_address: 172.26.0.13
+    # No published port: reached only through the RPC filter (A1 Step 4).
+    # Read-only node: does not sign. No key mounted, no unlocked account.
+    volumes:
+      - ./data/verifier:/data
+      - ./nodekeys/verifier.key:/nodekey:ro            # fixed node identity: same enode on every machine
+      - ./config.toml:/config.toml:ro        # StaticNodes: reconnects peers after a restart
+    command: >
+      --config /config.toml --nodekey /nodekey --datadir /data --networkid 43 --nodiscover --syncmode full
+      --http --http.addr 0.0.0.0 --http.port 8545 --http.api eth,net,web3
+      --http.vhosts * --verbosity 3
