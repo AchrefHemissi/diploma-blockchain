@@ -1,7 +1,9 @@
 // Block-time statistics of a running network.
-// Usage: node experiments/consensus/block-time.js <pow|clique> [blocks=100] [--wall=SECONDS]
+// Usage: node experiments/consensus/block-time.js <pow|clique> [blocks=100] [--wall=SECONDS] [--run=N] [--note=TEXT] [--from-block=H]
 // Two metrics:
 //   1. timestamp gaps of the last N blocks (what the chain says; 1 s resolution, set by the block producer);
+//      --from-block=H: never use blocks before H, even if fewer than N blocks remain (at least 10 are needed).
+//      A chain that was stopped and restarted has one huge timestamp gap; run-all.sh passes the head of the run.
 //   2. wall-clock block time: the head block number is read, the script waits SECONDS (default 30), reads it
 //      again, and divides the elapsed real time by the number of new blocks. It also prints how far the latest
 //      block timestamp is from this machine's clock (positive = timestamp ahead of real time).
@@ -17,6 +19,9 @@ async function main() {
   const args = process.argv.slice(2);
   const wallArg = args.find((a) => a.startsWith("--wall="));
   const wallSecs = wallArg ? Number(wallArg.slice(7)) : 30;
+  const run = (args.find((a) => a.startsWith("--run=")) || "").slice(6);
+  const note = (args.find((a) => a.startsWith("--note=")) || "").slice(7).replace(/,/g, ";");
+  const fromBlock = Number((args.find((a) => a.startsWith("--from-block=")) || "=0").split("=")[1]);
   const [net, nArg] = args.filter((a) => !a.startsWith("--"));
   if (!cfg[net] || !cfg[net].university || !cfg[net].chainId) {
     console.error("Usage: node block-time.js <pow|clique> [blocks=100]");
@@ -39,9 +44,11 @@ async function main() {
   const wallBT = wallBlocks > 0 ? wallElapsed / wallBlocks : NaN;
 
   const head = await provider.getBlockNumber();
-  const first = head - N;
-  if (first < 1) {
-    console.error(`Not enough blocks yet: head is ${head}, need at least ${N + 1} (block 0 is excluded). Wait and retry.`);
+  const minFirst = Math.max(1, fromBlock);
+  const first = fromBlock ? Math.max(head - N, minFirst) : head - N;
+  const needed = fromBlock ? 10 : N;
+  if (first < minFirst || head - first < needed) {
+    console.error(`Not enough blocks yet: head is ${head}, window starts at ${Math.max(first, minFirst)}, need at least ${needed + 1} blocks (block 0 is excluded${fromBlock ? ", blocks before --from-block ignored" : ""}). Wait and retry.`);
     process.exit(1);
   }
   const blocks = [];
@@ -62,8 +69,8 @@ async function main() {
 
   const csv = path.join(__dirname, "results", "block-time.csv");
   fs.mkdirSync(path.dirname(csv), { recursive: true });
-  if (!fs.existsSync(csv)) fs.writeFileSync(csv, "utc_time,network,first_block,last_block,gaps,mean_s,std_s,min_s,max_s,difficulty_start,difficulty_end,wall_seconds,wall_blocks,wall_block_time_s,latest_ts_minus_clock_s\n");
-  fs.appendFileSync(csv, [new Date().toISOString(), net, first, head, gaps.length, mean.toFixed(3), std.toFixed(3), min, max, d0, d1, wallElapsed.toFixed(1), wallBlocks, wallBT.toFixed(3), skew.toFixed(1)].join(",") + "\n");
+  if (!fs.existsSync(csv)) fs.writeFileSync(csv, "utc_time,network,first_block,last_block,gaps,mean_s,std_s,min_s,max_s,difficulty_start,difficulty_end,wall_seconds,wall_blocks,wall_block_time_s,latest_ts_minus_clock_s,run,note\n");
+  fs.appendFileSync(csv, [new Date().toISOString(), net, first, head, gaps.length, mean.toFixed(3), std.toFixed(3), min, max, d0, d1, wallElapsed.toFixed(1), wallBlocks, wallBT.toFixed(3), skew.toFixed(1), run, note].join(",") + "\n");
   provider.destroy();
 }
 main().catch((e) => { console.error("error:", e.shortMessage || e.message); process.exit(1); });
