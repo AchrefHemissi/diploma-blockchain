@@ -1,0 +1,11 @@
+--- upstream and flags (pow)
+UPSTREAM_URL=UPSTREAM_URL=http://verifier:8545
+rpc.gascap 25000000 --rpc.evmtimeout 5s
+published ports: {"30303/tcp":null,"30303/udp":null,"8545/tcp":null,"8546/tcp":null}
+--- filter log (last lines, no parameters)
+2026-12-22T17:26:59.792Z 172.25.0.1 POST eth_sign -> 200
+2026-12-22T17:26:59.806Z 172.25.0.1 POST admin_peers -> 200
+2026-12-22T17:26:59.820Z 172.25.0.1 POST personal_unlockAccount -> 200
+2026-12-22T17:26:59.832Z 172.25.0.1 POST miner_stop -> 200
+2026-12-22T17:27:00.060Z 172.25.0.1 POST eth_chainId,eth_blockNumber -> 200
+2026-12-22T17:27:00.080Z 172.25.0.1 POST eth_chainId -> 200

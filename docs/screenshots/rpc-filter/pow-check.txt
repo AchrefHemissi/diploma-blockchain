@@ -1,0 +1,23 @@
+RPC filter check: pow, http://127.0.0.1:8080 (expected chainId 42)
+Allowed methods:
+  eth_blockNumber -> {"jsonrpc":"2.0","id":1,"result":"0x31d"}
+  PASS  eth_blockNumber
+  eth_chainId     -> {"jsonrpc":"2.0","id":2,"result":"0x2a"}
+  PASS  eth_chainId = 42
+  eth_call        -> {"jsonrpc":"2.0","id":3,"result":"0x"}
+  PASS  eth_call to an address with no code returns 0x
+Rejected methods (must be refused by the filter, error -32601):
+  eth_sendTransaction -> {"jsonrpc":"2.0","id":9,"error":{"code":-32601,"message":"method not allowed"}}
+  PASS  eth_sendTransaction rejected
+  eth_sign -> {"jsonrpc":"2.0","id":9,"error":{"code":-32601,"message":"method not allowed"}}
+  PASS  eth_sign rejected
+  admin_peers -> {"jsonrpc":"2.0","id":9,"error":{"code":-32601,"message":"method not allowed"}}
+  PASS  admin_peers rejected
+  personal_unlockAccount -> {"jsonrpc":"2.0","id":9,"error":{"code":-32601,"message":"method not allowed"}}
+  PASS  personal_unlockAccount rejected
+  miner_stop -> {"jsonrpc":"2.0","id":9,"error":{"code":-32601,"message":"method not allowed"}}
+  PASS  miner_stop rejected
+ethers v6 JsonRpcProvider through the filter:
+  block 797, chainId 42
+  PASS  ethers getBlockNumber/getNetwork
+ALL CHECKS PASSED
