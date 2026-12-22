@@ -257,13 +257,22 @@ Screenshots go in `docs/screenshots/{pow,clique}/`.
 
 ### 4.5 RPC filter (public read-only access)
 
-Geth can only enable whole namespaces. `eth` contains both `eth_call` (safe) and `eth_sendTransaction` (dangerous), so a small Node.js proxy sits in front of the Verifier node:
+Geth can only enable whole namespaces. `eth` contains both `eth_call` (safe) and `eth_sendTransaction` (dangerous), so a small Node.js proxy (`network/rpc-filter/filter.js`, Node 20, built-in modules only) sits in front of the **Verifier** node. Each network has its own filter container: `pow-rpc-filter` (`127.0.0.1:8080`, `172.25.0.20`) and `clique-rpc-filter` (`127.0.0.1:9080`, `172.26.0.20`). They start with the network (`start.sh`) and use `UPSTREAM_URL=http://verifier:8545`.
 
-- **Allowlist:** `eth_call`, `eth_chainId`, `eth_blockNumber`, `net_version`. Everything else is rejected.
-- **Rate limiting** per IP, plus **CORS** for the verifier page.
-- The Verifier's Geth port is **not published**. Only the filter's port (8080) is.
+- **Allowlist:** `eth_call`, `eth_chainId`, `eth_blockNumber`, `net_version` (env `ALLOWED_METHODS`). Anything else gets JSON-RPC error `-32601` and is **never forwarded**.
+- **Batches** (ethers v6 sends them): at most 20 items, each item counts towards the rate limit, and one forbidden method rejects the whole batch.
+- **Limits:** only `POST` and `OPTIONS` (CORS preflight); body at most 64 KB (HTTP 413); invalid JSON gives `-32700`; **60 calls per minute per client IP** (`RATE_LIMIT_PER_MIN`, HTTP 429), kept in memory; upstream timeout 10 s with a generic error that does not reveal the upstream URL. CORS origin from `CORS_ORIGIN` (default `*`: the data is public and read-only).
+- **Logs:** time, client IP, HTTP method, JSON-RPC method names and status; never the parameters. A rejected JSON-RPC call is still HTTP 200 (the refusal is in the JSON-RPC error), so check the error code, not only the status.
+- The Verifier's Geth port is **not published**, and the filter must only ever point to the Verifier, never to a signer or miner node (a signer's `eth` API can still use its unlocked key, see Clique notes). Both Verifiers set `--rpc.gascap 25000000 --rpc.evmtimeout 5s` explicitly to bound `eth_call`.
+- **Prototype limits:** the filter port is bound to `127.0.0.1`, not to the public internet. Through Docker Desktop all host clients appear to the filter with the same address (the Docker gateway, e.g. `172.25.0.1`), so the per-IP limit is effectively one shared limit there; behind a real reverse proxy the client address would need to come from that proxy. No TLS, no authentication, and the limit is lost when the filter restarts.
 
-Evidence for the report: `eth_call` through the filter works. `eth_sendTransaction` and `admin_peers` through the filter are rejected.
+```bash
+npm run test:filter                              # unit tests with a fake upstream (no Docker)
+network/rpc-filter/check.sh <pow|clique>         # live check: allowed calls work, forbidden ones are rejected, ethers v6 reads
+network/rpc-filter/check.sh clique --halt-test   # also stops clique-ministry: the chain halts, reads still work, then restart + snapshot.sh
+```
+
+Evidence (text outputs): `docs/screenshots/rpc-filter/` (`unit-tests.txt`, `pow-check.txt`, `clique-check.txt`, `pow-config.txt`). `eth_call` through the filter works; `eth_sendTransaction`, `eth_sign`, `admin_peers`, `personal_unlockAccount` and `miner_stop` are rejected.
 
 ---
 
@@ -483,7 +492,7 @@ Full table in `docs/stride.md` (category · consequences · existing protections
 | Unauthorized revocation | Tampering | Only the **original issuer** can revoke |
 | Node unavailability | Denial of service | Each node has a full copy; reads keep working even if the chain halts |
 | Synchronization problems | Tampering / DoS | Shared genesis, network ID, static peers; no finality in Clique → wait for confirmations |
-| Unauthorized RPC access | Information disclosure / Elevation | RPC filter (allowlist), no `admin/personal` over HTTP, no keys on the Verifier. Real example: on a Clique signer the `eth` API can still use the unlocked key (`eth_sendTransaction`, `eth_sign`), so any process on the host (`127.0.0.1:9042/9043`) or on `clique-net` can make the node sign. Mitigations: RPC bound to `127.0.0.1`, signer accounts that start with no ETH, hold no role and have no special rights (tips accumulate slowly), and the filter must point **only** at the Verifier |
+| Unauthorized RPC access | Information disclosure / Elevation | RPC filter (allowlist, batch and body limits, per-IP rate limit, tested in `network/rpc-filter/`), no `admin/personal` over HTTP, no keys on the Verifier. Real example: on a Clique signer the `eth` API can still use the unlocked key (`eth_sendTransaction`, `eth_sign`), so any process on the host (`127.0.0.1:9042/9043`) or on `clique-net` can make the node sign. Mitigations: RPC bound to `127.0.0.1`, signer accounts that start with no ETH, hold no role and have no special rights (tips accumulate slowly), and the filter must point **only** at the Verifier |
 | Someone presents another person's genuine PDF | Spoofing | Out of the chain's reach → identity check by the recruiter |
 | University + Ministry collusion | Tampering | Not prevented with 2 signers → more independent signers, public anchoring (Variant B) |
 
