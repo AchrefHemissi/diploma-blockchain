@@ -21,7 +21,9 @@ networks:
 # server is enabled, unless this flag is given. Note that the eth API can still use the unlocked
 # key (eth_sendTransaction, eth_sign): anything that reaches this RPC can make the node sign.
 # This is acceptable here because the RPC is bound to 127.0.0.1 (host only, plus clique-net), the
-# signer accounts are unfunded in genesis (no gas, so transactions fail) and hold no contract role,
+# signer accounts start with no ETH and hold no contract role (they collect small transaction
+# tips over time, so they can eventually pay gas, but a transaction sent from them has no special
+# rights),
 # eth_sign adds a fixed prefix so it cannot forge a block seal, and the RPC filter only ever
 # points to the Verifier, never to a signer node.
 services:
