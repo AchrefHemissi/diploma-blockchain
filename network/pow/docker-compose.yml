@@ -59,7 +59,7 @@ services:
     networks:
       pow-net:
         ipv4_address: 172.25.0.13
-    # No published port: reached only through the RPC filter (A1 Step 4).
+    # No published port: reached only through the RPC filter service below.
     # Read-only node: does not mine.
     volumes:
       - ./data/verifier:/data
@@ -69,3 +69,22 @@ services:
       --config /config.toml --nodekey /nodekey --datadir /data --networkid 42 --nodiscover --syncmode full
       --http --http.addr 0.0.0.0 --http.port 8545 --http.api eth,net,web3
       --http.vhosts * --verbosity 3
+      --rpc.gascap 25000000 --rpc.evmtimeout 5s
+
+  # Read-only RPC filter (README §4.5): the only way to reach the Verifier from outside the Docker network.
+  # The upstream is the Verifier, NEVER a signer/miner node. Port bound to 127.0.0.1 in this prototype.
+  rpc-filter:
+    build: ../rpc-filter
+    container_name: pow-rpc-filter
+    restart: unless-stopped
+    depends_on:
+      - verifier
+    networks:
+      pow-net:
+        ipv4_address: 172.25.0.20
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      UPSTREAM_URL: http://verifier:8545
+      PORT: "8080"
+      RATE_LIMIT_PER_MIN: "60"
