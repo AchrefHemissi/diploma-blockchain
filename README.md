@@ -241,7 +241,7 @@ cd network/clique
 
 `network/pow/scripts/snapshot.sh` and `network/clique/scripts/snapshot.sh` query the 3 nodes at the same instant and print peers, syncing (`currentBlock/highestBlock` while syncing), latest block number and hash. They retry until the three agree. The Clique one also prints `clique.getSigners()`.
 
-Evidence: PoW `docs/screenshots/pow/sync-check.png`; Clique [`docs/screenshots/clique/sync-check.txt`](docs/screenshots/clique/sync-check.txt) (text output of `snapshot.sh`: same block 32 and hash on the 3 nodes, 2 peers each, signers = University + Ministry).
+Evidence: PoW `docs/screenshots/pow/sync-check.png`; Clique [`docs/screenshots/clique/sync-check.txt`](docs/screenshots/clique/sync-check.txt) (text output of `snapshot.sh`: same block number and hash on the 3 nodes, 2 peers each, signers = University + Ministry).
 
 On **each** node:
 

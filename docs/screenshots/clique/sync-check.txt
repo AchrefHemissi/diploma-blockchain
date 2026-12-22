@@ -1,6 +1,12 @@
-Snapshot at 2026-12-22 16:32:14 UTC (attempt 1)
-university  peers=2 syncing=false block=32 0x8d4273e8c962550deddde69412ec625c88bddc868429515d02d7306444b7b886
-ministry    peers=2 syncing=false block=32 0x8d4273e8c962550deddde69412ec625c88bddc868429515d02d7306444b7b886
-verifier    peers=2 syncing=false block=32 0x8d4273e8c962550deddde69412ec625c88bddc868429515d02d7306444b7b886
-OK: same block number and hash on the 3 nodes, 2 peers each, not syncing
-clique.getSigners() = [0xad80c25394e628002dc2c3e01c6cfcbd7b6e647f, 0xc234413ace3f4a79289e853ede1d753027ab0d64]
+Clique network snapshot  2026-12-22 16:35:40 UTC  (attempt 1)
+----------------------------------------------------------------------------------------------------
+NODE        PEERS  SYNCING   BLOCK   HASH
+university  2      false     73      0x5f36cca4ab54be45cb1bee110278ece01aa4f319c7a1a76882d0c3164c1c28a4
+ministry    2      false     73      0x5f36cca4ab54be45cb1bee110278ece01aa4f319c7a1a76882d0c3164c1c28a4
+verifier    2      false     73      0x5f36cca4ab54be45cb1bee110278ece01aa4f319c7a1a76882d0c3164c1c28a4
+----------------------------------------------------------------------------------------------------
+✔ OK: same block number and hash on the 3 nodes, 2 peers each, not syncing
+
+clique.getSigners() (2 signers)
+  0xad80c25394e628002dc2c3e01c6cfcbd7b6e647f  university-signer
+  0xc234413ace3f4a79289e853ede1d753027ab0d64  ministry-signer
