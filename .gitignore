@@ -9,3 +9,7 @@ cache/
 coverage/
 typechain-types/
 *.log
+
+# Internal notes: never published (see docs/PRIVATE.md)
+docs/PRIVATE.md
+docs/private*
