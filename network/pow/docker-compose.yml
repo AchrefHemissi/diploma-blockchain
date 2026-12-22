@@ -60,7 +60,7 @@ services:
       pow-net:
         ipv4_address: 172.25.0.13
     # No published port: reached only through the RPC filter (A1 Step 4).
-    # Read-only node: does not mine (deviation from the README table, decided by M1).
+    # Read-only node: does not mine.
     volumes:
       - ./data/verifier:/data
       - ./nodekeys/verifier.key:/nodekey:ro            # fixed node identity: same enode on every machine
