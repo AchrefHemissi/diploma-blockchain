@@ -1,0 +1,9 @@
+BEFORE the fix (pow-rpc-filter, original filter.js)
+1) control: blocked method sent normally
+{"jsonrpc":"2.0","id":1,"error":{"code":-32601,"message":"method not allowed"}}
+2) bypass attempt: allowed method + extra key Method=web3_clientVersion
+{"jsonrpc":"2.0","id":1,"result":"Geth/v1.11.6-stable-ea9e62ca/linux-amd64/go1.20.3"}
+
+3) same inside a batch
+[{"jsonrpc":"2.0","id":1,"result":"Geth/v1.11.6-stable-ea9e62ca/linux-amd64/go1.20.3"}]
+

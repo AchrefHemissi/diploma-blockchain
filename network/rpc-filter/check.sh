@@ -29,6 +29,14 @@ for M in eth_sendTransaction eth_sign admin_peers personal_unlockAccount miner_s
   [[ "$R" == *'-32601'* ]] && ok "$M rejected" || bad "$M NOT rejected"
 done
 
+echo "Bypass attempts (extra key 'Method': Geth's JSON decoder is case-insensitive; harmless blocked method web3_clientVersion):"
+R="$(rpc '{"jsonrpc":"2.0","id":1,"method":"eth_call","Method":"web3_clientVersion","params":[]}')"; echo "  single -> $R"
+[[ "$R" != *Geth/* ]] && ok "single call: extra key did not run web3_clientVersion" || bad "BYPASS: web3_clientVersion executed"
+R="$(rpc '[{"jsonrpc":"2.0","id":1,"method":"eth_chainId","Method":"web3_clientVersion","params":[]}]')"; echo "  batch  -> $R"
+[[ "$R" != *Geth/* ]] && ok "batch: extra key did not run web3_clientVersion" || bad "BYPASS in batch: web3_clientVersion executed"
+R="$(rpc '{"jsonrpc":"2.0","id":1,"method":"eth_call","params":{"to":"0x1"}}')"; echo "  params not an array -> $R"
+[[ "$R" == *'-32600'* ]] && ok "params must be an array (-32600)" || bad "non-array params accepted"
+
 echo "ethers v6 JsonRpcProvider through the filter:"
 OUT="$(cd "$ROOT" && node -e '
   const {JsonRpcProvider}=require("ethers");

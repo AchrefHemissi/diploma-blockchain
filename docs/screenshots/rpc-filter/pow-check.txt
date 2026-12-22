@@ -1,6 +1,6 @@
 RPC filter check: pow, http://127.0.0.1:8080 (expected chainId 42)
 Allowed methods:
-  eth_blockNumber -> {"jsonrpc":"2.0","id":1,"result":"0x31d"}
+  eth_blockNumber -> {"jsonrpc":"2.0","id":1,"result":"0x45f"}
   PASS  eth_blockNumber
   eth_chainId     -> {"jsonrpc":"2.0","id":2,"result":"0x2a"}
   PASS  eth_chainId = 42
@@ -17,7 +17,14 @@ Rejected methods (must be refused by the filter, error -32601):
   PASS  personal_unlockAccount rejected
   miner_stop -> {"jsonrpc":"2.0","id":9,"error":{"code":-32601,"message":"method not allowed"}}
   PASS  miner_stop rejected
+Bypass attempts (extra key 'Method': Geth's JSON decoder is case-insensitive; harmless blocked method web3_clientVersion):
+  single -> {"jsonrpc":"2.0","id":1,"error":{"code":-32602,"message":"missing value for required argument 0"}}
+  PASS  single call: extra key did not run web3_clientVersion
+  batch  -> [{"jsonrpc":"2.0","id":1,"result":"0x2a"}]
+  PASS  batch: extra key did not run web3_clientVersion
+  params not an array -> {"jsonrpc":"2.0","id":1,"error":{"code":-32600,"message":"invalid request"}}
+  PASS  params must be an array (-32600)
 ethers v6 JsonRpcProvider through the filter:
-  block 797, chainId 42
+  block 1119, chainId 42
   PASS  ethers getBlockNumber/getNetwork
 ALL CHECKS PASSED
