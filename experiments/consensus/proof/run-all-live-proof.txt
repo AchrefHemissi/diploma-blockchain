@@ -1,0 +1,36 @@
+# Live proof of run-all.sh (Clique, run number 99, short options: --settle=10 --cpu-seconds=10 --wall-seconds=60 --count=2)
+# Not a measurement: run 99 was removed from every file in results/.
+Clique network snapshot  2026-12-22 19:03:03 UTC  (attempt 1)
+----------------------------------------------------------------------------------------------------
+NODE        PEERS  SYNCING   BLOCK   HASH
+university  2      false     619     0x010f0b0d4e2558b5ff60a6e2abcea81a748644419750de7639829c1293e8bb7d
+ministry    2      false     619     0x010f0b0d4e2558b5ff60a6e2abcea81a748644419750de7639829c1293e8bb7d
+verifier    2      false     619     0x010f0b0d4e2558b5ff60a6e2abcea81a748644419750de7639829c1293e8bb7d
+----------------------------------------------------------------------------------------------------
+✔ OK: same block number and hash on the 3 nodes, 2 peers each, not syncing
+
+clique.getSigners() (2 signers)
+  0xad80c25394e628002dc2c3e01c6cfcbd7b6e647f  university-signer
+  0xc234413ace3f4a79289e853ede1d753027ab0d64  ministry-signer
+Settling for 10 s before measuring...
+== run 99 on clique: start 2026-12-22T19:03:14Z, head 621, difficulty 2
+== CPU (10 s)
+Raw samples: /home/mohammedachref/diploma-blockchain/experiments/consensus/results/cpu-clique-run99-20261222T190314Z.csv
+CPU % per node (100% = one full core), clique:
+university  samples=5 mean=0.2% std=0.1%
+ministry    samples=5 mean=0.1% std=0.1%
+verifier    samples=5 mean=0.2% std=0.2%
+== confirmation (2 tx)
+clique: 2 transfers of 0.001 ETH from outsider 0xBFdF6A750a519a575458a4232dea08dF1465573D to 0x5968fEC6E470A4a9b1692867F833714647d244E7, receipt polling every 100 ms
+  #1 ok       2528 ms block 624
+  #2 ok       6255 ms block 625
+confirmed 2/2: mean=4392 ms  std=2635 ms  min=2528 ms  max=6255 ms
+raw: /home/mohammedachref/diploma-blockchain/experiments/consensus/results/confirmation-clique-run99-20261222T190335Z.csv
+== block time (window starts at block 622)
+network clique (chainId 43), blocks 622..637
+gaps n=15  mean=5.00 s  std=0.00 s  min=5 s  max=5 s
+difficulty: start=2  end=2
+wall clock (Date.now):        12 new blocks in 58.2 s -> 4.85 s per block
+monotonic (performance.now):  12 new blocks in 60.0 s -> 5.00 s per block
+latest block timestamp minus this machine's clock: -0.8 s (positive = ahead of real time)
+== done: run 99 on clique, 2026-12-22T19:03:14Z to 2026-12-22T19:04:34Z, difficulty 2 -> 2 (results/runs.csv)

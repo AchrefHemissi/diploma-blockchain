@@ -1,0 +1,7 @@
+utc_time,run,network,node,samples,mean_pct,std_pct
+2026-12-22T18:43:15.405Z,0,pow,university,60,97.49,0.37
+2026-12-22T18:43:15.405Z,0,pow,ministry,60,97.48,0.36
+2026-12-22T18:43:15.405Z,0,pow,verifier,60,0.11,0.25
+2026-12-22T18:51:13.524Z,0,clique,university,59,0.26,0.42
+2026-12-22T18:51:13.524Z,0,clique,ministry,59,0.24,0.41
+2026-12-22T18:51:13.525Z,0,clique,verifier,59,0.20,0.33

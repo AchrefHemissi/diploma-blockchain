@@ -1,0 +1,3 @@
+run-all.sh pow 0 while the Clique network is running:
+REFUSED: the clique network is running (clique-rpc-filter clique-verifier clique-university clique-ministry ). Stop it first: network/clique/scripts/stop.sh
+exit code: 1
