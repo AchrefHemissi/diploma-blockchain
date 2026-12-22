@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Evidence for README §4.4: queries the 3 PoW nodes at the same instant and prints
-# peers, syncing, latest block number and latest block hash. Retries until all three agree
+# peers, syncing (currentBlock/highestBlock while syncing), latest block number and latest block hash. Retries until all three agree
 # on number and hash (a new block can arrive between queries), up to 10 attempts.
 # Usage: scripts/snapshot.sh
 set -euo pipefail
 NODES=(university ministry verifier)
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
-JS='var b=eth.getBlock("latest"); JSON.stringify({peers:admin.peers.length,syncing:eth.syncing,number:b.number,hash:b.hash})'
+JS='var b=eth.getBlock("latest"),s=eth.syncing; JSON.stringify({peers:admin.peers.length,syncing:s?(s.currentBlock+"/"+s.highestBlock):false,number:b.number,hash:b.hash})'
 
 for attempt in 1 2 3 4 5 6 7 8 9 10; do
   for n in "${NODES[@]}"; do
