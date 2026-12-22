@@ -222,7 +222,7 @@ docker compose up -d
 - The first start takes about 40 s: each miner builds its Ethash DAG before the first block.
 - The Verifier node does **not** mine, in both networks: it only receives and checks blocks.
 - PoW mining needs no key on the node, so the signer keys are **not** imported; the University and Ministry nodes only use the signer *addresses* as reward accounts.
-- **Fixed node identities:** each node uses a committed key from `network/pow/nodekeys/` (`--nodekey`), so the `enode` URLs are the same on every machine. These keys only identify a node to its peers: they cannot sign or spend, so committing them is safe. A fresh clone connects with no extra step.
+- **Fixed node identities:** each node uses a committed key from `network/pow/nodekeys/` (`--nodekey`), so the `enode` URLs are the same on every machine. These keys only identify a node to its peers: they control no funded account and no role, so committing them is safe (never fund or grant a role to their addresses). A fresh clone connects with no extra step.
 - Geth 1.11 ignores `static-nodes.json`; `config.toml` (`P2P.StaticNodes`) is what reconnects the peers after a restart. `static-nodes.json` is kept as a readable list. `connect-peers.sh` only calls `admin.addPeer` (useful right after the first start).
 - `genesis.json`: chainId 42, difficulty `0x20000`, gas limit 30M, forks up to London (no Shanghai, so no `PUSH0`), 1000 ETH pre-funded to `ministry-admin`, `university-issuer` and `outsider` (the outsider needs gas to send test traffic and to show a rejected issuance).
 
