@@ -1,0 +1,71 @@
+INFO [12-22|22:25:16.383] Got interrupt, shutting down... 
+INFO [12-22|22:25:16.383] HTTP server stopped                      endpoint=[::]:8545
+INFO [12-22|22:25:16.383] HTTP server stopped                      endpoint=127.0.0.1:8551
+INFO [12-22|22:25:16.383] IPC endpoint closed                      url=/data/geth.ipc
+INFO [12-22|22:25:16.383] Ethereum protocol stopped 
+INFO [12-22|22:25:16.383] Transaction pool stopped 
+INFO [12-22|22:25:16.383] Looking for peers                        peercount=1 tried=0 static=3
+INFO [12-22|22:25:16.387] Writing cached state to disk             block=945 hash=6c568f..1c9904 root=4f7315..58dc98
+INFO [12-22|22:25:16.387] Persisted trie from memory database      nodes=0 size=0.00B time="7.385µs" gcnodes=0 gcsize=0.00B gctime=0s livenodes=1 livesize=0.00B
+INFO [12-22|22:25:16.387] Writing cached state to disk             block=944 hash=e62567..85736a root=7c8d68..893f84
+INFO [12-22|22:25:16.387] Persisted trie from memory database      nodes=0 size=0.00B time="2.339µs" gcnodes=0 gcsize=0.00B gctime=0s livenodes=1 livesize=0.00B
+INFO [12-22|22:25:16.388] Writing cached state to disk             block=818 hash=c04b71..0c60f0 root=507133..a21512
+INFO [12-22|22:25:16.388] Persisted trie from memory database      nodes=0 size=0.00B time="2.13µs"  gcnodes=0 gcsize=0.00B gctime=0s livenodes=1 livesize=0.00B
+INFO [12-22|22:25:16.388] Writing snapshot state to disk           root=498896..408a5a
+INFO [12-22|22:25:16.388] Persisted trie from memory database      nodes=0 size=0.00B time=813ns     gcnodes=0 gcsize=0.00B gctime=0s livenodes=1 livesize=0.00B
+INFO [12-22|22:25:16.388] Writing clean trie cache to disk         path=/data/geth/triecache threads=12
+INFO [12-22|22:25:16.405] Persisted the clean trie cache           path=/data/geth/triecache elapsed=17.363ms
+INFO [12-22|22:25:16.405] Blockchain stopped 
+INFO [12-22|22:30:15.187] Maximum peer count                       ETH=50 LES=0 total=50
+INFO [12-22|22:30:15.188] Smartcard socket not found, disabling    err="stat /run/pcscd/pcscd.comm: no such file or directory"
+INFO [12-22|22:30:15.190] Set global gas cap                       cap=25,000,000
+INFO [12-22|22:30:15.191] Allocated trie memory caches             clean=154.00MiB dirty=256.00MiB
+INFO [12-22|22:30:15.191] Using leveldb as the backing database 
+INFO [12-22|22:30:15.191] Allocated cache and file handles         database=/data/geth/chaindata cache=512.00MiB handles=524,288
+INFO [12-22|22:30:15.220] Using LevelDB as the backing database 
+INFO [12-22|22:30:15.241] Opened ancient database                  database=/data/geth/chaindata/ancient/chain readonly=false
+INFO [12-22|22:30:15.242] Disk storage enabled for ethash caches   dir=/data/geth/ethash count=3
+INFO [12-22|22:30:15.242] Disk storage enabled for ethash DAGs     dir=/tmp/.ethash      count=2
+INFO [12-22|22:30:15.242] Initialising Ethereum protocol           network=42 dbversion=8
+INFO [12-22|22:30:15.244]  
+INFO [12-22|22:30:15.244] --------------------------------------------------------------------------------------------------------------------------------------------------------- 
+INFO [12-22|22:30:15.244] Chain ID:  42 (unknown) 
+INFO [12-22|22:30:15.244] Consensus: Ethash (proof-of-work) 
+INFO [12-22|22:30:15.244]  
+INFO [12-22|22:30:15.244] Pre-Merge hard forks (block based): 
+INFO [12-22|22:30:15.244]  - Homestead:                   #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/homestead.md) 
+INFO [12-22|22:30:15.244]  - Tangerine Whistle (EIP 150): #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/tangerine-whistle.md) 
+INFO [12-22|22:30:15.244]  - Spurious Dragon/1 (EIP 155): #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/spurious-dragon.md) 
+INFO [12-22|22:30:15.244]  - Spurious Dragon/2 (EIP 158): #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/spurious-dragon.md) 
+INFO [12-22|22:30:15.244]  - Byzantium:                   #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/byzantium.md) 
+INFO [12-22|22:30:15.244]  - Constantinople:              #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/constantinople.md) 
+INFO [12-22|22:30:15.244]  - Petersburg:                  #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/petersburg.md) 
+INFO [12-22|22:30:15.244]  - Istanbul:                    #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/istanbul.md) 
+INFO [12-22|22:30:15.244]  - Berlin:                      #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/berlin.md) 
+INFO [12-22|22:30:15.244]  - London:                      #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/london.md) 
+INFO [12-22|22:30:15.244]  
+INFO [12-22|22:30:15.244] The Merge is not yet available for this network! 
+INFO [12-22|22:30:15.244]  - Hard-fork specification: https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/paris.md 
+INFO [12-22|22:30:15.244]  
+INFO [12-22|22:30:15.244] Post-Merge hard forks (timestamp based): 
+INFO [12-22|22:30:15.244]  
+INFO [12-22|22:30:15.244] --------------------------------------------------------------------------------------------------------------------------------------------------------- 
+INFO [12-22|22:30:15.244]  
+INFO [12-22|22:30:15.244] Loaded most recent local block           number=945 hash=6c568f..1c9904 td=1,353,451,830 age=1h30m14s
+INFO [12-22|22:30:15.253] Loaded local transaction journal         transactions=0 dropped=0
+INFO [12-22|22:30:15.253] Regenerated local transaction journal    transactions=0 accounts=0
+INFO [12-22|22:30:15.253] Gasprice oracle is ignoring threshold set threshold=2
+WARN [12-22|22:30:15.253] Engine API enabled                       protocol=eth
+WARN [12-22|22:30:15.253] Engine API started but chain not configured for merge yet 
+INFO [12-22|22:30:15.253] Starting peer-to-peer node               instance=Geth/v1.11.6-stable-ea9e62ca/linux-amd64/go1.20.3
+INFO [12-22|22:30:15.284] New local node record                    seq=1,797,962,037,969 id=67b07f5e54f0f550 ip=127.0.0.1 udp=0 tcp=30303
+INFO [12-22|22:30:15.284] Started P2P networking                   self="enode://95ba30ed597b40dd0853e5902e1a2a47dce171aa5014a55b0fb38158c5ca1a87dfcad9c2cf21454fb145fa6b5c216445f7598b4281cb0e16a09fa2b5b19c884c@127.0.0.1:30303?discport=0"
+INFO [12-22|22:30:15.284] IPC endpoint opened                      url=/data/geth.ipc
+INFO [12-22|22:30:15.285] Loaded JWT secret file                   path=/data/geth/jwtsecret crc32=0xd2c691ff
+INFO [12-22|22:30:15.285] HTTP server started                      endpoint=[::]:8545 auth=false prefix= cors= vhosts=*
+INFO [12-22|22:30:15.286] WebSocket enabled                        url=ws://127.0.0.1:8551
+INFO [12-22|22:30:15.286] HTTP server started                      endpoint=127.0.0.1:8551 auth=true  prefix= cors=localhost vhosts=localhost
+INFO [12-22|22:30:25.287] Block synchronisation started 
+INFO [12-22|22:30:25.336] Imported new chain segment               number=946 hash=6f0d00..d3d856 blocks=1 txs=14 mgas=0.294 elapsed=44.149ms mgasps=6.659 age=6m43s    dirty=1.01KiB
+INFO [12-22|22:30:25.357] Imported new chain segment               number=983 hash=bde429..b23d58 blocks=37 txs=67 mgas=1.407 elapsed=21.285ms mgasps=66.102 dirty=31.35KiB
+INFO [12-22|22:30:25.455] Imported new chain segment               number=984 hash=16ce80..bea7b6 blocks=1  txs=0  mgas=0.000 elapsed=2.663ms  mgasps=0.000  dirty=31.89KiB

@@ -1,0 +1,20 @@
+INFO [12-22|23:12:16.003] Imported new chain segment               number=1761 hash=bb0eb8..393ca1 blocks=1  txs=0  mgas=0.000 elapsed="193.189µs" mgasps=0.000   dirty=97.05KiB
+INFO [12-22|23:12:45.907] Looking for peers                        peercount=1 tried=0 static=3
+INFO [12-22|23:13:00.079] Looking for peers                        peercount=1 tried=1 static=3
+INFO [12-22|23:13:20.809] Looking for peers                        peercount=1 tried=0 static=3
+INFO [12-22|23:13:55.710] Looking for peers                        peercount=1 tried=1 static=3
+INFO [12-22|23:14:30.516] Looking for peers                        peercount=1 tried=1 static=3
+INFO [12-22|23:15:05.413] Looking for peers                        peercount=1 tried=1 static=3
+INFO [12-22|23:15:40.311] Looking for peers                        peercount=1 tried=1 static=3
+INFO [12-22|23:16:15.208] Looking for peers                        peercount=1 tried=1 static=3
+INFO [12-22|23:16:50.113] Looking for peers                        peercount=1 tried=1 static=3
+INFO [12-22|23:17:25.015] Looking for peers                        peercount=1 tried=1 static=3
+INFO [12-22|23:17:25.650] Imported new chain segment               number=1762 hash=fb66a5..f5942e blocks=1  txs=0  mgas=0.000 elapsed="327.196µs" mgasps=0.000   age=5m4s dirty=97.05KiB
+INFO [12-22|23:17:25.652] Imported new chain segment               number=1763 hash=7cc93a..054e24 blocks=1  txs=0  mgas=0.000 elapsed="174.45µs"  mgasps=0.000   dirty=97.05KiB
+INFO [12-22|23:17:25.653] Chain reorg detected                     number=1762 hash=fb66a5..f5942e drop=1 dropfrom=7cc93a..054e24 add=1 addfrom=68b92c..4a1953
+INFO [12-22|23:17:25.653] Imported new chain segment               number=1763 hash=68b92c..4a1953 blocks=1  txs=2  mgas=0.042 elapsed="622.224µs" mgasps=67.500  dirty=98.30KiB
+INFO [12-22|23:17:30.005] Chain reorg detected                     number=1762 hash=fb66a5..f5942e drop=1 dropfrom=68b92c..4a1953 add=2 addfrom=f1bf66..46c8ab
+INFO [12-22|23:17:30.006] Imported new chain segment               number=1764 hash=f1bf66..46c8ab blocks=1  txs=3  mgas=0.063 elapsed=2.444ms     mgasps=25.771  dirty=99.55KiB
+INFO [12-22|23:17:35.008] Imported new chain segment               number=1765 hash=e76942..04cae0 blocks=1  txs=0  mgas=0.000 elapsed=1.271ms     mgasps=0.000   dirty=99.55KiB
+INFO [12-22|23:17:40.011] Imported new chain segment               number=1766 hash=7a8605..508c95 blocks=1  txs=0  mgas=0.000 elapsed=1.471ms     mgasps=0.000   dirty=99.55KiB
+INFO [12-22|23:17:45.004] Imported new chain segment               number=1767 hash=103140..25478e blocks=1  txs=0  mgas=0.000 elapsed=1.084ms     mgasps=0.000   dirty=99.55KiB
