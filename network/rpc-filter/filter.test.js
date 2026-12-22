@@ -174,3 +174,69 @@ test("logs contain the method, status and IP but not the parameters", async () =
 test("loadConfig requires UPSTREAM_URL", () => {
   assert.throws(() => loadConfig({}), /UPSTREAM_URL/);
 });
+
+// --- bypass: extra or differently-cased keys (Geth's Go JSON decoder is case-insensitive) ---
+const KEYS = (o) => Object.keys(o).sort().join(",");
+
+test("single call: extra keys (Method, PARAMS, to...) never reach the upstream", async () => {
+  const s = await setup();
+  const r = await call(s.port, { body: '{"jsonrpc":"2.0","id":1,"method":"eth_call","Method":"eth_sendTransaction","PARAMS":[1],"from":"0x1","params":[]}' });
+  assert.strictEqual(r.status, 200);
+  assert.strictEqual(s.received.length, 1);
+  assert.deepStrictEqual(s.received[0], { jsonrpc: "2.0", id: 1, method: "eth_call", params: [] });
+  assert.strictEqual(KEYS(s.received[0]), "id,jsonrpc,method,params");
+  await s.stop();
+});
+
+test("batch: extra keys are stripped from every item", async () => {
+  const s = await setup();
+  const r = await call(s.port, { body: '[{"jsonrpc":"2.0","id":1,"method":"eth_chainId","Method":"eth_sendTransaction","params":[]},{"jsonrpc":"2.0","id":"b","method":"eth_blockNumber","METHOD":"admin_peers","extra":true}]' });
+  assert.strictEqual(r.json.length, 2);
+  assert.strictEqual(s.received.length, 1);
+  for (const item of s.received[0]) assert.strictEqual(KEYS(item), "id,jsonrpc,method,params");
+  assert.deepStrictEqual(s.received[0][1], { jsonrpc: "2.0", id: "b", method: "eth_blockNumber", params: [] });
+  await s.stop();
+});
+
+test("duplicate 'method' keys: only the parsed value is forwarded, once", async () => {
+  const s = await setup();
+  await call(s.port, { body: '{"jsonrpc":"2.0","id":1,"method":"eth_sendTransaction","method":"eth_chainId","params":[]}' });
+  assert.strictEqual(s.received.length, 1);
+  assert.strictEqual(JSON.stringify(s.received[0]), '{"jsonrpc":"2.0","id":1,"method":"eth_chainId","params":[]}');
+  await s.stop();
+});
+
+test("a forbidden method is still refused when an allowed one is hidden in another key", async () => {
+  const s = await setup();
+  const r = await call(s.port, { body: '{"jsonrpc":"2.0","id":1,"method":"eth_sendTransaction","Method":"eth_call","params":[]}' });
+  assert.strictEqual(r.json.error.code, -32601);
+  assert.strictEqual(s.received.length, 0);
+  await s.stop();
+});
+
+test("params that is not an array, or an id that is not string/number/null, gives -32600 (not forwarded)", async () => {
+  const s = await setup();
+  for (const body of [
+    { jsonrpc: "2.0", id: 1, method: "eth_call", params: { to: "0x1" } },
+    { jsonrpc: "2.0", id: 1, method: "eth_call", params: "x" },
+    { jsonrpc: "2.0", id: { a: 1 }, method: "eth_call", params: [] },
+    { jsonrpc: "2.0", id: [1], method: "eth_call", params: [] },
+    { jsonrpc: "2.0", id: true, method: "eth_call", params: [] },
+    { jsonrpc: "2.0", method: "eth_call", params: [] }, // no id
+  ]) {
+    const r = await call(s.port, { body });
+    assert.strictEqual(r.json.error.code, -32600, JSON.stringify(body));
+  }
+  const b = await call(s.port, { body: [rpc("eth_chainId", 1), { jsonrpc: "2.0", id: 2, method: "eth_call", params: 5 }] });
+  assert.ok(b.json.every((x) => x.error));
+  assert.strictEqual(s.received.length, 0);
+  await s.stop();
+});
+
+test("null id and missing params are accepted; params defaults to []", async () => {
+  const s = await setup();
+  const r = await call(s.port, { body: { jsonrpc: "2.0", id: null, method: "eth_chainId" } });
+  assert.strictEqual(r.status, 200);
+  assert.deepStrictEqual(s.received[0], { jsonrpc: "2.0", id: null, method: "eth_chainId", params: [] });
+  await s.stop();
+});

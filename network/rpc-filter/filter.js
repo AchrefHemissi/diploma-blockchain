@@ -119,15 +119,28 @@ function createFilter(cfg, log = (line) => console.log(line)) {
       const retry = over(ip, items.length);
       if (retry) { send(res, 429, rpcError(null, -32005, "rate limit exceeded"), { "Retry-After": String(retry) }); return line(tag, 429); }
 
-      const bad = items.map((i, k) => !i || typeof i !== "object" || Array.isArray(i) || typeof names[k] !== "string" || !cfg.allowed.has(names[k]));
-      if (bad.some(Boolean)) {
+      // Validate every item and rebuild it: only jsonrpc, id, method and params are ever forwarded.
+      // The client's own object is never sent on, because Go's JSON decoder in Geth matches keys
+      // case-insensitively ("Method" would override "method").
+      const verdict = items.map((i, k) => {
+        if (!i || typeof i !== "object" || Array.isArray(i)) return "invalid";
+        if (typeof names[k] !== "string") return "invalid";
+        if (!cfg.allowed.has(names[k])) return "forbidden";
+        if (!(typeof i.id === "string" || typeof i.id === "number" || i.id === null)) return "invalid";
+        if (i.params !== undefined && !Array.isArray(i.params)) return "invalid";
+        return "ok";
+      });
+      if (verdict.some((v) => v !== "ok")) {
         const out = items.map((i, k) => {
-          const id = i && typeof i === "object" && !Array.isArray(i) ? i.id : null;
-          if (!bad[k]) return rpcError(id, -32600, "batch rejected: it contains a forbidden method");
-          return typeof names[k] === "string" ? rpcError(id, -32601, "method not allowed") : rpcError(id, -32600, "invalid request");
+          const id = i && typeof i === "object" && !Array.isArray(i) && (typeof i.id === "string" || typeof i.id === "number") ? i.id : null;
+          if (verdict[k] === "forbidden") return rpcError(id, -32601, "method not allowed");
+          if (verdict[k] === "invalid") return rpcError(id, -32600, "invalid request");
+          return rpcError(id, -32600, "batch rejected: it contains a forbidden or invalid item");
         });
         send(res, 200, isBatch ? out : out[0]); return line(tag, 200);
       }
+      const clean = items.map((i) => ({ jsonrpc: "2.0", id: i.id, method: i.method, params: i.params === undefined ? [] : i.params }));
+      payload = isBatch ? clean : clean[0];
 
       forward(payload, (err, status, text) => {
         if (err) {
