@@ -1,4 +1,6 @@
-utc_time,network,first_block,last_block,gaps,mean_s,std_s,min_s,max_s,difficulty_start,difficulty_end,wall_seconds,wall_blocks,wall_block_time_s,latest_ts_minus_clock_s
-2026-12-22T16:54:33.666Z,clique,200,300,100,5.000,0.000,5,5,2,2,,,,
-2026-12-22T17:02:19.986Z,pow,551,651,100,1.000,0.000,1,1,163286,171653,,,,
-2026-12-22T17:36:47.714Z,pow,997,1097,100,1.000,0.000,1,1,192117,201677,58.0,58,1.000,8.3
+utc_time,network,first_block,last_block,gaps,mean_s,std_s,min_s,max_s,difficulty_start,difficulty_end,wall_seconds,wall_blocks,wall_block_time_s,latest_ts_minus_clock_s,run,note
+2026-12-22T16:54:33.666Z,clique,200,300,100,5.000,0.000,5,5,2,2,,,,,,first measurement
+2026-12-22T17:02:19.986Z,pow,551,651,100,1.000,0.000,1,1,163286,171653,,,,,,old difficulty (genesis 0x20000)
+2026-12-22T17:36:47.714Z,pow,997,1097,100,1.000,0.000,1,1,192117,201677,58.0,58,1.000,8.3,,old difficulty (genesis 0x20000)
+2026-12-22T18:47:28.048Z,pow,203,244,41,9.098,7.864,1,28,1411866,1420845,116.3,15,7.756,-7.0,0,
+2026-12-22T18:54:16.660Z,clique,541,601,60,5.000,0.000,5,5,2,2,116.4,23,5.059,-2.7,0,
