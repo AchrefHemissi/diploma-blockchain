@@ -1,0 +1,21 @@
+# Rows of run 5 (PoW) removed from results/*.csv because the WSL real-time clock jumped forward by about 6 minutes
+# during the confirmation step, which made confirmation.js declare a false timeout for transfer #6 (it was mined in block 559).
+# Run 5 was re-run; these are the original rows, kept unchanged.
+
+## results/cpu-summary.csv
+utc_time,run,network,node,samples,mean_pct,std_pct
+2026-12-22T19:53:28.909Z,5,pow,university,60,99.02,1.21
+2026-12-22T19:53:28.909Z,5,pow,ministry,60,98.88,1.11
+2026-12-22T19:53:28.909Z,5,pow,verifier,60,0.07,0.19
+
+## results/confirmation-summary.csv
+utc_time,run,network,count,confirmed,mean_ms,std_ms,min_ms,max_ms
+2026-12-22T20:01:33.346Z,5,pow,10,9,9116,6549,2066,18540
+
+## results/runs.csv
+run,network,start_utc,end_utc,head_start,head_end,difficulty_start,difficulty_end
+5,pow,2026-12-22T19:51:28Z,2026-12-22T20:03:32Z,544,578,1442136,1417394
+
+## results/block-time.csv
+utc_time,network,first_block,last_block,gaps,mean_s,std_s,min_s,max_s,difficulty_start,difficulty_end,wall_seconds,wall_blocks,wall_block_time_s,latest_ts_minus_clock_s,run,note,wall_seconds_monotonic,wall_block_time_mono_s
+2026-12-22T20:03:32.287Z,pow,545,578,33,21.485,67.476,1,394,1442136,1417394,118.4,15,7.893,-16.3,5,,120.0,8.001
