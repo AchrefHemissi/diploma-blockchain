@@ -1,0 +1,9 @@
+AFTER the fix (pow-rpc-filter rebuilt with the sanitising filter.js)
+1) control
+{"jsonrpc":"2.0","id":1,"error":{"code":-32601,"message":"method not allowed"}}
+2) bypass attempt
+{"jsonrpc":"2.0","id":1,"error":{"code":-32602,"message":"missing value for required argument 0"}}
+
+3) batch
+[{"jsonrpc":"2.0","id":1,"result":"0x2a"}]
+

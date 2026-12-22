@@ -1,0 +1,50 @@
+RPC filter check: clique, http://127.0.0.1:9080 (expected chainId 43)
+Allowed methods:
+  eth_blockNumber -> {"jsonrpc":"2.0","id":1,"result":"0x145"}
+  PASS  eth_blockNumber
+  eth_chainId     -> {"jsonrpc":"2.0","id":2,"result":"0x2b"}
+  PASS  eth_chainId = 43
+  eth_call        -> {"jsonrpc":"2.0","id":3,"result":"0x"}
+  PASS  eth_call to an address with no code returns 0x
+Rejected methods (must be refused by the filter, error -32601):
+  eth_sendTransaction -> {"jsonrpc":"2.0","id":9,"error":{"code":-32601,"message":"method not allowed"}}
+  PASS  eth_sendTransaction rejected
+  eth_sign -> {"jsonrpc":"2.0","id":9,"error":{"code":-32601,"message":"method not allowed"}}
+  PASS  eth_sign rejected
+  admin_peers -> {"jsonrpc":"2.0","id":9,"error":{"code":-32601,"message":"method not allowed"}}
+  PASS  admin_peers rejected
+  personal_unlockAccount -> {"jsonrpc":"2.0","id":9,"error":{"code":-32601,"message":"method not allowed"}}
+  PASS  personal_unlockAccount rejected
+  miner_stop -> {"jsonrpc":"2.0","id":9,"error":{"code":-32601,"message":"method not allowed"}}
+  PASS  miner_stop rejected
+Bypass attempts (extra key 'Method': Geth's JSON decoder is case-insensitive; harmless blocked method web3_clientVersion):
+  single -> {"jsonrpc":"2.0","id":1,"error":{"code":-32602,"message":"missing value for required argument 0"}}
+  PASS  single call: extra key did not run web3_clientVersion
+  batch  -> [{"jsonrpc":"2.0","id":1,"result":"0x2b"}]
+  PASS  batch: extra key did not run web3_clientVersion
+  params not an array -> {"jsonrpc":"2.0","id":1,"error":{"code":-32600,"message":"invalid request"}}
+  PASS  params must be an array (-32600)
+ethers v6 JsonRpcProvider through the filter:
+  block 325, chainId 43
+  PASS  ethers getBlockNumber/getNetwork
+Halt test: stopping clique-ministry (2 signers: the chain should stall)
+  block before stop (via filter): 325
+  block 15 s after stop:           326  (University may sign one last block)
+  block 40 s after stop:           326
+  PASS  chain halted (no new block in 25 s)
+  PASS  reads through the filter still work while halted
+  clique-ministry restarted, waiting 30 s
+  block after restart: 330
+Clique network snapshot  2026-12-22 17:39:04 UTC  (attempt 1)
+----------------------------------------------------------------------------------------------------
+NODE        PEERS  SYNCING   BLOCK   HASH
+university  2      false     330     0xfb5a0f76cef4b38975fa3cefa1a06ff8a41d4dc083f21835236140988697b62d
+ministry    2      false     330     0xfb5a0f76cef4b38975fa3cefa1a06ff8a41d4dc083f21835236140988697b62d
+verifier    2      false     330     0xfb5a0f76cef4b38975fa3cefa1a06ff8a41d4dc083f21835236140988697b62d
+----------------------------------------------------------------------------------------------------
+✔ OK: same block number and hash on the 3 nodes, 2 peers each, not syncing
+
+clique.getSigners() (2 signers)
+  0xad80c25394e628002dc2c3e01c6cfcbd7b6e647f  university-signer
+  0xc234413ace3f4a79289e853ede1d753027ab0d64  ministry-signer
+ALL CHECKS PASSED

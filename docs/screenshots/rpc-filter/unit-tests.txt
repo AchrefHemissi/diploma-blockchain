@@ -1,0 +1,24 @@
+✔ oversized body returns 413 and is not forwarded (2.805997ms)
+✔ invalid JSON returns -32700 (1.722992ms)
+✔ rate limit: 429 after the limit, each batch item counts (4.355844ms)
+✔ X-Forwarded-For is ignored by the rate limit (2.995509ms)
+✔ CORS preflight answers 204 with CORS headers (1.713525ms)
+✔ other HTTP methods are refused (1.217157ms)
+✔ upstream down: generic error that does not reveal the upstream URL (2.570541ms)
+✔ upstream timeout returns the same generic error (205.144551ms)
+✔ logs contain the method, status and IP but not the parameters (2.863917ms)
+✔ loadConfig requires UPSTREAM_URL (0.508511ms)
+✔ single call: extra keys (Method, PARAMS, to...) never reach the upstream (3.751353ms)
+✔ batch: extra keys are stripped from every item (1.876916ms)
+✔ duplicate 'method' keys: only the parsed value is forwarded, once (2.104149ms)
+✔ a forbidden method is still refused when an allowed one is hidden in another key (1.544146ms)
+✔ params that is not an array, or an id that is not string/number/null, gives -32600 (not forwarded) (3.68701ms)
+✔ null id and missing params are accepted; params defaults to [] (1.844438ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 330.201531

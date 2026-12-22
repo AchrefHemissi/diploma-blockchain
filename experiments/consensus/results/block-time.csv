@@ -1,3 +1,4 @@
-utc_time,network,first_block,last_block,gaps,mean_s,std_s,min_s,max_s,difficulty_start,difficulty_end
-2026-12-22T16:54:33.666Z,clique,200,300,100,5.000,0.000,5,5,2,2
-2026-12-22T17:02:19.986Z,pow,551,651,100,1.000,0.000,1,1,163286,171653
+utc_time,network,first_block,last_block,gaps,mean_s,std_s,min_s,max_s,difficulty_start,difficulty_end,wall_seconds,wall_blocks,wall_block_time_s,latest_ts_minus_clock_s
+2026-12-22T16:54:33.666Z,clique,200,300,100,5.000,0.000,5,5,2,2,,,,
+2026-12-22T17:02:19.986Z,pow,551,651,100,1.000,0.000,1,1,163286,171653,,,,
+2026-12-22T17:36:47.714Z,pow,997,1097,100,1.000,0.000,1,1,192117,201677,58.0,58,1.000,8.3

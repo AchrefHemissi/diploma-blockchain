@@ -18,4 +18,4 @@ export UNIVERSITY_SIGNER="$(read_addr university-signer)" || { echo "university-
 export MINISTRY_SIGNER="$(read_addr ministry-signer)" || { echo "ministry-signer missing in config/accounts.json" >&2; exit 1; }
 export LOCAL_UID="$(id -u)" LOCAL_GID="$(id -g)"
 
-docker compose -f "$CLIQUE/docker-compose.yml" up -d
+docker compose -f "$CLIQUE/docker-compose.yml" up -d --build   # --build: pick up changes to network/rpc-filter
