@@ -10,7 +10,8 @@
     "compile": "hardhat compile",
     "test": "hardhat test",
     "node": "hardhat node",
-    "accounts:create": "bash scripts/create-accounts.sh"
+    "accounts:create": "bash scripts/create-accounts.sh",
+    "test:filter": "node --test network/rpc-filter/filter.test.js"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "^5.0.0",

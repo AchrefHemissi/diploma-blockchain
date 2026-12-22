@@ -1,0 +1,155 @@
+// Read-only JSON-RPC filter in front of the Verifier node (README §4.5). Node 20, built-in modules only.
+// Only allow-listed methods are forwarded; everything else is answered here and never reaches Geth.
+//
+// Settings (environment):
+//   UPSTREAM_URL         required, e.g. http://verifier:8545  (must be the Verifier, never a signer node)
+//   PORT                 default 8080          HOST  default 0.0.0.0
+//   ALLOWED_METHODS      comma list, default eth_call,eth_chainId,eth_blockNumber,net_version
+//   RATE_LIMIT_PER_MIN   default 60 (JSON-RPC calls per client IP; each batch item counts)
+//   CORS_ORIGIN          default * (the data is public and read-only)
+//   UPSTREAM_TIMEOUT_MS  default 10000
+"use strict";
+const http = require("node:http");
+
+const MAX_BODY = 64 * 1024;
+const MAX_BATCH = 20;
+const MAX_UPSTREAM_RESPONSE = 1024 * 1024;
+const WINDOW_MS = 60_000;
+
+function loadConfig(env = process.env) {
+  if (!env.UPSTREAM_URL) throw new Error("UPSTREAM_URL is required");
+  const upstream = new URL(env.UPSTREAM_URL);
+  if (upstream.protocol !== "http:") throw new Error("UPSTREAM_URL must be http://");
+  return {
+    upstream,
+    port: Number(env.PORT || 8080),
+    host: env.HOST || "0.0.0.0",
+    allowed: new Set((env.ALLOWED_METHODS || "eth_call,eth_chainId,eth_blockNumber,net_version").split(",").map((s) => s.trim()).filter(Boolean)),
+    rateLimit: Number(env.RATE_LIMIT_PER_MIN || 60),
+    corsOrigin: env.CORS_ORIGIN || "*",
+    timeoutMs: Number(env.UPSTREAM_TIMEOUT_MS || 10_000),
+  };
+}
+
+const rpcError = (id, code, message) => ({ jsonrpc: "2.0", id: id ?? null, error: { code, message } });
+const safeName = (m) => (typeof m === "string" ? m.replace(/[^\w.]/g, "?").slice(0, 64) : "?");
+
+function createFilter(cfg, log = (line) => console.log(line)) {
+  const hits = new Map(); // ip -> { count, resetAt }
+
+  function over(ip, add, now = Date.now()) {
+    let e = hits.get(ip);
+    if (!e || e.resetAt <= now) { e = { count: 0, resetAt: now + WINDOW_MS }; hits.set(ip, e); }
+    e.count += add;
+    return e.count > cfg.rateLimit ? Math.ceil((e.resetAt - now) / 1000) : 0;
+  }
+  const sweep = setInterval(() => {
+    const now = Date.now();
+    for (const [ip, e] of hits) if (e.resetAt <= now) hits.delete(ip);
+  }, 10_000);
+  sweep.unref();
+
+  function send(res, status, body, extra = {}) {
+    const text = body === undefined ? "" : JSON.stringify(body);
+    res.writeHead(status, {
+      "Content-Type": "application/json",
+      "Access-Control-Allow-Origin": cfg.corsOrigin,
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+      "Access-Control-Max-Age": "600",
+      ...extra,
+    });
+    res.end(text);
+  }
+
+  function forward(payload, callback) {
+    let finished = false;
+    const cb = (...a) => { if (!finished) { finished = true; callback(...a); } };
+    const body = JSON.stringify(payload);
+    const u = cfg.upstream;
+    const req = http.request(
+      { hostname: u.hostname, port: u.port || 80, path: u.pathname || "/", method: "POST", timeout: cfg.timeoutMs,
+        headers: { "Content-Type": "application/json", "Content-Length": Buffer.byteLength(body) } },
+      (r) => {
+        const chunks = []; let size = 0;
+        r.on("data", (c) => { size += c.length; if (size > MAX_UPSTREAM_RESPONSE) { r.destroy(); cb(new Error("too large")); } else chunks.push(c); });
+        r.on("end", () => { if (size <= MAX_UPSTREAM_RESPONSE) cb(null, r.statusCode, Buffer.concat(chunks).toString()); });
+        r.on("error", cb);
+      }
+    );
+    req.on("timeout", () => req.destroy(new Error("timeout")));
+    req.on("error", cb);
+    req.end(body);
+  }
+
+  return http.createServer((req, res) => {
+    const ip = (req.socket.remoteAddress || "unknown").replace(/^::ffff:/, ""); // socket address only, never X-Forwarded-For
+    const line = (what, status) => log(`${new Date().toISOString()} ${ip} ${req.method} ${what} -> ${status}`);
+
+    if (req.method === "OPTIONS") { send(res, 204); return line("preflight", 204); }
+    if (req.method !== "POST") { send(res, 405, rpcError(null, -32600, "POST only"), { Allow: "POST, OPTIONS" }); return line("-", 405); }
+    if (req.url !== "/") { send(res, 404, rpcError(null, -32600, "not found")); return line("-", 404); }
+
+    // Cheap check before reading the body: a client that is already over the limit is refused at once.
+    const pre = over(ip, 0);
+    if (pre) { send(res, 429, rpcError(null, -32005, "rate limit exceeded"), { "Retry-After": String(pre) }); return line("-", 429); }
+
+    if (Number(req.headers["content-length"] || 0) > MAX_BODY) { send(res, 413, rpcError(null, -32600, "body too large")); req.resume(); return line("-", 413); }
+    const chunks = []; let size = 0; let aborted = false;
+    req.on("data", (c) => {
+      if (aborted) return;
+      size += c.length;
+      if (size > MAX_BODY) { aborted = true; send(res, 413, rpcError(null, -32600, "body too large")); line("-", 413); req.destroy(); }
+      else chunks.push(c);
+    });
+    req.on("end", () => {
+      if (aborted) return;
+      let payload;
+      try { payload = JSON.parse(Buffer.concat(chunks).toString("utf8")); }
+      catch { send(res, 400, rpcError(null, -32700, "parse error")); return line("-", 400); }
+
+      const isBatch = Array.isArray(payload);
+      const items = isBatch ? payload : [payload];
+      if (isBatch && (items.length === 0 || items.length > MAX_BATCH)) {
+        send(res, 400, rpcError(null, -32600, `batch must have 1 to ${MAX_BATCH} items`)); return line("batch", 400);
+      }
+      const names = items.map((i) => (i && typeof i === "object" ? i.method : undefined));
+      const tag = names.map(safeName).join(",");
+
+      const retry = over(ip, items.length);
+      if (retry) { send(res, 429, rpcError(null, -32005, "rate limit exceeded"), { "Retry-After": String(retry) }); return line(tag, 429); }
+
+      const bad = items.map((i, k) => !i || typeof i !== "object" || Array.isArray(i) || typeof names[k] !== "string" || !cfg.allowed.has(names[k]));
+      if (bad.some(Boolean)) {
+        const out = items.map((i, k) => {
+          const id = i && typeof i === "object" && !Array.isArray(i) ? i.id : null;
+          if (!bad[k]) return rpcError(id, -32600, "batch rejected: it contains a forbidden method");
+          return typeof names[k] === "string" ? rpcError(id, -32601, "method not allowed") : rpcError(id, -32600, "invalid request");
+        });
+        send(res, 200, isBatch ? out : out[0]); return line(tag, 200);
+      }
+
+      forward(payload, (err, status, text) => {
+        if (err) {
+          const ids = items.map((i) => i.id);
+          const out = ids.map((id) => rpcError(id, -32000, "upstream unavailable"));
+          send(res, 502, isBatch ? out : out[0]); return line(tag, 502);
+        }
+        res.writeHead(status, {
+          "Content-Type": "application/json",
+          "Access-Control-Allow-Origin": cfg.corsOrigin,
+        });
+        res.end(text); line(tag, status);
+      });
+    });
+    req.on("error", () => {});
+  }).on("close", () => clearInterval(sweep));
+}
+
+module.exports = { createFilter, loadConfig };
+
+if (require.main === module) {
+  let cfg;
+  try { cfg = loadConfig(); } catch (e) { console.error("config error:", e.message); process.exit(1); }
+  createFilter(cfg).listen(cfg.port, cfg.host, () => console.log(`rpc-filter on ${cfg.host}:${cfg.port}, allowed: ${[...cfg.allowed].join(",")}, limit ${cfg.rateLimit}/min`));
+}
