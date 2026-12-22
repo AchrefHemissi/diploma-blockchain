@@ -1,0 +1,5 @@
+campaign.sh while the Clique network is stopped (expect: stops at the first failure):
+######## campaign: clique run 5 of 5..7 (19:02:29Z) ########
+REFUSED: clique-university is not running (network/clique/scripts/start.sh)
+######## campaign STOPPED: run 5 failed. Fix the cause, then resume with: experiments/consensus/campaign.sh clique 5 7 --settle=10 ########
+exit code: 1

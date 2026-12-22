@@ -23,6 +23,9 @@ fi
 for n in university ministry verifier; do
   [[ "$(docker inspect -f '{{.State.Running}}' "$NET-$n" 2>/dev/null)" == "true" ]] || { echo "REFUSED: $NET-$n is not running (network/$NET/scripts/start.sh)" >&2; exit 1; }
 done
+"$ROOT/network/$NET/scripts/snapshot.sh" || { echo "REFUSED: snapshot.sh did not say OK (3 nodes, same block and hash, 2 peers each, not syncing)" >&2; exit 1; }
+if (( SETTLE > 0 )); then echo "Settling for $SETTLE s before measuring..."; sleep "$SETTLE"; fi
+
 head_info() { (cd "$ROOT" && node -e '
   const {JsonRpcProvider}=require("ethers"); const c=require("./config/networks.json")[process.argv[1]];
   const p=new JsonRpcProvider(c.university); p.getBlock("latest").then(b=>{console.log(b.number+" "+b.difficulty);p.destroy()})' "$NET"); }

@@ -39,18 +39,18 @@ async function main() {
   const rows = [];
   for (let i = 1; i <= count; i++) {
     const sendUtc = new Date().toISOString();
-    const t0 = performance.now();
+    const t0 = Date.now();
     let row = { i, send_utc: sendUtc, hash: "", block: "", ms: "", status: "" };
     try {
       const tx = await wallet.sendTransaction({ to, value: parseEther("0.001"), nonce, gasLimit: 21000, type: 2, maxFeePerGas: fee.maxFeePerGas, maxPriorityFeePerGas: fee.maxPriorityFeePerGas });
       nonce++;
       row.hash = tx.hash;
       let receipt = null;
-      while (!receipt && performance.now() - t0 < TIMEOUT_MS) {
+      while (!receipt && Date.now() - t0 < TIMEOUT_MS) {
         receipt = await provider.getTransactionReceipt(tx.hash);
         if (!receipt) await sleep(POLL_MS);
       }
-      const ms = performance.now() - t0;
+      const ms = Date.now() - t0;
       if (receipt) { row = { ...row, block: receipt.blockNumber, ms: ms.toFixed(0), status: receipt.status === 1 ? "ok" : "reverted" }; }
       else row.status = "timeout";
     } catch (e) {

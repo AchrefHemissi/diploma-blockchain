@@ -5,7 +5,7 @@
 //      --from-block=H: never use blocks before H, even if fewer than N blocks remain (at least 10 are needed).
 //      A chain that was stopped and restarted has one huge timestamp gap; run-all.sh passes the head of the run.
 //   2. wall-clock block time: the head block number is read, the script waits SECONDS (default 30), reads it
-//      again, and divides the elapsed real time by the number of new blocks. It also prints how far the latest
+//      again, and divides the elapsed time (Date.now and, as a second value, performance.now) by the number of new blocks. It also prints how far the latest
 //      block timestamp is from this machine's clock (positive = timestamp ahead of real time).
 // Reads the last N+1 blocks (block 0 excluded: its timestamp is 0), prints count, mean, sample standard
 // deviation, min and max of the timestamp gaps, and the difficulty at the start and end of the window.
@@ -37,11 +37,15 @@ async function main() {
     process.exit(1);
   }
   // wall-clock metric first, so the timestamp window below ends after it
-  const w0 = { t: Date.now(), n: await provider.getBlockNumber() };
+  const w0 = { t: Date.now(), m: performance.now(), n: await provider.getBlockNumber() };
   await new Promise((r) => setTimeout(r, wallSecs * 1000));
-  const w1 = { t: Date.now(), n: await provider.getBlockNumber() };
+  const w1 = { t: Date.now(), m: performance.now(), n: await provider.getBlockNumber() };
   const wallBlocks = w1.n - w0.n, wallElapsed = (w1.t - w0.t) / 1000;
   const wallBT = wallBlocks > 0 ? wallElapsed / wallBlocks : NaN;
+  // second elapsed time from the monotonic timer: in WSL2 Date.now() was seen to advance slower than it
+  // (see experiments/conditions.md), so both are recorded
+  const monoElapsed = (w1.m - w0.m) / 1000;
+  const monoBT = wallBlocks > 0 ? monoElapsed / wallBlocks : NaN;
 
   const head = await provider.getBlockNumber();
   const minFirst = Math.max(1, fromBlock);
@@ -64,13 +68,14 @@ async function main() {
   console.log(`difficulty: start=${d0}  end=${d1}`);
   const lastTs = blocks[blocks.length - 1].timestamp;
   const skew = lastTs - Date.now() / 1000;
-  console.log(`wall clock: ${wallBlocks} new blocks in ${wallElapsed.toFixed(1)} s -> ${wallBT.toFixed(2)} s per block`);
+  console.log(`wall clock (Date.now):        ${wallBlocks} new blocks in ${wallElapsed.toFixed(1)} s -> ${wallBT.toFixed(2)} s per block`);
+  console.log(`monotonic (performance.now):  ${wallBlocks} new blocks in ${monoElapsed.toFixed(1)} s -> ${monoBT.toFixed(2)} s per block`);
   console.log(`latest block timestamp minus this machine's clock: ${skew.toFixed(1)} s (positive = ahead of real time)`);
 
   const csv = path.join(__dirname, "results", "block-time.csv");
   fs.mkdirSync(path.dirname(csv), { recursive: true });
-  if (!fs.existsSync(csv)) fs.writeFileSync(csv, "utc_time,network,first_block,last_block,gaps,mean_s,std_s,min_s,max_s,difficulty_start,difficulty_end,wall_seconds,wall_blocks,wall_block_time_s,latest_ts_minus_clock_s,run,note\n");
-  fs.appendFileSync(csv, [new Date().toISOString(), net, first, head, gaps.length, mean.toFixed(3), std.toFixed(3), min, max, d0, d1, wallElapsed.toFixed(1), wallBlocks, wallBT.toFixed(3), skew.toFixed(1), run, note].join(",") + "\n");
+  if (!fs.existsSync(csv)) fs.writeFileSync(csv, "utc_time,network,first_block,last_block,gaps,mean_s,std_s,min_s,max_s,difficulty_start,difficulty_end,wall_seconds,wall_blocks,wall_block_time_s,latest_ts_minus_clock_s,run,note,wall_seconds_monotonic,wall_block_time_mono_s\n");
+  fs.appendFileSync(csv, [new Date().toISOString(), net, first, head, gaps.length, mean.toFixed(3), std.toFixed(3), min, max, d0, d1, wallElapsed.toFixed(1), wallBlocks, wallBT.toFixed(3), skew.toFixed(1), run, note, monoElapsed.toFixed(1), monoBT.toFixed(3)].join(",") + "\n");
   provider.destroy();
 }
 main().catch((e) => { console.error("error:", e.shortMessage || e.message); process.exit(1); });

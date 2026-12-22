@@ -11,16 +11,21 @@ One network at a time (stop the other with its `stop.sh`; the chain is kept). Ru
 # one full measurement run (refuses to start if the other network is running; snapshot.sh must be OK)
 experiments/consensus/run-all.sh <pow|clique> <run-number>     # run 0 = trial run, not part of the 10
 
+# several runs in a row; stops at the first failure and can resume from a run number
+experiments/consensus/campaign.sh <pow|clique> <first-run> <last-run>
+
 # the pieces, each usable alone
 experiments/consensus/cpu.sh <pow|clique> [120] [run]                          # CPU of the 3 containers every ~2 s
-node experiments/consensus/block-time.js <pow|clique> [100] [--wall=30] [--run=N]  # timestamp gaps + wall-clock block time
+node experiments/consensus/block-time.js <pow|clique> [100] [--wall=30] [--run=N]  # timestamp gaps + wall-clock block time (30 s alone; run-all.sh uses 120 s)
 node experiments/consensus/confirmation.js <pow|clique> [10] [--run=N]         # send to receipt, 100 ms polling
 node experiments/consensus/traffic.js <pow|clique> <seconds>                   # one transfer every 3 s, no waiting
 ```
 
-`run-all.sh` order: snapshot OK, settle 180 s, CPU 120 s, block time (last 100 blocks + 30 s wall clock), 10 confirmations, then one row in `results/runs.csv` with the start and end time, head block and difficulty. Options: `--settle=S`, `--cpu-seconds=S`, `--count=N`.
+`run-all.sh` order: `snapshot.sh` must say OK (otherwise it stops), settle 180 s, then CPU 120 s, 10 confirmations, block time (up to 100 blocks that were produced after the settle period, with a 120 s wall-clock window), then one row in `results/runs.csv` with the start and end time, head block and difficulty. Options: `--settle=S`, `--cpu-seconds=S`, `--wall-seconds=S`, `--count=N`.
 
-Output in `results/`: raw CSV per script (`cpu-<net>-run<N>-<time>.csv`, `confirmation-<net>-run<N>-<time>.csv`), summaries (`cpu-summary.csv`, `block-time.csv`, `confirmation-summary.csv`, `runs.csv`), all with the run number. `block-time.js` exits with an error if the chain has fewer than N+1 blocks after block 0.
+Output in `results/`: raw CSV per script (`cpu-<net>-run<N>-<time>.csv`, `confirmation-<net>-run<N>-<time>.csv`), summaries (`cpu-summary.csv`, `block-time.csv`, `confirmation-summary.csv`, `runs.csv`), all with the run number. `campaign.sh` calls `run-all.sh` for each run number in turn and stops at the first failure with the command to resume (`campaign.sh <net> <failed-run> <last-run>`); options such as `--settle=30` are passed through. Proofs: `proof/run-all-live-proof.txt` (snapshot and settle steps, a short live Clique run that is not kept in `results/`) and `proof/campaign-stops-on-failure.txt`.
+
+`block-time.js` exits with an error if the chain has fewer than N+1 blocks after block 0.
 
 **Notes on the scripts**
 - `confirmation.js` polls the receipt every 100 ms itself (ethers' default 4 s polling would distort a 1 to 5 s delay) and waits a random 0 to 5 s between transfers. Without that pause every transfer would be sent right after a block, and Clique (period 5 s) would always show close to the full period.
@@ -74,7 +79,9 @@ Two problems found while validating the scripts, both fixed in `run-all.sh`:
 1. A chain that was stopped and restarted has one huge timestamp gap at the restart (2098 s for Clique in a first attempt, because the window reached back across the stop). The block-time window now starts after the settle period.
 2. After a restart PoW miners need 1 to 2 minutes to rebuild their DAG (gaps of 109 s and 41 s at the start of the first PoW attempt). The settle period (180 s by default) covers it and the window starts after it.
 
-The window therefore holds fewer than 100 blocks (41 for PoW, 60 for Clique) in a default run. The wall-clock window of `run-all.sh` is 120 s by default, because 30 s caught only 5 PoW blocks.
+The window therefore holds fewer than 100 blocks (41 for PoW, 60 for Clique) in a default run. The wall-clock window of `run-all.sh` is 120 s by default, because 30 s caught only 5 PoW blocks. A 120 s timer lasts about 116.3 s of real time in this WSL2 setup (see [`../conditions.md`](../conditions.md), "Clocks"), so the window is recorded with both elapsed times.
+
+How run 0 was taken: the chains were already running and in agreement, but `run-all.sh` had lost its `snapshot.sh` check and settle step by mistake at that point (restored afterwards, with a live proof in the pull request). The confirmation delays of run 0 were timed with `performance.now()`, which runs about 3% fast here, so they are about 3% too high; `confirmation.js` now uses `Date.now()`.
 
 ## Follow-up: PoW timestamps against the clock (observation only)
 
