@@ -32,7 +32,47 @@ Output in `results/`: raw CSV per script (`cpu-<net>-run<N>-<time>.csv`, `confir
 - `traffic.js` counts nonces locally; if a send fails it logs it, re-reads the pending nonce and continues. It prints sent, confirmed, pending and failed.
 - Transfers are 0.001 ETH (0.0001 ETH for `traffic.js`) from `outsider` to `university-issuer`, through the University RPC.
 
-## Results
+## Campaign results (10 runs per network)
+
+Ten runs per network with `campaign.sh` (runs 1 to 10, defaults: 180 s settle, 120 s CPU window, 10 transfers, 120 s wall-clock window), one network at a time, no transactions other than the 10 test transfers of each run. PoW genesis difficulty `0x16e360`. Conditions: [`../conditions.md`](../conditions.md). Statistics: `node experiments/consensus/summarize.js` (mean and sample standard deviation **across the 10 run means**; run 0 and the "old difficulty" rows are excluded; it also checks that every run is present exactly once). Raw files: `results/`; summary: `results/summary.json`, `results/summary.md`.
+
+| Metric (mean ± SD across the run means) | PoW | Clique |
+|---|---|---|
+| CPU University (% of one core) | 99.0 ± 0.8 | 0.3 ± 0.0 |
+| CPU Ministry (% of one core) | 98.8 ± 0.9 | 0.3 ± 0.0 |
+| CPU Verifier (% of one core) | 0.14 ± 0.04 | 0.29 ± 0.04 |
+| Block time, timestamp gaps (s) | 9.11 ± 1.61 | 5.00 ± 0.00 |
+| Block time, wall clock (s) | 11.94 ± 4.92 | 5.17 ± 0.07 |
+| Confirmation delay (s) | 9.44 ± 1.45 | 3.54 ± 0.36 |
+| Runs used | 10 | 10 |
+
+**Idle CPU** (the main result): each PoW mining node used about one full core (99.0% and 98.8% of one core) while nobody was sending transactions. The Clique signers used 0.3%, about 300 times less. The Verifier, which only checks blocks, used 0.14% (PoW) and 0.29% (Clique).
+
+![CPU per node while idle: PoW miners about 99% of one core, Clique signers 0.3%](charts/cpu-idle.svg)
+
+**Block time** (secondary):
+
+![Block time from timestamp gaps: PoW 9.11 s, Clique 5.00 s](charts/block-time.svg)
+
+**Confirmation delay** (send to receipt, mean of 10 transfers per run):
+
+![Confirmation delay: PoW 9.44 s, Clique 3.54 s](charts/confirmation.svg)
+
+### Interpretation
+
+- **Cost while idle is the clearest difference.** PoW keeps its miners busy whether or not there is anything to record: here two miners with one thread each held two cores at about 99% for the whole run, without a single diploma being issued. The Clique signers stayed at 0.3%. A diploma registry is written to rarely (a class at a time), so for most of its life the chain would be idle, and this idle cost is the one that matters.
+- **Block time matters less for this use.** Clique blocks came every 5.00 s in all 10 runs (the `period`, standard deviation 0.00). PoW blocks averaged 9.11 s with a spread of 1.61 s between runs (7.1 s to 13.0 s), as expected for a random mining process whose difficulty was set to aim at 13 s. A diploma is issued once and verified later, so waiting 9 s instead of 4 s for a confirmation (9.44 s against 3.54 s here) has little practical weight.
+- **What this does not show.** The measurements say nothing about security: the PoW network here has two miners and a tiny difficulty, so it would not resist an attacker, and a real one would cost far more energy than one core per node. Clique's low cost comes from trusting its two signers. The numbers are one machine, empty blocks, and other programs running in the background.
+
+### What to know when reading the numbers
+
+- **Complete data.** The completeness check found every run present exactly once for both networks, all 100 transfers per network confirmed, and no sign of a clock step in the wall-clock windows.
+- **Run 5 of PoW was repeated.** In the first attempt the WSL real-time clock jumped forward by about 6 minutes during the confirmation step and caused a false timeout (9 of 10 transfers confirmed). The first attempt is kept, unchanged, in [`excluded/pow-run5-clock-jump/`](excluded/pow-run5-clock-jump/) with its removed rows, and is not in the averages. `confirmation.js` was changed to time the wait with the monotonic timer.
+- **The wall-clock block time is a coarse estimate.** Each 2-minute window holds about 15 PoW blocks or 23 Clique blocks, so one block more or less moves the value by about 7% (PoW) or 4% (Clique). The Clique value (5.17 s) sits above the 5.00 s of the timestamps for that reason. For PoW one run (run 6) had only 5 blocks in its window (23.84 s per block) while its timestamp gaps averaged 9.77 s; this single window is the main reason for the large spread (4.92 s). The timestamp gaps are the better block-time figure.
+- **PoW CPU rose slightly over the campaign:** the University node went from 97.8% in run 1 to about 99.7% in runs 8 to 10. This was observed and not investigated.
+- **Timers.** A 120 s window lasts about 116 s of real time in this WSL2 setup (see [`../conditions.md`](../conditions.md)); the CPU percentages are not affected.
+
+## First measurement (1 run, old PoW difficulty)
 
 **Block time** (timestamp gaps of 100 consecutive blocks)
 
@@ -99,7 +139,7 @@ How run 0 was taken: the chains were already running and in agreement, but `run-
 
 What this shows: in the later run the wall-clock block time (1.00 to 1.02 s) matches the timestamp gaps (1 s), and the timestamps were ahead of the clock by several seconds. The wall-clock block time was not constant across the session (1.24 s earlier, about 1.0 s later). I did not establish why the timestamps are ahead or why every gap is exactly 1 s, so no cause is claimed here. `block-time.csv` now has the wall-clock columns (empty for the first two rows, taken before the metric existed).
 
-## Interpretation
+## Interpretation of the first measurement
 
 - Clique block time is set by `period` (5 s) and was exactly 5 s in this window. PoW block time depends on difficulty and hash power: with this very low difficulty it is about 1 s, and the difficulty keeps rising, so the PoW figure drifts and is not a property of the protocol.
 - The PoW timestamp gaps of exactly 1 s with zero deviation are not a precise block time. They were checked in a follow-up (section above): the timestamps ran ahead of the clock, and the wall-clock block time was not always 1 s. The explanation first written here (blocks found faster than the timestamp resolution) was not supported by the wall-clock number measured then (1.24 s per block) and has been removed.
