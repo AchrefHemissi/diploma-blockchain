@@ -129,6 +129,8 @@ Transfers sent / confirmed & 80 / 80 & 80 / 80 \\
 
 \paragraph{Interpretation.} The Verifier returned with its two peers (static peers in \fpath{config.toml}), synced alone and agreed with the others. Nothing was lost. A verifier that goes offline needs no manual action.
 
+The two catch-up times cannot be compared. On PoW only one block was produced during the outage (the University went from block 1118 to 1119, see \cref{app:states}), and the test accepts a difference of one block. So the Verifier was already within the accepted distance when it restarted, and the 3.3 s is mostly the restart time of the container, not a synchronization speed. On Clique, blocks kept coming every 5 s, so the Verifier had a real gap to close. We draw no conclusion about which protocol synchronizes faster.
+
 \paragraph{Limits.} One run. The catch-up covers only a 2-minute gap.
 
 \subsubsection{Test b: disconnect the Verifier from the network}
