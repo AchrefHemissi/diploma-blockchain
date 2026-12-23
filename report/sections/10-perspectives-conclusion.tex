@@ -5,7 +5,7 @@
 
 \begin{itemize}
   \item \textbf{Finish the registry.} Write the contract and its tests, the Merkle tooling and the two applications, deploy on both networks and measure the gas of single and batch issuance (\cref{sec:design,sec:functional,sec:results}).
-  \item \textbf{Variant B.} Deploy the same contract on a public Ethereum test network, use a published list of trusted issuers, and measure the time to inclusion and to finality. This removes the dependence on old Geth and gives finality.
+  \item \textbf{Variant B.} We did not build it because public deployment was out of scope. A next step is to deploy the same contract on a public Ethereum test network, use a published list of trusted issuers, and measure the time to inclusion and to finality. This would remove the dependence on old Geth and give finality.
   \item \textbf{More signers on separate hosts.} Run three or more signers on different machines. This tolerates one failure and makes the independence of signers real.
   \item \textbf{Repeat the resilience tests.} Several runs per test, including partial and flapping splits, and a split in a larger signer set, so that results can be given as means and deviations.
   \item \textbf{Harden the filter.} TLS, authentication, and the client address taken from a trusted reverse proxy.

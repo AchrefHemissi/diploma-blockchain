@@ -1,4 +1,4 @@
-// Decrypts Geth keystore files for Hardhat networks (pow, clique, testnet).
+// Decrypts Geth keystore files for Hardhat networks (pow, clique).
 // Layout (as written by geth --keystore): <KEYS_DIR>/<name>/UTC--*  and  <KEYS_DIR>/<name>/password.txt
 // Missing keys are skipped: compile and hardhat/localhost networks work without any key.
 const fs = require("fs");
