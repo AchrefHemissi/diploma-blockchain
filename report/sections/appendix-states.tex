@@ -1,0 +1,175 @@
+\section{States of the three nodes in the resilience tests}
+\label{app:states}
+
+Each cell shows \emph{block number, first 8 hex digits of the block hash, peers, pending transactions}. If the queued count is not zero it is added as ``+q''. A star marks a node whose state could not be read. The values come from the file \texttt{states.jsonl} of each test folder in \texttt{experiments/resilience/results/}. The labels are those written by the test scripts, in the order recorded. Block numbers and hashes of the three nodes should be read side by side: equal values mean the nodes agree.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+% source: experiments/resilience/results/pow-verifier-stop/states.jsonl
+\begin{longtable}{@{}p{3.1cm}lll@{}}
+\caption{Test a: stop the Verifier, PoW. Cell: block, hash (8 digits), peers, pending.}\\
+\toprule
+State & University & Ministry & Verifier \\
+\midrule
+\endfirsthead
+\toprule
+State & University & Ministry & Verifier \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{before} & 1118, 08f19304, 2p, 0 & 1118, 08f19304, 2p, 0 & 1118, 08f19304, 2p, 0 \\
+\texttt{during-60s} & 1118, 08f19304, 1p, 23 & 1118, 08f19304, 1p, 23 & n/a* \\
+\texttt{during-120s} & 1119, 91f83ec5, 1p, 13 & 1119, 91f83ec5, 1p, 13 & n/a* \\
+\texttt{after-catch-up} & 1119, 91f83ec5, 2p, 14 & 1119, 91f83ec5, 2p, 14 & 1118, 08f19304, 2p, 0 \\
+\texttt{after-recovery} & 1132, 2ae8d322, 2p, 0 & 1132, 2ae8d322, 2p, 0 & 1132, 2ae8d322, 2p, 0 \\
+\end{longtable}
+
+% source: experiments/resilience/results/clique-verifier-stop/states.jsonl
+\begin{longtable}{@{}p{3.1cm}lll@{}}
+\caption{Test a: stop the Verifier, Clique. Cell: block, hash (8 digits), peers, pending.}\\
+\toprule
+State & University & Ministry & Verifier \\
+\midrule
+\endfirsthead
+\toprule
+State & University & Ministry & Verifier \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{before} & 1662, 91314967, 2p, 0 & 1662, 91314967, 2p, 0 & 1662, 91314967, 2p, 0 \\
+\texttt{during-60s} & 1676, a48cd19f, 1p, 2 & 1676, a48cd19f, 1p, 2 & n/a* \\
+\texttt{during-120s} & 1688, a1e018b4, 1p, 2 & 1688, a1e018b4, 1p, 2 & n/a* \\
+\texttt{after-catch-up} & 1691, 782663fd, 2p, 1 & 1691, 782663fd, 2p, 1 & 1691, 782663fd, 2p, 1 \\
+\texttt{after-recovery} & 1711, 66abc743, 2p, 0 & 1711, 66abc743, 2p, 0 & 1711, 66abc743, 2p, 0 \\
+\end{longtable}
+
+% source: experiments/resilience/results/pow-verifier-disconnect/states.jsonl
+\begin{longtable}{@{}p{3.1cm}lll@{}}
+\caption{Test b: disconnect the Verifier, PoW. Cell: block, hash (8 digits), peers, pending.}\\
+\toprule
+State & University & Ministry & Verifier \\
+\midrule
+\endfirsthead
+\toprule
+State & University & Ministry & Verifier \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{before} & 1137, 1b440d77, 2p, 0 & 1137, 1b440d77, 2p, 0 & 1137, 1b440d77, 2p, 0 \\
+\texttt{during-60s} & 1148, fd66b547, 1p, 1 & 1148, fd66b547, 1p, 1 & 1139, 62921335, 0p, 1 \\
+\texttt{during-120s} & 1154, da844b53, 1p, 5 & 1154, da844b53, 1p, 5 & 1139, 62921335, 0p, 1 \\
+\texttt{after-catch-up} & 1156, 864e6349, 2p, 1 & 1156, 864e6349, 2p, 1 & 1156, 864e6349, 2p, 1 \\
+\texttt{after-recovery} & 1169, e52d4b30, 2p, 0 & 1169, e52d4b30, 2p, 0 & 1169, e52d4b30, 2p, 0 \\
+\end{longtable}
+
+% source: experiments/resilience/results/clique-verifier-disconnect/states.jsonl
+\begin{longtable}{@{}p{3.1cm}lll@{}}
+\caption{Test b: disconnect the Verifier, Clique. Cell: block, hash (8 digits), peers, pending.}\\
+\toprule
+State & University & Ministry & Verifier \\
+\midrule
+\endfirsthead
+\toprule
+State & University & Ministry & Verifier \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{before} & 1711, 66abc743, 2p, 0 & 1711, 66abc743, 2p, 0 & 1711, 66abc743, 2p, 0 \\
+\texttt{during-60s} & 1725, 4139d42d, 1p, 2 & 1725, 4139d42d, 1p, 2 & 1713, dc687fef, 0p, 1 \\
+\texttt{during-120s} & 1737, 8772f446, 1p, 2 & 1737, 8772f446, 1p, 2 & 1713, dc687fef, 0p, 1 \\
+\texttt{after-catch-up} & 1740, 97b34208, 2p, 1 & 1740, 97b34208, 2p, 1 & 1740, 97b34208, 2p, 1 \\
+\texttt{after-recovery} & 1760, 4a9ff7a4, 2p, 0 & 1760, 4a9ff7a4, 2p, 0 & 1760, 4a9ff7a4, 2p, 0 \\
+\end{longtable}
+
+% source: experiments/resilience/results/pow-split-reconnect/states.jsonl
+\begin{longtable}{@{}p{3.1cm}lll@{}}
+\caption{Tests c and d: split and reconnect, PoW. Cell: block, hash (8 digits), peers, pending.}\\
+\toprule
+State & University & Ministry & Verifier \\
+\midrule
+\endfirsthead
+\toprule
+State & University & Ministry & Verifier \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{before-split} & 1018, 19aa7afa, 2p, 0 & 1018, 19aa7afa, 2p, 0 & 1018, 19aa7afa, 2p, 0 \\
+\texttt{split-start} & 1019, 0137241e, 2p, 0 & 1018, 19aa7afa, 2p, 0 & 1018, 19aa7afa, 2p, 0 \\
+\texttt{split-1min} & 1024, 59c8e62e, 0p, 0 & 1018, 19aa7afa, 1p, 2 & 1018, 19aa7afa, 1p, 2 \\
+\texttt{split-2min} & 1026, 8b48c9b4, 0p, 0 & 1022, 4051e6e2, 1p, 0 & 1022, 4051e6e2, 1p, 0 \\
+\texttt{split-3min} & 1027, c1fd34d6, 0p, 0 & 1025, e7e11986, 1p, 0 & 1025, e7e11986, 1p, 0 \\
+\texttt{split-4min} & 1031, ebda6af1, 0p, 0 & 1026, 46ac2073, 1p, 0 & 1026, 46ac2073, 1p, 0 \\
+\texttt{split-5min} & 1035, 9c21cad7, 0p, 0 & 1027, 0f1a77ac, 1p, 0 & 1027, 0f1a77ac, 1p, 0 \\
+\texttt{after-reconnect} & 1040, 2cb558e4, 2p, 0 & 1040, 2cb558e4, 2p, 0 & 1040, 2cb558e4, 2p, 0 \\
+\texttt{after-recovery} & 1040, 2cb558e4, 2p, 0 & 1040, 2cb558e4, 2p, 0 & 1040, 2cb558e4, 2p, 0 \\
+\end{longtable}
+
+% source: experiments/resilience/results/clique-split-reconnect/states.jsonl
+\begin{longtable}{@{}p{3.1cm}lll@{}}
+\caption{Tests c and d: split and reconnect, Clique. Cell: block, hash (8 digits), peers, pending.}\\
+\toprule
+State & University & Ministry & Verifier \\
+\midrule
+\endfirsthead
+\toprule
+State & University & Ministry & Verifier \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{before-split} & 1760, 4a9ff7a4, 2p, 0 & 1760, 4a9ff7a4, 2p, 0 & 1760, 4a9ff7a4, 2p, 0 \\
+\texttt{split-start} & 1762, fb66a526, 2p, 0 & 1761, bb0eb83e, 2p, 0 & 1761, bb0eb83e, 2p, 0 \\
+\texttt{split-1min} & 1762, fb66a526, 0p, 2 & 1761, bb0eb83e, 1p, 2 & 1761, bb0eb83e, 1p, 2 \\
+\texttt{split-2min} & 1762, fb66a526, 0p, 2 & 1761, bb0eb83e, 1p, 2 & 1761, bb0eb83e, 1p, 2 \\
+\texttt{split-3min} & 1762, fb66a526, 0p, 2 & 1761, bb0eb83e, 1p, 2 & 1761, bb0eb83e, 1p, 2 \\
+\texttt{split-4min} & 1762, fb66a526, 0p, 2 & 1761, bb0eb83e, 1p, 2 & 1761, bb0eb83e, 1p, 2 \\
+\texttt{split-5min} & 1762, fb66a526, 0p, 2 & 1761, bb0eb83e, 1p, 2 & 1761, bb0eb83e, 1p, 2 \\
+\texttt{after-reconnect} & 1767, 10314060, 2p, 0 & 1767, 10314060, 2p, 0 & 1767, 10314060, 2p, 0 \\
+\texttt{after-recovery} & 1767, 10314060, 2p, 0 & 1767, 10314060, 2p, 0 & 1767, 10314060, 2p, 0 \\
+\end{longtable}
+
+% source: experiments/resilience/results/pow-ministry-stop/states.jsonl
+\begin{longtable}{@{}p{3.1cm}lll@{}}
+\caption{Test e: stop the Ministry, PoW. Cell: block, hash (8 digits), peers, pending.}\\
+\toprule
+State & University & Ministry & Verifier \\
+\midrule
+\endfirsthead
+\toprule
+State & University & Ministry & Verifier \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{before} & 1097, cf075a81, 2p, 0 & 1097, cf075a81, 2p, 0 & 1097, cf075a81, 2p, 0 \\
+\texttt{during-60s} & 1101, 4314de3b, 1p, 4 & n/a* & 1101, 4314de3b, 1p, 4 \\
+\texttt{during-120s} & 1107, cc545554, 1p, 1 & n/a* & 1107, cc545554, 1p, 1 \\
+\texttt{after-recovery} & 1118, 08f19304, 2p, 0 & 1118, 08f19304, 2p, 0 & 1118, 08f19304, 2p, 0 \\
+\end{longtable}
+
+% source: experiments/resilience/results/clique-ministry-stop/states.jsonl
+\begin{longtable}{@{}p{3.1cm}lll@{}}
+\caption{Test e: stop the Ministry, Clique. Cell: block, hash (8 digits), peers, pending.}\\
+\toprule
+State & University & Ministry & Verifier \\
+\midrule
+\endfirsthead
+\toprule
+State & University & Ministry & Verifier \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{before} & 1767, 10314060, 2p, 0 & 1767, 10314060, 2p, 0 & 1767, 10314060, 2p, 0 \\
+\texttt{during-60s} & 1780, c159cc96, 1p, 21 & n/a* & 1780, c159cc96, 1p, 21 \\
+\texttt{during-120s} & 1780, c159cc96, 1p, 41 & n/a* & 1780, c159cc96, 1p, 41 \\
+\texttt{after-recovery} & 1803, e5d48b9d, 2p, 0 & 1803, e5d48b9d, 2p, 0 & 1803, e5d48b9d, 2p, 0 \\
+\end{longtable}
+
+\endgroup

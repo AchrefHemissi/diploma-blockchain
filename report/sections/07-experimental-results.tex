@@ -94,7 +94,7 @@ Runs used & 10 & 10 \\
 \subsection{Resilience tests}
 \label{sec:resilience}
 
-\paragraph{Common protocol.} Each test ran \emph{once} on PoW and \emph{once} on Clique, one network at a time (\fpath{experiments/resilience/}). Before and after each test, \fpath{snapshot.sh} must report agreement on the three nodes. Per node, a state line is recorded before, during and after the fault: block number, hash, peers, syncing state and transaction pool. \fpath{traffic.js} sends one transfer every 3 s during tests a, b and e. Node logs are saved, and the lines ``Chain reorg detected'' are extracted. Scripts: \fpath{t1-verifier-stop.sh}, \fpath{t2-verifier-disconnect.sh}, \fpath{t3-split-reconnect.sh}, \fpath{t4-ministry-stop.sh}. Run: \fpath{experiments/resilience/run-tests.sh <pow|clique>}.
+\paragraph{Common protocol.} Each test ran \emph{once} on PoW and \emph{once} on Clique, one network at a time (\fpath{experiments/resilience/}). Before and after each test, \fpath{snapshot.sh} must report agreement on the three nodes. Per node, a state line is recorded before, during and after the fault: block number, hash, peers, syncing state and transaction pool. \fpath{traffic.js} sends one transfer every 3 s during tests a, b and e. Node logs are saved, and the lines ``Chain reorg detected'' are extracted. Scripts: \fpath{t1-verifier-stop.sh}, \fpath{t2-verifier-disconnect.sh}, \fpath{t3-split-reconnect.sh}, \fpath{t4-ministry-stop.sh}. Run: \texttt{experiments/resilience/run-tests.sh <pow|clique>}.
 
 \paragraph{Limit of all tests.} One run per test and network. The numbers show what happened in that run, not how much it varies. For PoW, block production is random and one run says little about a typical block time.
 
@@ -129,15 +129,17 @@ Transfers sent / confirmed & 80 / 80 & 80 / 80 \\
 
 \paragraph{Interpretation.} The Verifier returned with its two peers (static peers in \fpath{config.toml}), synced alone and agreed with the others. Nothing was lost. A verifier that goes offline needs no manual action.
 
+The two catch-up times cannot be compared. On PoW only one block was produced during the outage (the University went from block 1118 to 1119, see \cref{app:states}), and the test accepts a difference of one block. So the Verifier was already within the accepted distance when it restarted, and the 3.3 s is mostly the restart time of the container, not a synchronization speed. On Clique, blocks kept coming every 5 s, so the Verifier had a real gap to close. We draw no conclusion about which protocol synchronizes faster.
+
 \paragraph{Limits.} One run. The catch-up covers only a 2-minute gap.
 
 \subsubsection{Test b: disconnect the Verifier from the network}
 
 \paragraph{Protocol and commands.} The container keeps running but loses its network for 2 minutes. It is reconnected with the same IP and the aliases that the RPC filter uses to find it.
 \begin{verbatim}
-docker network disconnect <net>-net <net>-verifier        # wait 120 s
+docker network disconnect <net>_<net>-net <net>-verifier        # wait 120 s
 docker network connect --ip <ip> --alias verifier \
-    --alias <net>-verifier <net>-net <net>-verifier
+    --alias <net>-verifier <net>_<net>-net <net>-verifier
 \end{verbatim}
 
 \begin{table}[H]
@@ -168,9 +170,9 @@ Read through the filter after reconnect & answered & answered \\
 
 \paragraph{Protocol and commands.} The University is cut from the network for 5 minutes. The Ministry and the Verifier stay together. Four transactions were signed offline before the split: one sent only to the University (\texttt{uniOnly}), one only to the Ministry (\texttt{minOnly}), and two with the same sender and the same nonce, one to each side (\texttt{conflictA} to the University, \texttt{conflictB} to the Ministry). After 5 minutes the University is reconnected. \Cref{fig:split} shows the setup.
 \begin{verbatim}
-docker network disconnect <net>-net <net>-university      # wait 300 s
+docker network disconnect <net>_<net>-net <net>-university      # wait 300 s
 docker network connect --ip <ip> --alias university \
-    --alias <net>-university <net>-net <net>-university
+    --alias <net>-university <net>_<net>-net <net>-university
 \end{verbatim}
 
 \begin{figure}[H]
@@ -221,7 +223,7 @@ Blocks dropped & Ministry side: all blocks after 1018 & none of those recorded \
 \begin{itemize}
   \item On PoW the split created two chains. The longer one won and the shorter side's blocks were discarded. Transactions on the discarded side survive if they do not conflict with the winning chain (\texttt{minOnly} was mined again). The conflicting transaction \texttt{conflictB} was lost: its nonce was already used on the winning chain.
   \item On Clique, with two signers and the rule of one block out of two, each isolated side could produce almost nothing (2 blocks and 1 block against 17 and 9 on PoW). The split mostly looked like a halt on both sides, and the nodes agreed 5.1 s after the reconnect. The pending transactions waited and were mined after the reconnect.
-  \item For diplomas, the lesson is that a transaction seen on a minority side is not final. A verifier must wait for confirmations before it trusts a recent issuance. This matters most on Clique, which has no finality.
+  \item For diplomas, the lesson is that a transaction seen on a minority side is not final. A verifier must wait for confirmations before it trusts a recent issuance. This holds on both networks, because neither has finality. PoW has none either: a longer chain can replace the current one, and in our split test the PoW side lost 11 blocks, against none recorded on Clique. Clique also has no finality, but in this test its isolated sides produced almost nothing, so there was little to lose.
 \end{itemize}
 
 \paragraph{Limits.} One run per network. The split was a clean cut, not a partial or flapping one. Both sides held a node with mining or signing power. A split that separates the two signers on Clique is the case tested here, and a split in a larger set of signers was not tested. The transactions were few and sent by us.

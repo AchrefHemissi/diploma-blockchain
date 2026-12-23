@@ -49,7 +49,7 @@
  & Before the fix & After the fix \\
 \midrule
 Control (blocked method sent normally) & error $-32601$, refused & error $-32601$, refused \\
-Probe, single call & Geth answered with its version string: the blocked method ran & error $-32602$ ``missing value for required argument 0, which is what an \texttt{eth\_call} without arguments returns: the blocked method did not run \\
+Probe, single call & Geth answered with its version string: the blocked method ran & error $-32602$ ``missing value for required argument 0'', which is what an \texttt{eth\_call} without arguments returns: the blocked method did not run \\
 Probe inside a batch & the version string again & an answer with result \texttt{0x2a} (42, the chain id), not the version string \\
 \bottomrule
 \end{tabularx}
@@ -57,7 +57,7 @@ Probe inside a batch & the version string again & an answer with result \texttt{
 
 The cause is that Geth's JSON decoder matches keys case-insensitively, so the extra \texttt{Method} key overrode the checked \texttt{method}. The fix rebuilds every item with only the four standard fields, and rejects a \texttt{params} that is not an array or an \texttt{id} that is not a string, a number or null. The method that leaked was harmless (\texttt{web3\_clientVersion}), but the same path would have allowed any method of the open namespaces.
 
-\paragraph{Halt test.} \fpath{check.sh clique --halt-test} stops the Ministry. The block number was 325 before the stop, 326 fifteen seconds after and still 326 forty seconds after, so the chain halted after one last block. Reads through the filter kept working. After the restart the block number reached 330 and \fpath{snapshot.sh} reported agreement (\fpath{docs/screenshots/rpc-filter/clique-check.txt}).
+\paragraph{Halt test.} \texttt{network/rpc-filter/check.sh clique --halt-test} stops the Ministry. The block number was 325 before the stop, 326 fifteen seconds after and still 326 forty seconds after, so the chain halted after one last block. Reads through the filter kept working. After the restart the block number reached 330 and \fpath{snapshot.sh} reported agreement (\fpath{docs/screenshots/rpc-filter/clique-check.txt}).
 
 \subsection{Contract tests}
 
