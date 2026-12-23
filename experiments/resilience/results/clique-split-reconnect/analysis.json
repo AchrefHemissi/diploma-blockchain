@@ -1,0 +1,49 @@
+{
+  "university": {
+    "produced": 2,
+    "stillCanonical": 2,
+    "dropped": 0,
+    "droppedBlocks": []
+  },
+  "ministry": {
+    "produced": 1,
+    "stillCanonical": 1,
+    "dropped": 0,
+    "droppedBlocks": []
+  },
+  "transactions": {
+    "uniOnly": {
+      "hash": "0x6ffaf07499aa6c46b5d67035cf6b622654491a196096b448fd5d36f210c1945a",
+      "from": "0x5968fEC6E470A4a9b1692867F833714647d244E7",
+      "nonce": 0,
+      "receiptBlock": 1764,
+      "known": true,
+      "pendingInPool": false
+    },
+    "minOnly": {
+      "hash": "0x1c39197e78720333fd661a57fb714a40fde9803d6ddbb524300a4066f84d3f40",
+      "from": "0x2881cFa845743be83b15A5D91e730B3559462F59",
+      "nonce": 0,
+      "receiptBlock": 1764,
+      "known": true,
+      "pendingInPool": false
+    },
+    "conflictA": {
+      "hash": "0x58c2a3e2425424b4d87917c38cd1f80d3c66ce056106f1a7ecc928804abdf283",
+      "from": "0xBFdF6A750a519a575458a4232dea08dF1465573D",
+      "nonce": 292,
+      "receiptBlock": 1764,
+      "known": true,
+      "pendingInPool": false
+    },
+    "conflictB": {
+      "hash": "0xd56ac8e6de1ec01e9500cae80cd5c1492b7eb0d4bd00e71a464b363b376b0fa6",
+      "from": "0xBFdF6A750a519a575458a4232dea08dF1465573D",
+      "nonce": 292,
+      "receiptBlock": null,
+      "known": false,
+      "pendingInPool": false
+    }
+  },
+  "head": "1767"
+}

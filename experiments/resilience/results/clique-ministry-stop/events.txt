@@ -1,0 +1,56 @@
+2026-12-22T23:17:48.509Z TEST e (clique): stop Ministry for 2 min; reads through the filter (http://127.0.0.1:9080)
+2026-12-22T23:17:49.013Z snapshot.sh OK (attempt 1)
+university  2      false     1767    0x1031406045327261eee87244444ac7074861cf9c1b69a44b61f01b676a25478e
+ministry    2      false     1767    0x1031406045327261eee87244444ac7074861cf9c1b69a44b61f01b676a25478e
+verifier    2      false     1767    0x1031406045327261eee87244444ac7074861cf9c1b69a44b61f01b676a25478e
+✔ OK: same block number and hash on the 3 nodes, 2 peers each, not syncing
+2026-12-22T23:17:49.015Z [before]
+  university block=1767   peers=2 syncing=false txpool=0/0 0x1031406045...
+  ministry   block=1767   peers=2 syncing=false txpool=0/0 0x1031406045...
+  verifier   block=1767   peers=2 syncing=false txpool=0/0 0x1031406045...
+2026-12-22T23:17:49.285Z traffic.js started for 300 s (pid 131071)
+2026-12-22T23:18:49.725Z docker stop clique-ministry
+2026-12-22T23:19:50.542Z [during-60s]
+  university block=1780   peers=1 syncing=false txpool=21/0 0xc159cc96d9...
+  ministry   DOWN
+  verifier   block=1780   peers=1 syncing=false txpool=21/0 0xc159cc96d9...
+2026-12-22T23:20:50.232Z [during-120s]
+  university block=1780   peers=1 syncing=false txpool=41/0 0xc159cc96d9...
+  ministry   DOWN
+  verifier   block=1780   peers=1 syncing=false txpool=41/0 0xc159cc96d9...
+2026-12-22T23:20:50.471Z docker start clique-ministry
+2026-12-22T23:21:02.580Z snapshot.sh OK (attempt 1)
+university  2      false     1780    0xc159cc96d9a550fdf87cecdaec59a1256fa698eef1ead114ff7ce5a7ddf7eee8
+ministry    2      false     1779    0xdf1a565f39940a48f3f6521c16ee774077f57ee169ebc1668ec1c5047d32d3dc
+verifier    2      false     1780    0xc159cc96d9a550fdf87cecdaec59a1256fa698eef1ead114ff7ce5a7ddf7eee8
+university  2      false     1780    0xc159cc96d9a550fdf87cecdaec59a1256fa698eef1ead114ff7ce5a7ddf7eee8
+ministry    2      false     1779    0xdf1a565f39940a48f3f6521c16ee774077f57ee169ebc1668ec1c5047d32d3dc
+verifier    2      false     1780    0xc159cc96d9a550fdf87cecdaec59a1256fa698eef1ead114ff7ce5a7ddf7eee8
+university  2      false     1780    0xc159cc96d9a550fdf87cecdaec59a1256fa698eef1ead114ff7ce5a7ddf7eee8
+ministry    2      false     1779    0xdf1a565f39940a48f3f6521c16ee774077f57ee169ebc1668ec1c5047d32d3dc
+verifier    2      false     1780    0xc159cc96d9a550fdf87cecdaec59a1256fa698eef1ead114ff7ce5a7ddf7eee8
+university  2      false     1780    0xc159cc96d9a550fdf87cecdaec59a1256fa698eef1ead114ff7ce5a7ddf7eee8
+ministry    2      false     1779    0xdf1a565f39940a48f3f6521c16ee774077f57ee169ebc1668ec1c5047d32d3dc
+verifier    2      false     1780    0xc159cc96d9a550fdf87cecdaec59a1256fa698eef1ead114ff7ce5a7ddf7eee8
+university  2      false     1780    0xc159cc96d9a550fdf87cecdaec59a1256fa698eef1ead114ff7ce5a7ddf7eee8
+ministry    2      false     1779    0xdf1a565f39940a48f3f6521c16ee774077f57ee169ebc1668ec1c5047d32d3dc
+verifier    2      false     1780    0xc159cc96d9a550fdf87cecdaec59a1256fa698eef1ead114ff7ce5a7ddf7eee8
+university  2      false     1780    0xc159cc96d9a550fdf87cecdaec59a1256fa698eef1ead114ff7ce5a7ddf7eee8
+ministry    2      false     1779    0xdf1a565f39940a48f3f6521c16ee774077f57ee169ebc1668ec1c5047d32d3dc
+verifier    2      false     1780    0xc159cc96d9a550fdf87cecdaec59a1256fa698eef1ead114ff7ce5a7ddf7eee8
+university  2      false     1780    0xc159cc96d9a550fdf87cecdaec59a1256fa698eef1ead114ff7ce5a7ddf7eee8
+ministry    2      false     1779    0xdf1a565f39940a48f3f6521c16ee774077f57ee169ebc1668ec1c5047d32d3dc
+verifier    2      false     1780    0xc159cc96d9a550fdf87cecdaec59a1256fa698eef1ead114ff7ce5a7ddf7eee8
+university  2      false     1781    0xbff16d7da86779aca67c466d04d5966b2b7b94b2e35798e9bc0a6f37240b72c0
+ministry    2      false     1781    0xbff16d7da86779aca67c466d04d5966b2b7b94b2e35798e9bc0a6f37240b72c0
+verifier    2      false     1781    0xbff16d7da86779aca67c466d04d5966b2b7b94b2e35798e9bc0a6f37240b72c0
+✔ OK: same block number and hash on the 3 nodes, 2 peers each, not syncing
+2026-12-22T23:22:50.691Z traffic.js finished: sent=100 confirmed=100 pending=0 failed=0
+2026-12-22T23:22:53.520Z [after-recovery]
+  university block=1803   peers=2 syncing=false txpool=0/0 0xe5d48b9d62...
+  ministry   block=1803   peers=2 syncing=false txpool=0/0 0xe5d48b9d62...
+  verifier   block=1803   peers=2 syncing=false txpool=0/0 0xe5d48b9d62...
+before  blocks 12 in 59 s -> 4.9 s per block ; filter reads ok: 15/15
+during  blocks 0 in 114 s -> no block ; filter reads ok: 28/28
+after   blocks 22 in 118 s -> 5.4 s per block ; filter reads ok: 29/29
+2026-12-22T23:22:54.000Z TEST e done

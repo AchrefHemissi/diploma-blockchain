@@ -1,0 +1,5 @@
+Excluded from the analysis. The outage lasted about 297 s instead of the planned 120 s.
+Cause: a bare `wait` in state() in lib.sh. The state "during-60s" also waited for traffic.js (240 s, running in the background),
+and only then did the second 60 s wait start. The timestamps in events.txt match this: 60 s + the rest of the traffic.js run + 60 s.
+lib.sh was fixed afterwards (wait only for the node queries). The test was repeated with the fixed lib.sh; see ../pow-verifier-disconnect/.
+This folder is the first attempt, kept for the record.

@@ -1,0 +1,126 @@
+2026-12-22T22:35:43.333Z TESTS c+d (pow): isolate University from Ministry + Verifier for 5 min, then reconnect
+2026-12-22T22:35:43.551Z snapshot.sh OK (attempt 1)
+university  peers=2 syncing=false block=1018 0x19aa7afa89ce337e8e70e9bdb2c2a02ef08477c2ec31a6fd388501889227dc44
+ministry    peers=2 syncing=false block=1018 0x19aa7afa89ce337e8e70e9bdb2c2a02ef08477c2ec31a6fd388501889227dc44
+verifier    peers=2 syncing=false block=1018 0x19aa7afa89ce337e8e70e9bdb2c2a02ef08477c2ec31a6fd388501889227dc44
+OK: same block number and hash on the 3 nodes, 2 peers each, not syncing
+2026-12-22T22:35:43.553Z [before-split]
+  university block=1018   peers=2 syncing=false txpool=0/0 0x19aa7afa89...
+  ministry   block=1018   peers=2 syncing=false txpool=0/0 0x19aa7afa89...
+  verifier   block=1018   peers=2 syncing=false txpool=0/0 0x19aa7afa89...
+2026-12-22T22:35:43.999Z fork point (head before the split): block 1018
+2026-12-22T22:35:48.559Z signed: uni-only 0x9657ddb9a5c2a2d801eac07131199c21ccba7c3aeee5f72dc055a8e3b24b19e9, min-only 0x76bb47e85688a65c12105704196c344dc88be58a7b5945aa9ee3efa4e5dfa9b2, conflict-A(University) 0xfcb4625b8f41fb4e4928744e247beaee6e05104ea33e6c50dc2a58894742bf77, conflict-B(Ministry) 0xe8437c72efd529924077e9010ca0a9e82738d8942a6bd23cd8003e885efe9b34 (outsider nonce 317)
+2026-12-22T22:35:48.579Z docker network disconnect pow_pow-net pow-university
+2026-12-22T22:35:53.918Z [split-start]
+  university block=1019   peers=2 syncing=false txpool=0/0 0x0137241ec9...
+  ministry   block=1018   peers=2 syncing=false txpool=0/0 0x19aa7afa89...
+  verifier   block=1018   peers=2 syncing=false txpool=0/0 0x19aa7afa89...
+2026-12-22T22:35:54.318Z University <- uni-only:   0x9657ddb9a5c2a2d801eac07131199c21ccba7c3aeee5f72dc055a8e3b24b19e9
+2026-12-22T22:35:54.489Z University <- conflict A: 0xfcb4625b8f41fb4e4928744e247beaee6e05104ea33e6c50dc2a58894742bf77
+2026-12-22T22:35:54.689Z Ministry   <- min-only:   0x76bb47e85688a65c12105704196c344dc88be58a7b5945aa9ee3efa4e5dfa9b2
+2026-12-22T22:35:54.878Z Ministry   <- conflict B: 0xe8437c72efd529924077e9010ca0a9e82738d8942a6bd23cd8003e885efe9b34
+2026-12-22T22:36:54.804Z [split-1min]
+  university block=1024   peers=0 syncing=false txpool=0/0 0x59c8e62e46...
+  ministry   block=1018   peers=1 syncing=false txpool=2/0 0x19aa7afa89...
+  verifier   block=1018   peers=1 syncing=false txpool=2/0 0x19aa7afa89...
+2026-12-22T22:37:55.960Z [split-2min]
+  university block=1026   peers=0 syncing=false txpool=0/0 0x8b48c9b413...
+  ministry   block=1022   peers=1 syncing=false txpool=0/0 0x4051e6e2b5...
+  verifier   block=1022   peers=1 syncing=false txpool=0/0 0x4051e6e2b5...
+2026-12-22T22:38:56.125Z [split-3min]
+  university block=1027   peers=0 syncing=false txpool=0/0 0xc1fd34d6f1...
+  ministry   block=1025   peers=1 syncing=false txpool=0/0 0xe7e11986d3...
+  verifier   block=1025   peers=1 syncing=false txpool=0/0 0xe7e11986d3...
+2026-12-22T22:39:56.263Z [split-4min]
+  university block=1031   peers=0 syncing=false txpool=0/0 0xebda6af1ed...
+  ministry   block=1026   peers=1 syncing=false txpool=0/0 0x46ac207375...
+  verifier   block=1026   peers=1 syncing=false txpool=0/0 0x46ac207375...
+2026-12-22T22:40:56.417Z [split-5min]
+  university block=1035   peers=0 syncing=false txpool=0/0 0x9c21cad72a...
+  ministry   block=1027   peers=1 syncing=false txpool=0/0 0x0f1a77ac08...
+  verifier   block=1027   peers=1 syncing=false txpool=0/0 0x0f1a77ac08...
+2026-12-22T22:40:57.007Z University side blocks after the fork: [{"number":1019,"hash":"0x0137241ec964371111c63ac5fb6a5293db8de2d5d70861248a6e55c2db38ebbd","txs":0},{"number":1020,"hash":"0x5a241cd70c3b44fd5754858311086f1c880666c3095f920f9a4bfa61ea470c62","txs":0},{"number":1021,"hash":"0x8bbe8496d6b3146a2b75413f9d0ce80af927b9c5c2cce95ce1fc4da47c4f192e","txs":2},{"number":1022,"hash":"0xb7e2296b70e7b646ca547e23e4d7ce976de167e385992e28fcca97d078300601","txs":0},{"number":1023,"hash":"0xff0bc850bd89cb2d19281b06f0d613ba5e63ea6033acd139df2b111fa53b7f3f","txs":0},{"number":1024,"hash":"0x59c8e62e46fc38a68baaca221bf095552bd1406988947bd34f14cd8d946fe02e","txs":0},{"number":1025,"hash":"0x1877c1d3fd7a70e805f74e03d33d34953e5b3487e6776657e4bc9ee6fac6d1bd","txs":0},{"number":1026,"hash":"0x8b48c9b41322dd8a26d26159cf6f6eaf76b534041508ac3b7d4a7f8798e64ffc","txs":0},{"number":1027,"hash":"0xc1fd34d6f1ce7888ecfbd8fdc41ebfb30bdc29fbe82c5bcd2d0efe43157162ff","txs":0},{"number":1028,"hash":"0x066dfe4cc5c4a7cc77aaaec555ab6fc322f37af05aa1e26ff175b6a2c525c204","txs":0},{"number":1029,"hash":"0xbc638e842b44676d12a3023d84ef500c0121138f93e597daa729c7f6380f416a","txs":0},{"number":1030,"hash":"0x6a5c2bd3909a895cbe9a1db5b25a7a38dd9ed70d1a357d3ccd9767993a8466ea","txs":0},{"number":1031,"hash":"0xebda6af1edbae45a4efdbfb6f4d1b39cd7858a112288d8ddb845386c6bd26941","txs":0},{"number":1032,"hash":"0x06422eef7f567bd24eb523515e0669416b7a51619626715fac8aeae0895ae1ff","txs":0},{"number":1033,"hash":"0xe4760cea788ed65c2ef1df01b03c95591d3540fc761c1e692a17edac9a5a1484","txs":0},{"number":1034,"hash":"0xe58444129a9e7a8400aeedbf0eb85b873f6853ffec93b7ac0271b30bc5c5b7dc","txs":0},{"number":1035,"hash":"0x9c21cad72ad247986512d807faaa758d7528767f8e8d01656386b70d51510634","txs":0}]
+2026-12-22T22:40:57.009Z Ministry side blocks after the fork:   [{"number":1019,"hash":"0x894596b6d7cff6d8e1c1b789396b022add92856c91dc708026520f10d8318eaa","txs":2},{"number":1020,"hash":"0x22a5c8a91dfd2327236136a08d3f501c5e99d655897244416b785415cb14eb9f","txs":0},{"number":1021,"hash":"0xb4b610cc945569e9f3b614e49e6458b7414911d88f882af3bfde68c20540ed33","txs":0},{"number":1022,"hash":"0x4051e6e2b57da0e8e6ff7b5a34fd9f37ff13327e3385ad4be2408d6696598a14","txs":0},{"number":1023,"hash":"0x721305380e255ed754b9ec21d17c68fa3e9a284ad6fda353235deb3beb2ab2c2","txs":0},{"number":1024,"hash":"0xa1f406cb875286917671f0557a40d006db9bf9278782e923b1f2a6a8811a36ef","txs":0},{"number":1025,"hash":"0xe7e11986d32e172eefe0410c0a1c873125f64434271eab4b6f8c6b59240fabd1","txs":0},{"number":1026,"hash":"0x46ac207375c178344f5f4e7071bb86d6c1988aa718fb903878c2e2e91a451840","txs":0},{"number":1027,"hash":"0x0f1a77ac08850ddbbca12798d3bdbbd2c5cb780720e403d03cc482889b7afb35","txs":0}]
+2026-12-22T22:40:57.221Z before reconnect, University knows 0x9657ddb9a5c2a2d801eac07131199c21ccba7c3aeee5f72dc055a8e3b24b19e9: "{\"mined\":1021}"
+2026-12-22T22:40:57.398Z before reconnect, University knows 0xfcb4625b8f41fb4e4928744e247beaee6e05104ea33e6c50dc2a58894742bf77: "{\"mined\":1021}"
+2026-12-22T22:40:57.597Z before reconnect, Ministry knows 0x76bb47e85688a65c12105704196c344dc88be58a7b5945aa9ee3efa4e5dfa9b2: "{\"mined\":1019}"
+2026-12-22T22:40:57.771Z before reconnect, Ministry knows 0xe8437c72efd529924077e9010ca0a9e82738d8942a6bd23cd8003e885efe9b34: "{\"mined\":1019}"
+2026-12-22T22:40:57.772Z docker network connect --ip 172.25.0.11 --alias university pow_pow-net pow-university
+2026-12-22T22:40:57.883Z reconnected at 2026-12-22T22:40:57.881Z
+2026-12-22T22:41:27.004Z all 3 nodes on the same head after (real seconds from the reconnect): 29.117993276
+2026-12-22T22:41:41.896Z [after-reconnect]
+  university block=1040   peers=2 syncing=false txpool=0/0 0x2cb558e4e0...
+  ministry   block=1040   peers=2 syncing=false txpool=0/0 0x2cb558e4e0...
+  verifier   block=1040   peers=2 syncing=false txpool=0/0 0x2cb558e4e0...
+{
+  "university": {
+    "produced": 17,
+    "stillCanonical": 17,
+    "dropped": 0,
+    "droppedBlocks": []
+  },
+  "ministry": {
+    "produced": 9,
+    "stillCanonical": 0,
+    "dropped": 9,
+    "droppedBlocks": [
+      "1019:0x894596b6d7",
+      "1020:0x22a5c8a91d",
+      "1021:0xb4b610cc94",
+      "1022:0x4051e6e2b5",
+      "1023:0x721305380e",
+      "1024:0xa1f406cb87",
+      "1025:0xe7e11986d3",
+      "1026:0x46ac207375",
+      "1027:0x0f1a77ac08"
+    ]
+  },
+  "transactions": {
+    "uniOnly": {
+      "hash": "0x9657ddb9a5c2a2d801eac07131199c21ccba7c3aeee5f72dc055a8e3b24b19e9",
+      "from": "0x5968fEC6E470A4a9b1692867F833714647d244E7",
+      "nonce": 0,
+      "receiptBlock": 1021,
+      "known": true,
+      "pendingInPool": false
+    },
+    "minOnly": {
+      "hash": "0x76bb47e85688a65c12105704196c344dc88be58a7b5945aa9ee3efa4e5dfa9b2",
+      "from": "0x2881cFa845743be83b15A5D91e730B3559462F59",
+      "nonce": 0,
+      "receiptBlock": 1038,
+      "known": true,
+      "pendingInPool": false
+    },
+    "conflictA": {
+      "hash": "0xfcb4625b8f41fb4e4928744e247beaee6e05104ea33e6c50dc2a58894742bf77",
+      "from": "0xBFdF6A750a519a575458a4232dea08dF1465573D",
+      "nonce": 317,
+      "receiptBlock": 1021,
+      "known": true,
+      "pendingInPool": false
+    },
+    "conflictB": {
+      "hash": "0xe8437c72efd529924077e9010ca0a9e82738d8942a6bd23cd8003e885efe9b34",
+      "from": "0xBFdF6A750a519a575458a4232dea08dF1465573D",
+      "nonce": 317,
+      "receiptBlock": null,
+      "known": false,
+      "pendingInPool": false
+    }
+  },
+  "head": "1040"
+}
+2026-12-22T22:41:47.719Z snapshot.sh OK (attempt 1)
+university  peers=2 syncing=false block=1040 0x2cb558e4e0d5d9735e7131a0b999736ed7287f75f82fff30c5a5d4cbce7ef559
+ministry    peers=2 syncing=false block=1040 0x2cb558e4e0d5d9735e7131a0b999736ed7287f75f82fff30c5a5d4cbce7ef559
+verifier    peers=2 syncing=false block=1040 0x2cb558e4e0d5d9735e7131a0b999736ed7287f75f82fff30c5a5d4cbce7ef559
+OK: same block number and hash on the 3 nodes, 2 peers each, not syncing
+2026-12-22T22:41:47.721Z [after-recovery]
+  university block=1040   peers=2 syncing=false txpool=0/0 0x2cb558e4e0...
+  ministry   block=1040   peers=2 syncing=false txpool=0/0 0x2cb558e4e0...
+  verifier   block=1040   peers=2 syncing=false txpool=0/0 0x2cb558e4e0...
+2026-12-22T22:41:48.166Z reorg lines in pow-university log: 0
+2026-12-22T22:41:48.169Z reorg lines in pow-ministry log: 1
+2026-12-22T22:41:48.171Z reorg lines in pow-verifier log: 1
+2026-12-22T22:41:48.172Z TESTS c+d done

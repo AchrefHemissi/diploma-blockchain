@@ -1,0 +1,2 @@
+clique: one transfer every 3 s for 240 s from 0xBFdF6A750a519a575458a4232dea08dF1465573D
+sent=80 confirmed=80 pending=0 failed=0

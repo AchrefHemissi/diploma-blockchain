@@ -1,0 +1,1 @@
+attempt 1 aborted by hand: lib.sh state() used a bare 'wait' that also waited for the background sampler, so the test never got past 'during-60s' (ministry stayed stopped ~13 min). Fixed in lib.sh (wait on the node pids only). Excluded from the analysis.

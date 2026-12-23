@@ -1,0 +1,1 @@
+INFO [12-23|08:29:44.177] Chain reorg detected                     number=1144 hash=8daaa0..420b1e drop=1 dropfrom=ba956e..b7ce3f add=2 addfrom=bf47fc..377aed

@@ -1,0 +1,5 @@
+Snapshot at 2026-12-23 08:33:15 UTC (attempt 1)
+university  peers=2 syncing=false block=1169 0xe52d4b30ba3e7956cbd91bb14b09025d0b03f6ad88fc5fdd38a9f99a8b64b313
+ministry    peers=2 syncing=false block=1169 0xe52d4b30ba3e7956cbd91bb14b09025d0b03f6ad88fc5fdd38a9f99a8b64b313
+verifier    peers=2 syncing=false block=1169 0xe52d4b30ba3e7956cbd91bb14b09025d0b03f6ad88fc5fdd38a9f99a8b64b313
+OK: same block number and hash on the 3 nodes, 2 peers each, not syncing
