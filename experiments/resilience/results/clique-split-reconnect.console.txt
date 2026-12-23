@@ -1,0 +1,108 @@
+2026-12-22T23:12:12.416Z TESTS c+d (clique): isolate University from Ministry + Verifier for 5 min, then reconnect
+2026-12-22T23:12:12.793Z snapshot.sh OK (attempt 1)
+2026-12-22T23:12:12.795Z [before-split]
+  university block=1760   peers=2 syncing=false txpool=0/0 0x4a9ff7a4dd...
+  ministry   block=1760   peers=2 syncing=false txpool=0/0 0x4a9ff7a4dd...
+  verifier   block=1760   peers=2 syncing=false txpool=0/0 0x4a9ff7a4dd...
+2026-12-22T23:12:13.306Z fork point (head before the split): block 1760
+2026-12-22T23:12:17.278Z signed: uni-only 0x6ffaf07499aa6c46b5d67035cf6b622654491a196096b448fd5d36f210c1945a, min-only 0x1c39197e78720333fd661a57fb714a40fde9803d6ddbb524300a4066f84d3f40, conflict-A(University) 0x58c2a3e2425424b4d87917c38cd1f80d3c66ce056106f1a7ecc928804abdf283, conflict-B(Ministry) 0xd56ac8e6de1ec01e9500cae80cd5c1492b7eb0d4bd00e71a464b363b376b0fa6 (outsider nonce 292)
+2026-12-22T23:12:17.295Z docker network disconnect clique_clique-net clique-university
+2026-12-22T23:12:22.676Z [split-start]
+  university block=1762   peers=2 syncing=false txpool=0/0 0xfb66a52610...
+  ministry   block=1761   peers=2 syncing=false txpool=0/0 0xbb0eb83eb4...
+  verifier   block=1761   peers=2 syncing=false txpool=0/0 0xbb0eb83eb4...
+2026-12-22T23:12:23.134Z University <- uni-only:   0x6ffaf07499aa6c46b5d67035cf6b622654491a196096b448fd5d36f210c1945a
+2026-12-22T23:12:23.341Z University <- conflict A: 0x58c2a3e2425424b4d87917c38cd1f80d3c66ce056106f1a7ecc928804abdf283
+2026-12-22T23:12:23.617Z Ministry   <- min-only:   0x1c39197e78720333fd661a57fb714a40fde9803d6ddbb524300a4066f84d3f40
+2026-12-22T23:12:23.850Z Ministry   <- conflict B: 0xd56ac8e6de1ec01e9500cae80cd5c1492b7eb0d4bd00e71a464b363b376b0fa6
+2026-12-22T23:13:23.166Z [split-1min]
+  university block=1762   peers=0 syncing=false txpool=2/0 0xfb66a52610...
+  ministry   block=1761   peers=1 syncing=false txpool=2/0 0xbb0eb83eb4...
+  verifier   block=1761   peers=1 syncing=false txpool=2/0 0xbb0eb83eb4...
+2026-12-22T23:14:23.824Z [split-2min]
+  university block=1762   peers=0 syncing=false txpool=2/0 0xfb66a52610...
+  ministry   block=1761   peers=1 syncing=false txpool=2/0 0xbb0eb83eb4...
+  verifier   block=1761   peers=1 syncing=false txpool=2/0 0xbb0eb83eb4...
+2026-12-22T23:15:24.584Z [split-3min]
+  university block=1762   peers=0 syncing=false txpool=2/0 0xfb66a52610...
+  ministry   block=1761   peers=1 syncing=false txpool=2/0 0xbb0eb83eb4...
+  verifier   block=1761   peers=1 syncing=false txpool=2/0 0xbb0eb83eb4...
+2026-12-22T23:16:24.232Z [split-4min]
+  university block=1762   peers=0 syncing=false txpool=2/0 0xfb66a52610...
+  ministry   block=1761   peers=1 syncing=false txpool=2/0 0xbb0eb83eb4...
+  verifier   block=1761   peers=1 syncing=false txpool=2/0 0xbb0eb83eb4...
+2026-12-22T23:17:24.016Z [split-5min]
+  university block=1762   peers=0 syncing=false txpool=2/0 0xfb66a52610...
+  ministry   block=1761   peers=1 syncing=false txpool=2/0 0xbb0eb83eb4...
+  verifier   block=1761   peers=1 syncing=false txpool=2/0 0xbb0eb83eb4...
+2026-12-22T23:17:24.697Z University side blocks after the fork: [{"number":1761,"hash":"0xbb0eb83eb4e94f4e215993ac79e09cc8f02355cfe8e27a152d8bfa55fc393ca1","txs":0},{"number":1762,"hash":"0xfb66a52610ec3925018e4dd1a180146b5c11f4536d8ecc75d1529b8e96f5942e","txs":0}]
+2026-12-22T23:17:24.700Z Ministry side blocks after the fork:   [{"number":1761,"hash":"0xbb0eb83eb4e94f4e215993ac79e09cc8f02355cfe8e27a152d8bfa55fc393ca1","txs":0}]
+2026-12-22T23:17:24.942Z before reconnect, University knows 0x6ffaf07499aa6c46b5d67035cf6b622654491a196096b448fd5d36f210c1945a: "{\"mined\":null,\"pooled\":true}"
+2026-12-22T23:17:25.186Z before reconnect, University knows 0x58c2a3e2425424b4d87917c38cd1f80d3c66ce056106f1a7ecc928804abdf283: "{\"mined\":null,\"pooled\":true}"
+2026-12-22T23:17:25.385Z before reconnect, Ministry knows 0x1c39197e78720333fd661a57fb714a40fde9803d6ddbb524300a4066f84d3f40: "{\"mined\":null,\"pooled\":true}"
+2026-12-22T23:17:25.577Z before reconnect, Ministry knows 0xd56ac8e6de1ec01e9500cae80cd5c1492b7eb0d4bd00e71a464b363b376b0fa6: "{\"mined\":null,\"pooled\":true}"
+2026-12-22T23:17:25.578Z docker network connect --ip 172.26.0.11 --alias university clique_clique-net clique-university
+2026-12-22T23:17:25.698Z reconnected at 2026-12-22T23:17:25.697Z
+2026-12-22T23:17:30.823Z all 3 nodes on the same head after (real seconds from the reconnect): 5.121690125
+2026-12-22T23:17:45.833Z [after-reconnect]
+  university block=1767   peers=2 syncing=false txpool=0/0 0x1031406045...
+  ministry   block=1767   peers=2 syncing=false txpool=0/0 0x1031406045...
+  verifier   block=1767   peers=2 syncing=false txpool=0/0 0x1031406045...
+{
+  "university": {
+    "produced": 2,
+    "stillCanonical": 2,
+    "dropped": 0,
+    "droppedBlocks": []
+  },
+  "ministry": {
+    "produced": 1,
+    "stillCanonical": 1,
+    "dropped": 0,
+    "droppedBlocks": []
+  },
+  "transactions": {
+    "uniOnly": {
+      "hash": "0x6ffaf07499aa6c46b5d67035cf6b622654491a196096b448fd5d36f210c1945a",
+      "from": "0x5968fEC6E470A4a9b1692867F833714647d244E7",
+      "nonce": 0,
+      "receiptBlock": 1764,
+      "known": true,
+      "pendingInPool": false
+    },
+    "minOnly": {
+      "hash": "0x1c39197e78720333fd661a57fb714a40fde9803d6ddbb524300a4066f84d3f40",
+      "from": "0x2881cFa845743be83b15A5D91e730B3559462F59",
+      "nonce": 0,
+      "receiptBlock": 1764,
+      "known": true,
+      "pendingInPool": false
+    },
+    "conflictA": {
+      "hash": "0x58c2a3e2425424b4d87917c38cd1f80d3c66ce056106f1a7ecc928804abdf283",
+      "from": "0xBFdF6A750a519a575458a4232dea08dF1465573D",
+      "nonce": 292,
+      "receiptBlock": 1764,
+      "known": true,
+      "pendingInPool": false
+    },
+    "conflictB": {
+      "hash": "0xd56ac8e6de1ec01e9500cae80cd5c1492b7eb0d4bd00e71a464b363b376b0fa6",
+      "from": "0xBFdF6A750a519a575458a4232dea08dF1465573D",
+      "nonce": 292,
+      "receiptBlock": null,
+      "known": false,
+      "pendingInPool": false
+    }
+  },
+  "head": "1767"
+}
+2026-12-22T23:17:48.026Z snapshot.sh OK (attempt 1)
+2026-12-22T23:17:48.028Z [after-recovery]
+  university block=1767   peers=2 syncing=false txpool=0/0 0x1031406045...
+  ministry   block=1767   peers=2 syncing=false txpool=0/0 0x1031406045...
+  verifier   block=1767   peers=2 syncing=false txpool=0/0 0x1031406045...
+2026-12-22T23:17:48.492Z reorg lines in clique-university log: 0
+2026-12-22T23:17:48.494Z reorg lines in clique-ministry log: 0
+2026-12-22T23:17:48.497Z reorg lines in clique-verifier log: 2
+2026-12-22T23:17:48.498Z TESTS c+d done

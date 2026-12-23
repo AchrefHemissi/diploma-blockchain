@@ -1,0 +1,10 @@
+2026-12-22T22:25:04Z START pow verifier-stop (attempt 1)
+2026-12-22T22:30:27Z OK    pow verifier-stop (attempt 1)
+2026-12-22T22:30:27Z START pow verifier-disconnect (attempt 1)
+2026-12-22T22:35:43Z OK    pow verifier-disconnect (attempt 1)
+2026-12-22T22:35:43Z START pow split-reconnect (attempt 1)
+2026-12-22T22:41:48Z OK    pow split-reconnect (attempt 1)
+2026-12-22T22:41:48Z START pow ministry-stop (attempt 1)
+2026-12-22T22:56:02Z FAIL pow ministry-stop (attempt 1): script bug (bare wait), aborted by hand; see results/pow-ministry-stop-attempt1-INVALID/REASON.txt
+2026-12-22T22:57:09Z START pow ministry-stop (attempt 2, after fixing lib.sh)
+2026-12-22T23:02:26Z OK    pow ministry-stop (attempt 2)

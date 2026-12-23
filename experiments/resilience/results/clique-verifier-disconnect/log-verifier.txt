@@ -1,0 +1,29 @@
+INFO [12-22|23:08:11.011] Imported new chain segment               number=1712 hash=679fdc..b2666f blocks=1  txs=1  mgas=0.021 elapsed=1.833ms     mgasps=11.453 dirty=48.52KiB
+INFO [12-22|23:08:16.003] Imported new chain segment               number=1713 hash=dc687f..5c5859 blocks=1  txs=1  mgas=0.021 elapsed="491.822µs" mgasps=42.698 dirty=49.53KiB
+INFO [12-22|23:08:45.907] Looking for peers                        peercount=1 tried=0 static=3
+INFO [12-22|23:09:20.817] Looking for peers                        peercount=0 tried=2 static=3
+INFO [12-22|23:09:55.729] Looking for peers                        peercount=0 tried=2 static=3
+INFO [12-22|23:10:28.986] Looking for peers                        peercount=1 tried=2 static=3
+INFO [12-22|23:10:28.991] Imported new chain segment               number=1714 hash=9e95f9..feb167 blocks=1  txs=2  mgas=0.042 elapsed="585.173µs" mgasps=71.774 age=2m7s dirty=50.54KiB
+INFO [12-22|23:10:28.998] Imported new chain segment               number=1739 hash=931da0..1814c5 blocks=25 txs=42 mgas=0.882 elapsed=6.666ms     mgasps=132.294 dirty=75.81KiB
+INFO [12-22|23:10:31.509] Imported new chain segment               number=1740 hash=97b342..042722 blocks=1  txs=1  mgas=0.021 elapsed="457.529µs" mgasps=45.899  dirty=76.82KiB
+INFO [12-22|23:10:36.005] Imported new chain segment               number=1741 hash=96eb4b..875b54 blocks=1  txs=2  mgas=0.042 elapsed=1.041ms     mgasps=40.340  dirty=77.83KiB
+INFO [12-22|23:10:41.007] Imported new chain segment               number=1742 hash=013607..ac2661 blocks=1  txs=2  mgas=0.042 elapsed=1.074ms     mgasps=39.097  dirty=78.84KiB
+INFO [12-22|23:10:46.009] Imported new chain segment               number=1743 hash=a6a932..e3bdb4 blocks=1  txs=1  mgas=0.021 elapsed="455.578µs" mgasps=46.095  dirty=79.85KiB
+INFO [12-22|23:10:51.006] Imported new chain segment               number=1744 hash=cedbf2..12fb8f blocks=1  txs=2  mgas=0.042 elapsed=1.066ms     mgasps=39.372  dirty=80.87KiB
+INFO [12-22|23:10:56.012] Imported new chain segment               number=1745 hash=682e35..5ef69e blocks=1  txs=2  mgas=0.042 elapsed=3.010ms     mgasps=13.951  dirty=81.88KiB
+INFO [12-22|23:11:01.522] Imported new chain segment               number=1746 hash=7b056f..5cb761 blocks=1  txs=1  mgas=0.021 elapsed=4.542ms     mgasps=4.623   dirty=82.89KiB
+INFO [12-22|23:11:06.010] Imported new chain segment               number=1747 hash=12f4a3..f82fda blocks=1  txs=2  mgas=0.042 elapsed="490.345µs" mgasps=85.654  dirty=83.90KiB
+INFO [12-22|23:11:11.002] Imported new chain segment               number=1748 hash=ff15a7..3b76ae blocks=1  txs=2  mgas=0.042 elapsed="548.652µs" mgasps=76.551  dirty=84.91KiB
+INFO [12-22|23:11:16.002] Imported new chain segment               number=1749 hash=dfadad..f2850e blocks=1  txs=1  mgas=0.021 elapsed="581.126µs" mgasps=36.137  dirty=85.92KiB
+INFO [12-22|23:11:21.002] Imported new chain segment               number=1750 hash=08f264..fc1847 blocks=1  txs=2  mgas=0.042 elapsed="535.375µs" mgasps=78.450  dirty=86.94KiB
+INFO [12-22|23:11:26.003] Imported new chain segment               number=1751 hash=b27bb8..a700d4 blocks=1  txs=2  mgas=0.042 elapsed="595.761µs" mgasps=70.498  dirty=87.95KiB
+INFO [12-22|23:11:31.013] Imported new chain segment               number=1752 hash=f86427..faef55 blocks=1  txs=1  mgas=0.021 elapsed=4.214ms     mgasps=4.982   dirty=88.96KiB
+INFO [12-22|23:11:36.003] Imported new chain segment               number=1753 hash=ee1997..6957ab blocks=1  txs=2  mgas=0.042 elapsed="620.835µs" mgasps=67.651  dirty=89.97KiB
+INFO [12-22|23:11:41.012] Imported new chain segment               number=1754 hash=8acc51..ea34bc blocks=1  txs=2  mgas=0.042 elapsed=3.178ms     mgasps=13.212  dirty=90.98KiB
+INFO [12-22|23:11:46.008] Imported new chain segment               number=1755 hash=b17d36..b42090 blocks=1  txs=1  mgas=0.021 elapsed="491.489µs" mgasps=42.727  dirty=92.00KiB
+INFO [12-22|23:11:51.009] Imported new chain segment               number=1756 hash=9bbcc4..cd2863 blocks=1  txs=2  mgas=0.042 elapsed=1.418ms     mgasps=29.604  dirty=93.01KiB
+INFO [12-22|23:11:56.018] Imported new chain segment               number=1757 hash=b97d98..a28e1b blocks=1  txs=2  mgas=0.042 elapsed=4.658ms     mgasps=9.016   dirty=94.02KiB
+INFO [12-22|23:12:01.009] Imported new chain segment               number=1758 hash=d979d8..e0946a blocks=1  txs=1  mgas=0.021 elapsed=1.893ms     mgasps=11.089  dirty=95.03KiB
+INFO [12-22|23:12:06.019] Imported new chain segment               number=1759 hash=2fdfba..4f1778 blocks=1  txs=2  mgas=0.042 elapsed=5.132ms     mgasps=8.183   dirty=96.04KiB
+INFO [12-22|23:12:11.012] Imported new chain segment               number=1760 hash=4a9ff7..c60e57 blocks=1  txs=1  mgas=0.021 elapsed=4.462ms     mgasps=4.706   dirty=97.05KiB

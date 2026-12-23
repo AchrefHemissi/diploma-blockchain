@@ -1,0 +1,94 @@
+INFO [12-22|22:35:54.675] Setting new local account                address=0x2881cFa845743be83b15A5D91e730B3559462F59
+INFO [12-22|22:35:54.676] Submitted transaction                    hash=0x76bb47e85688a65c12105704196c344dc88be58a7b5945aa9ee3efa4e5dfa9b2 from=0x2881cFa845743be83b15A5D91e730B3559462F59 nonce=0 recipient=0xBFdF6A750a519a575458a4232dea08dF1465573D value=2,000,000,000,000,000
+INFO [12-22|22:35:54.860] Setting new local account                address=0xBFdF6A750a519a575458a4232dea08dF1465573D
+INFO [12-22|22:35:54.860] Submitted transaction                    hash=0xe8437c72efd529924077e9010ca0a9e82738d8942a6bd23cd8003e885efe9b34 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=317 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=4,000,000,000,000,000
+INFO [12-22|22:35:54.965] Commit new sealing work                  number=1019 sealhash=7aa147..6cd8ca uncles=0 txs=2  gas=42000   fees=4.2e-05  elapsed="254.324µs"
+INFO [12-22|22:36:12.848] Looking for peers                        peercount=1 tried=0 static=3
+INFO [12-22|22:36:47.742] Looking for peers                        peercount=1 tried=1 static=3
+INFO [12-22|22:37:10.089] Successfully sealed new block            number=1019 sealhash=7aa147..6cd8ca hash=894596..318eaa elapsed=1m15.443s
+INFO [12-22|22:37:10.089] "🔗 block reached canonical chain"        number=1012 hash=ebecba..3d9a2e
+INFO [12-22|22:37:10.089] "🔨 mined potential block"                number=1019 hash=894596..318eaa
+INFO [12-22|22:37:10.089] Commit new sealing work                  number=1020 sealhash=bc7018..634eba uncles=0 txs=0  gas=0       fees=0        elapsed="180.4µs"
+INFO [12-22|22:37:10.089] Commit new sealing work                  number=1020 sealhash=bc7018..634eba uncles=0 txs=0  gas=0       fees=0        elapsed="273.958µs"
+INFO [12-22|22:37:10.519] Successfully sealed new block            number=1020 sealhash=bc7018..634eba hash=22a5c8..14eb9f elapsed=430.339ms
+INFO [12-22|22:37:10.519] "🔗 block reached canonical chain"        number=1013 hash=b74df4..5ac95a
+INFO [12-22|22:37:10.519] "🔨 mined potential block"                number=1020 hash=22a5c8..14eb9f
+INFO [12-22|22:37:10.519] Commit new sealing work                  number=1021 sealhash=efd0d8..d92a21 uncles=0 txs=0  gas=0       fees=0        elapsed="139.463µs"
+INFO [12-22|22:37:10.519] Commit new sealing work                  number=1021 sealhash=efd0d8..d92a21 uncles=0 txs=0  gas=0       fees=0        elapsed="236.692µs"
+INFO [12-22|22:37:16.880] Successfully sealed new block            number=1021 sealhash=efd0d8..d92a21 hash=b4b610..40ed33 elapsed=6.360s
+INFO [12-22|22:37:16.880] "🔗 block reached canonical chain"        number=1014 hash=29c194..0b6cea
+INFO [12-22|22:37:16.880] "🔨 mined potential block"                number=1021 hash=b4b610..40ed33
+INFO [12-22|22:37:16.880] Commit new sealing work                  number=1022 sealhash=2069de..45501e uncles=0 txs=0  gas=0       fees=0        elapsed="171.253µs"
+INFO [12-22|22:37:16.880] Commit new sealing work                  number=1022 sealhash=2069de..45501e uncles=0 txs=0  gas=0       fees=0        elapsed="309.385µs"
+INFO [12-22|22:37:22.633] Looking for peers                        peercount=1 tried=1 static=3
+INFO [12-22|22:37:33.275] Successfully sealed new block            number=1022 sealhash=2069de..45501e hash=4051e6..598a14 elapsed=16.394s
+INFO [12-22|22:37:33.275] "🔗 block reached canonical chain"        number=1015 hash=bc180d..381473
+INFO [12-22|22:37:33.275] "🔨 mined potential block"                number=1022 hash=4051e6..598a14
+INFO [12-22|22:37:33.275] Commit new sealing work                  number=1023 sealhash=04bcf8..c6df02 uncles=0 txs=0  gas=0       fees=0        elapsed="166.935µs"
+INFO [12-22|22:37:33.275] Commit new sealing work                  number=1023 sealhash=04bcf8..c6df02 uncles=0 txs=0  gas=0       fees=0        elapsed="281.622µs"
+INFO [12-22|22:37:57.525] Looking for peers                        peercount=1 tried=1 static=3
+INFO [12-22|22:38:07.417] Successfully sealed new block            number=1023 sealhash=04bcf8..c6df02 hash=721305..2ab2c2 elapsed=34.360s
+INFO [12-22|22:38:07.417] "🔨 mined potential block"                number=1023 hash=721305..2ab2c2
+INFO [12-22|22:38:07.417] Commit new sealing work                  number=1024 sealhash=04b003..a5c680 uncles=0 txs=0  gas=0       fees=0        elapsed="147.546µs"
+INFO [12-22|22:38:07.417] Commit new sealing work                  number=1024 sealhash=04b003..a5c680 uncles=0 txs=0  gas=0       fees=0        elapsed="254.397µs"
+INFO [12-22|22:38:21.406] Successfully sealed new block            number=1024 sealhash=04b003..a5c680 hash=a1f406..1a36ef elapsed=13.989s
+INFO [12-22|22:38:21.406] "🔨 mined potential block"                number=1024 hash=a1f406..1a36ef
+INFO [12-22|22:38:21.406] Commit new sealing work                  number=1025 sealhash=1e2738..d63971 uncles=0 txs=0  gas=0       fees=0        elapsed="176.321µs"
+INFO [12-22|22:38:21.407] Commit new sealing work                  number=1025 sealhash=1e2738..d63971 uncles=0 txs=0  gas=0       fees=0        elapsed="347.277µs"
+INFO [12-22|22:38:32.415] Looking for peers                        peercount=1 tried=1 static=3
+INFO [12-22|22:38:37.594] Successfully sealed new block            number=1025 sealhash=1e2738..d63971 hash=e7e119..0fabd1 elapsed=16.282s
+INFO [12-22|22:38:37.594] "🔨 mined potential block"                number=1025 hash=e7e119..0fabd1
+INFO [12-22|22:38:37.594] Commit new sealing work                  number=1026 sealhash=1646bd..fae6f3 uncles=0 txs=0  gas=0       fees=0        elapsed="153.071µs"
+INFO [12-22|22:38:37.594] Commit new sealing work                  number=1026 sealhash=1646bd..fae6f3 uncles=0 txs=0  gas=0       fees=0        elapsed="276.791µs"
+INFO [12-22|22:39:07.212] Looking for peers                        peercount=1 tried=1 static=3
+INFO [12-22|22:39:18.186] Successfully sealed new block            number=1026 sealhash=1646bd..fae6f3 hash=46ac20..451840 elapsed=40.700s
+INFO [12-22|22:39:18.186] "🔗 block reached canonical chain"        number=1019 hash=894596..318eaa
+INFO [12-22|22:39:18.186] "🔨 mined potential block"                number=1026 hash=46ac20..451840
+INFO [12-22|22:39:18.187] Commit new sealing work                  number=1027 sealhash=0ebc98..3a1180 uncles=0 txs=0  gas=0       fees=0        elapsed="122.792µs"
+INFO [12-22|22:39:18.187] Commit new sealing work                  number=1027 sealhash=0ebc98..3a1180 uncles=0 txs=0  gas=0       fees=0        elapsed="262.964µs"
+INFO [12-22|22:39:42.104] Looking for peers                        peercount=1 tried=1 static=3
+INFO [12-22|22:39:56.549] Successfully sealed new block            number=1027 sealhash=0ebc98..3a1180 hash=0f1a77..7afb35 elapsed=38.471s
+INFO [12-22|22:39:56.549] "🔗 block reached canonical chain"        number=1020 hash=22a5c8..14eb9f
+INFO [12-22|22:39:56.549] "🔨 mined potential block"                number=1027 hash=0f1a77..7afb35
+INFO [12-22|22:39:56.549] Commit new sealing work                  number=1028 sealhash=088379..c2b27a uncles=0 txs=0  gas=0       fees=0        elapsed="144.179µs"
+INFO [12-22|22:39:56.549] Commit new sealing work                  number=1028 sealhash=088379..c2b27a uncles=0 txs=0  gas=0       fees=0        elapsed="264.252µs"
+INFO [12-22|22:40:16.997] Looking for peers                        peercount=1 tried=1 static=3
+INFO [12-22|22:40:51.899] Looking for peers                        peercount=1 tried=1 static=3
+INFO [12-22|22:41:20.061] Successfully sealed new block            number=1028 sealhash=088379..c2b27a hash=a349cb..b4ee5d elapsed=1m23.828s
+INFO [12-22|22:41:20.061] "🔗 block reached canonical chain"        number=1021 hash=b4b610..40ed33
+INFO [12-22|22:41:20.061] "🔨 mined potential block"                number=1028 hash=a349cb..b4ee5d
+INFO [12-22|22:41:20.061] Commit new sealing work                  number=1029 sealhash=917bed..650cfd uncles=0 txs=0  gas=0       fees=0        elapsed="162.552µs"
+INFO [12-22|22:41:20.061] Commit new sealing work                  number=1029 sealhash=917bed..650cfd uncles=0 txs=0  gas=0       fees=0        elapsed="272.271µs"
+INFO [12-22|22:41:21.327] Successfully sealed new block            number=1029 sealhash=917bed..650cfd hash=2946f4..41dbf3 elapsed=1.265s
+INFO [12-22|22:41:21.327] "🔗 block reached canonical chain"        number=1022 hash=4051e6..598a14
+INFO [12-22|22:41:21.327] "🔨 mined potential block"                number=1029 hash=2946f4..41dbf3
+INFO [12-22|22:41:21.327] Commit new sealing work                  number=1030 sealhash=92cc53..56d7f8 uncles=0 txs=0  gas=0       fees=0        elapsed="135.394µs"
+INFO [12-22|22:41:21.327] Commit new sealing work                  number=1030 sealhash=92cc53..56d7f8 uncles=0 txs=0  gas=0       fees=0        elapsed="260.528µs"
+INFO [12-22|22:41:23.993] Looking for peers                        peercount=2 tried=1 static=3
+INFO [12-22|22:41:23.993] Block synchronisation started 
+INFO [12-22|22:41:23.993] Mining aborted due to sync 
+INFO [12-22|22:41:24.001] Imported new chain segment               number=1020 hash=5a241c..470c62 blocks=2 txs=0  mgas=0.000 elapsed=5.018ms     mgasps=0.000  age=5m35s    dirty=67.37KiB
+INFO [12-22|22:41:24.007] Chain reorg detected                     number=1018 hash=19aa7a..27dc44 drop=11 dropfrom=2946f4..41dbf3 add=11 addfrom=bc638e..0f416a
+INFO [12-22|22:41:24.010] Imported new chain segment               number=1037 hash=407389..80ee15 blocks=17 txs=2  mgas=0.042 elapsed=8.430ms     mgasps=4.982  dirty=76.98KiB
+INFO [12-22|22:41:24.010] "😱 block lost"                           number=1023 hash=721305..2ab2c2
+INFO [12-22|22:41:24.010] "😱 block lost"                           number=1024 hash=a1f406..1a36ef
+INFO [12-22|22:41:24.010] "😱 block lost"                           number=1025 hash=e7e119..0fabd1
+INFO [12-22|22:41:24.010] "😱 block lost"                           number=1026 hash=46ac20..451840
+INFO [12-22|22:41:24.010] "😱 block lost"                           number=1027 hash=0f1a77..7afb35
+INFO [12-22|22:41:24.010] "😱 block lost"                           number=1028 hash=a349cb..b4ee5d
+INFO [12-22|22:41:24.010] "😱 block lost"                           number=1029 hash=2946f4..41dbf3
+INFO [12-22|22:41:24.010] Commit new sealing work                  number=1038 sealhash=ddccf1..8c0acc uncles=0 txs=0  gas=0       fees=0        elapsed="571.564µs"
+INFO [12-22|22:41:24.011] Commit new sealing work                  number=1038 sealhash=ddccf1..8c0acc uncles=0 txs=0  gas=0       fees=0        elapsed="284.776µs"
+INFO [12-22|22:41:24.011] Commit new sealing work                  number=1038 sealhash=9d61ef..8dc9e2 uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="511.898µs"
+INFO [12-22|22:41:26.011] Commit new sealing work                  number=1038 sealhash=9d61ef..8dc9e2 uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="431.189µs"
+INFO [12-22|22:41:27.332] Successfully sealed new block            number=1038 sealhash=9d61ef..8dc9e2 hash=f0674f..146d96 elapsed=3.320s
+INFO [12-22|22:41:27.332] "🔨 mined potential block"                number=1038 hash=f0674f..146d96
+INFO [12-22|22:41:27.332] Commit new sealing work                  number=1039 sealhash=ba05d1..8456b2 uncles=0 txs=0  gas=0       fees=0        elapsed="343.986µs"
+INFO [12-22|22:41:27.332] Commit new sealing work                  number=1039 sealhash=ba05d1..8456b2 uncles=0 txs=0  gas=0       fees=0        elapsed="456.282µs"
+INFO [12-22|22:41:31.629] Successfully sealed new block            number=1039 sealhash=ba05d1..8456b2 hash=9586e9..2cb6a3 elapsed=4.297s
+INFO [12-22|22:41:31.629] "🔨 mined potential block"                number=1039 hash=9586e9..2cb6a3
+INFO [12-22|22:41:31.630] Commit new sealing work                  number=1040 sealhash=5052c3..41484e uncles=0 txs=0  gas=0       fees=0        elapsed="186.774µs"
+INFO [12-22|22:41:31.630] Commit new sealing work                  number=1040 sealhash=5052c3..41484e uncles=0 txs=0  gas=0       fees=0        elapsed="311.366µs"
+INFO [12-22|22:41:38.776] Imported new chain segment               number=1040 hash=2cb558..7ef559 blocks=1  txs=0  mgas=0.000 elapsed=2.331ms     mgasps=0.000  dirty=79.06KiB
+INFO [12-22|22:41:38.776] Commit new sealing work                  number=1041 sealhash=e514e5..f0085e uncles=0 txs=0  gas=0       fees=0        elapsed="171.222µs"
+INFO [12-22|22:41:38.776] Commit new sealing work                  number=1041 sealhash=e514e5..f0085e uncles=0 txs=0  gas=0       fees=0        elapsed="257.795µs"

@@ -1,0 +1,92 @@
+INFO [12-22|23:04:06.016] Imported new chain segment               number=1663 hash=252e92..b438f3 blocks=1 txs=1 mgas=0.021 elapsed=4.587ms     mgasps=4.578 dirty=1.01KiB
+INFO [12-22|23:04:11.008] Imported new chain segment               number=1664 hash=d1e377..2aa990 blocks=1 txs=1 mgas=0.021 elapsed=3.711ms     mgasps=5.658 dirty=2.02KiB
+INFO [12-22|23:04:13.868] Got interrupt, shutting down... 
+INFO [12-22|23:04:13.868] HTTP server stopped                      endpoint=[::]:8545
+INFO [12-22|23:04:13.868] HTTP server stopped                      endpoint=127.0.0.1:8551
+INFO [12-22|23:04:13.868] IPC endpoint closed                      url=/data/geth.ipc
+INFO [12-22|23:04:13.868] Ethereum protocol stopped 
+INFO [12-22|23:04:13.869] Transaction pool stopped 
+INFO [12-22|23:04:13.869] Looking for peers                        peercount=1 tried=0 static=3
+INFO [12-22|23:04:13.871] Writing cached state to disk             block=1664 hash=d1e377..2aa990 root=222c5b..b2ea71
+INFO [12-22|23:04:13.871] Persisted trie from memory database      nodes=5 size=796.00B time="196.285µs" gcnodes=0 gcsize=0.00B gctime=0s livenodes=4 livesize=506.00B
+INFO [12-22|23:04:13.872] Writing cached state to disk             block=1663 hash=252e92..b438f3 root=2a3833..aafd2c
+INFO [12-22|23:04:13.872] Persisted trie from memory database      nodes=3 size=506.00B time="156.23µs"  gcnodes=0 gcsize=0.00B gctime=0s livenodes=1 livesize=0.00B
+INFO [12-22|23:04:13.872] Writing cached state to disk             block=1537 hash=c3fddf..c9efba root=35f2b8..471aab
+INFO [12-22|23:04:13.872] Persisted trie from memory database      nodes=0 size=0.00B   time="4.886µs"   gcnodes=0 gcsize=0.00B gctime=0s livenodes=1 livesize=0.00B
+INFO [12-22|23:04:13.872] Writing snapshot state to disk           root=3b7d5c..812b33
+INFO [12-22|23:04:13.872] Persisted trie from memory database      nodes=0 size=0.00B   time="1.76µs"    gcnodes=0 gcsize=0.00B gctime=0s livenodes=1 livesize=0.00B
+INFO [12-22|23:04:13.873] Writing clean trie cache to disk         path=/data/geth/triecache threads=12
+INFO [12-22|23:04:13.876] Persisted the clean trie cache           path=/data/geth/triecache elapsed=3.517ms
+INFO [12-22|23:04:13.876] Blockchain stopped 
+INFO [12-22|23:06:14.643] Maximum peer count                       ETH=50 LES=0 total=50
+INFO [12-22|23:06:14.644] Smartcard socket not found, disabling    err="stat /run/pcscd/pcscd.comm: no such file or directory"
+INFO [12-22|23:06:14.647] Set global gas cap                       cap=25,000,000
+INFO [12-22|23:06:14.648] Allocated trie memory caches             clean=154.00MiB dirty=256.00MiB
+INFO [12-22|23:06:14.648] Using leveldb as the backing database 
+INFO [12-22|23:06:14.648] Allocated cache and file handles         database=/data/geth/chaindata cache=512.00MiB handles=524,288
+INFO [12-22|23:06:14.676] Using LevelDB as the backing database 
+INFO [12-22|23:06:14.697] Opened ancient database                  database=/data/geth/chaindata/ancient/chain readonly=false
+INFO [12-22|23:06:14.698] Initialising Ethereum protocol           network=43 dbversion=8
+INFO [12-22|23:06:14.699]  
+INFO [12-22|23:06:14.699] --------------------------------------------------------------------------------------------------------------------------------------------------------- 
+INFO [12-22|23:06:14.699] Chain ID:  43 (unknown) 
+INFO [12-22|23:06:14.699] Consensus: Clique (proof-of-authority) 
+INFO [12-22|23:06:14.699]  
+INFO [12-22|23:06:14.699] Pre-Merge hard forks (block based): 
+INFO [12-22|23:06:14.699]  - Homestead:                   #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/homestead.md) 
+INFO [12-22|23:06:14.699]  - Tangerine Whistle (EIP 150): #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/tangerine-whistle.md) 
+INFO [12-22|23:06:14.699]  - Spurious Dragon/1 (EIP 155): #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/spurious-dragon.md) 
+INFO [12-22|23:06:14.699]  - Spurious Dragon/2 (EIP 158): #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/spurious-dragon.md) 
+INFO [12-22|23:06:14.700]  - Byzantium:                   #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/byzantium.md) 
+INFO [12-22|23:06:14.700]  - Constantinople:              #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/constantinople.md) 
+INFO [12-22|23:06:14.700]  - Petersburg:                  #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/petersburg.md) 
+INFO [12-22|23:06:14.700]  - Istanbul:                    #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/istanbul.md) 
+INFO [12-22|23:06:14.700]  - Berlin:                      #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/berlin.md) 
+INFO [12-22|23:06:14.700]  - London:                      #0        (https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/london.md) 
+INFO [12-22|23:06:14.700]  
+INFO [12-22|23:06:14.700] The Merge is not yet available for this network! 
+INFO [12-22|23:06:14.700]  - Hard-fork specification: https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/paris.md 
+INFO [12-22|23:06:14.700]  
+INFO [12-22|23:06:14.700] Post-Merge hard forks (timestamp based): 
+INFO [12-22|23:06:14.700]  
+INFO [12-22|23:06:14.700] --------------------------------------------------------------------------------------------------------------------------------------------------------- 
+INFO [12-22|23:06:14.700]  
+INFO [12-22|23:06:14.700] Loaded most recent local block           number=1664 hash=d1e377..2aa990 td=3329 age=2m3s
+INFO [12-22|23:06:14.746] Loaded local transaction journal         transactions=0 dropped=0
+INFO [12-22|23:06:14.746] Regenerated local transaction journal    transactions=0 accounts=0
+INFO [12-22|23:06:14.746] Gasprice oracle is ignoring threshold set threshold=2
+WARN [12-22|23:06:14.747] Engine API enabled                       protocol=eth
+WARN [12-22|23:06:14.747] Engine API started but chain not configured for merge yet 
+INFO [12-22|23:06:14.747] Starting peer-to-peer node               instance=Geth/v1.11.6-stable-ea9e62ca/linux-amd64/go1.20.3
+INFO [12-22|23:06:14.774] IPC endpoint opened                      url=/data/geth.ipc
+INFO [12-22|23:06:14.774] Loaded JWT secret file                   path=/data/geth/jwtsecret crc32=0x92f0c8df
+INFO [12-22|23:06:14.774] New local node record                    seq=1,797,956,947,601 id=e029fcdc0a372250 ip=127.0.0.1 udp=0 tcp=30303
+INFO [12-22|23:06:14.774] Started P2P networking                   self="enode://5c388e39520c29960147efd593db31393a1f17dbc42b48debdbf6cae4d2116b76e25b81cb156931874d0e72fee0b0e6c45c43d28308b6a8dcb08eb029ef5bc57@127.0.0.1:30303?discport=0"
+INFO [12-22|23:06:14.774] HTTP server started                      endpoint=[::]:8545 auth=false prefix= cors= vhosts=*
+INFO [12-22|23:06:14.775] WebSocket enabled                        url=ws://127.0.0.1:8551
+INFO [12-22|23:06:14.775] HTTP server started                      endpoint=127.0.0.1:8551 auth=true  prefix= cors=localhost vhosts=localhost
+INFO [12-22|23:06:24.777] Block synchronisation started 
+INFO [12-22|23:06:24.805] Imported new chain segment               number=1666 hash=378e7e..c3c397 blocks=2 txs=4 mgas=0.084 elapsed=8.434ms mgasps=9.959 age=2m3s dirty=2.02KiB
+INFO [12-22|23:06:24.851] Imported new chain segment               number=1690 hash=10981a..c61fb5 blocks=24 txs=40 mgas=0.840 elapsed=44.245ms mgasps=18.985 dirty=26.28KiB
+INFO [12-22|23:06:26.004] Imported new chain segment               number=1691 hash=782663..6fd701 blocks=1  txs=1  mgas=0.021 elapsed="631.277µs" mgasps=33.266 dirty=27.29KiB
+INFO [12-22|23:06:31.004] Imported new chain segment               number=1692 hash=78e452..849e8e blocks=1  txs=2  mgas=0.042 elapsed=2.091ms     mgasps=20.079 dirty=28.30KiB
+INFO [12-22|23:06:36.003] Imported new chain segment               number=1693 hash=a7fff3..a029c3 blocks=1  txs=2  mgas=0.042 elapsed="636.32µs"  mgasps=66.005 dirty=29.31KiB
+INFO [12-22|23:06:41.011] Imported new chain segment               number=1694 hash=1d69c1..92773f blocks=1  txs=1  mgas=0.021 elapsed=3.480ms     mgasps=6.034  dirty=30.32KiB
+INFO [12-22|23:06:46.009] Imported new chain segment               number=1695 hash=400f42..ba4c84 blocks=1  txs=2  mgas=0.042 elapsed="487.083µs" mgasps=86.228 dirty=31.33KiB
+INFO [12-22|23:06:49.687] Looking for peers                        peercount=2 tried=2 static=3
+INFO [12-22|23:06:51.009] Imported new chain segment               number=1696 hash=cb804c..6f8057 blocks=1  txs=2  mgas=0.042 elapsed=4.457ms     mgasps=9.423  dirty=32.34KiB
+INFO [12-22|23:06:56.009] Imported new chain segment               number=1697 hash=5bb59b..f91600 blocks=1  txs=1  mgas=0.021 elapsed="466.078µs" mgasps=45.057 dirty=33.35KiB
+INFO [12-22|23:07:01.012] Imported new chain segment               number=1698 hash=2f0596..e8f14e blocks=1  txs=2  mgas=0.042 elapsed=3.925ms     mgasps=10.700 dirty=34.37KiB
+INFO [12-22|23:07:06.011] Imported new chain segment               number=1699 hash=e60e24..f40a89 blocks=1  txs=2  mgas=0.042 elapsed="447.334µs" mgasps=93.890 dirty=35.38KiB
+INFO [12-22|23:07:11.009] Imported new chain segment               number=1700 hash=3e3165..546c1b blocks=1  txs=1  mgas=0.021 elapsed=1.022ms     mgasps=20.540 dirty=36.39KiB
+INFO [12-22|23:07:16.007] Imported new chain segment               number=1701 hash=9d6642..b24456 blocks=1  txs=2  mgas=0.042 elapsed=1.734ms     mgasps=24.209 dirty=37.40KiB
+INFO [12-22|23:07:21.011] Imported new chain segment               number=1702 hash=2da3ff..b7e6ab blocks=1  txs=2  mgas=0.042 elapsed=2.541ms     mgasps=16.525 dirty=38.41KiB
+INFO [12-22|23:07:26.019] Imported new chain segment               number=1703 hash=9846eb..e81d6e blocks=1  txs=1  mgas=0.021 elapsed=4.224ms     mgasps=4.971  dirty=39.42KiB
+INFO [12-22|23:07:31.009] Imported new chain segment               number=1704 hash=fa7b7f..c060d0 blocks=1  txs=2  mgas=0.042 elapsed=1.070ms     mgasps=39.221 dirty=40.43KiB
+INFO [12-22|23:07:36.002] Imported new chain segment               number=1705 hash=667e0e..11fefc blocks=1  txs=2  mgas=0.042 elapsed="583.311µs" mgasps=72.003 dirty=41.44KiB
+INFO [12-22|23:07:41.018] Imported new chain segment               number=1706 hash=e96123..9ca722 blocks=1  txs=1  mgas=0.021 elapsed=3.515ms     mgasps=5.974  dirty=42.45KiB
+INFO [12-22|23:07:46.008] Imported new chain segment               number=1707 hash=04aee8..7d07c2 blocks=1  txs=2  mgas=0.042 elapsed="499.873µs" mgasps=84.021 dirty=43.46KiB
+INFO [12-22|23:07:51.017] Imported new chain segment               number=1708 hash=d2632d..6be527 blocks=1  txs=2  mgas=0.042 elapsed=5.864ms     mgasps=7.162  dirty=44.47KiB
+INFO [12-22|23:07:56.012] Imported new chain segment               number=1709 hash=c06b16..ac7d0c blocks=1  txs=1  mgas=0.021 elapsed=1.629ms     mgasps=12.885 dirty=45.48KiB
+INFO [12-22|23:08:01.009] Imported new chain segment               number=1710 hash=5df800..58a4ba blocks=1  txs=2  mgas=0.042 elapsed=4.244ms     mgasps=9.896  dirty=46.49KiB
+INFO [12-22|23:08:06.003] Imported new chain segment               number=1711 hash=66abc7..4b4812 blocks=1  txs=1  mgas=0.021 elapsed="471.084µs" mgasps=44.578 dirty=47.50KiB

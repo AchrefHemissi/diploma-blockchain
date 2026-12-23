@@ -1,0 +1,28 @@
+INFO [12-22|22:57:52.503] Imported new chain segment               number=1098 hash=0a76b3..73ced7 blocks=1  txs=14 mgas=0.294 elapsed=4.221ms  mgasps=69.643 dirty=97.05KiB
+INFO [12-22|22:58:09.943] Looking for peers                        peercount=1 tried=0 static=3
+INFO [12-22|22:58:44.847] Looking for peers                        peercount=1 tried=1 static=3
+INFO [12-22|22:58:51.191] Imported new chain segment               number=1099 hash=2e0674..389053 blocks=1  txs=20 mgas=0.420 elapsed=2.947ms  mgasps=142.485 dirty=97.52KiB
+INFO [12-22|22:58:55.492] Imported new chain segment               number=1100 hash=4ac5d0..4bc2d7 blocks=1  txs=1  mgas=0.021 elapsed=2.494ms  mgasps=8.419   dirty=98.00KiB
+INFO [12-22|22:58:58.476] Imported new chain segment               number=1101 hash=4314de..1f80ff blocks=1  txs=1  mgas=0.021 elapsed=2.676ms  mgasps=7.846   dirty=98.48KiB
+INFO [12-22|22:58:59.286] Looking for peers                        peercount=1 tried=1 static=3
+INFO [12-22|22:59:18.752] Imported new chain segment               number=1102 hash=29958d..b09be2 blocks=1  txs=7  mgas=0.147 elapsed=3.178ms  mgasps=46.243  dirty=98.95KiB
+INFO [12-22|22:59:19.759] Looking for peers                        peercount=1 tried=0 static=3
+INFO [12-22|22:59:23.398] Imported new chain segment               number=1103 hash=7c8678..979e55 blocks=1  txs=1  mgas=0.021 elapsed=2.620ms  mgasps=8.014   dirty=99.43KiB
+INFO [12-22|22:59:52.273] Imported new chain segment               number=1104 hash=f86811..5a2fe4 blocks=1  txs=10 mgas=0.210 elapsed=2.980ms  mgasps=70.450  dirty=99.91KiB
+INFO [12-22|22:59:54.662] Looking for peers                        peercount=1 tried=1 static=3
+INFO [12-22|23:00:05.381] Imported new chain segment               number=1105 hash=0bb15b..cf5e3a blocks=1  txs=4  mgas=0.084 elapsed=3.350ms  mgasps=25.068  dirty=100.38KiB
+INFO [12-22|23:00:05.752] Imported new chain segment               number=1106 hash=f7f773..04fac0 blocks=1  txs=1  mgas=0.021 elapsed=2.537ms  mgasps=8.275   dirty=100.86KiB
+INFO [12-22|23:00:06.718] Imported new chain segment               number=1107 hash=cc5455..b24123 blocks=1  txs=0  mgas=0.000 elapsed=2.731ms  mgasps=0.000   dirty=100.86KiB
+INFO [12-22|23:00:10.917] Looking for peers                        peercount=2 tried=1 static=3
+INFO [12-22|23:00:15.445] Imported new chain segment               number=1108 hash=e0d810..e081d0 blocks=1  txs=3  mgas=0.063 elapsed=3.104ms  mgasps=20.290  dirty=101.34KiB
+INFO [12-22|23:00:29.565] Looking for peers                        peercount=2 tried=0 static=3
+INFO [12-22|23:00:30.337] Imported new chain segment               number=1109 hash=7cb0e8..4ea56d blocks=1  txs=4  mgas=0.084 elapsed=2.833ms  mgasps=29.649  dirty=101.81KiB
+INFO [12-22|23:00:49.250] Imported new chain segment               number=1110 hash=307c7b..b11cff blocks=1  txs=7  mgas=0.147 elapsed=2.876ms  mgasps=51.099  dirty=102.29KiB
+INFO [12-22|23:01:02.453] Imported new chain segment               number=1111 hash=4d8af6..f01004 blocks=1  txs=4  mgas=0.084 elapsed=3.430ms  mgasps=24.483  dirty=102.77KiB
+INFO [12-22|23:01:06.736] Imported new chain segment               number=1112 hash=9989a5..32873a blocks=1  txs=2  mgas=0.042 elapsed=3.169ms  mgasps=13.251  dirty=102.77KiB
+INFO [12-22|23:01:09.621] Imported new chain segment               number=1113 hash=75e8cf..acac7a blocks=1  txs=1  mgas=0.021 elapsed=3.236ms  mgasps=6.489   dirty=102.77KiB
+INFO [12-22|23:01:23.451] Imported new chain segment               number=1114 hash=b0f639..fc5081 blocks=1  txs=4  mgas=0.084 elapsed=3.138ms  mgasps=26.764  dirty=102.77KiB
+INFO [12-22|23:01:23.658] Imported new chain segment               number=1115 hash=f85bbc..09a0c5 blocks=1  txs=1  mgas=0.021 elapsed=3.267ms  mgasps=6.428   dirty=102.77KiB
+INFO [12-22|23:01:43.037] Imported new chain segment               number=1116 hash=13b358..ebb48c blocks=1  txs=6  mgas=0.126 elapsed=3.013ms  mgasps=41.816  dirty=102.77KiB
+INFO [12-22|23:01:49.051] Imported new chain segment               number=1117 hash=e565b9..cb6579 blocks=1  txs=2  mgas=0.042 elapsed=3.004ms  mgasps=13.977  dirty=102.77KiB
+INFO [12-22|23:02:22.519] Imported new chain segment               number=1118 hash=08f193..33ccc8 blocks=1  txs=7  mgas=0.147 elapsed=2.999ms  mgasps=49.011  dirty=102.77KiB

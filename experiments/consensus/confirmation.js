@@ -4,6 +4,11 @@
 // another, and polls for the receipt every 100 ms (ethers' default 4 s polling would distort a 1 to 5 s delay).
 // Between two transfers it waits a random 0..pause seconds (default 5): without it every send would happen
 // right after a block, which biases Clique (period 5 s) towards the full period.
+// Timing: the timeout and the duration follow the monotonic timer (performance.now), which a clock step cannot
+// disturb: in WSL2 the real-time clock was seen to jump forward by about 6 minutes in the middle of a wait, which made
+// Date.now() declare a false timeout (run 5 of the PoW campaign). The duration in confirm_ms is the Date.now()
+// difference (real time; the monotonic timer runs about 3% fast, see experiments/conditions.md), unless the two
+// disagree by more than 10%: then the row is flagged "clock-step" and confirm_ms is the monotonic value.
 // Prints mean, sample std, min and max; every transaction goes to results/confirmation-<net>[-runN]-<time>.csv
 // and one summary row to results/confirmation-summary.csv.
 const fs = require("fs");
@@ -39,19 +44,20 @@ async function main() {
   const rows = [];
   for (let i = 1; i <= count; i++) {
     const sendUtc = new Date().toISOString();
-    const t0 = Date.now();
-    let row = { i, send_utc: sendUtc, hash: "", block: "", ms: "", status: "" };
+    const t0 = Date.now(), m0 = performance.now();
+    let row = { i, send_utc: sendUtc, hash: "", block: "", ms: "", status: "", mono: "", flag: "" };
     try {
       const tx = await wallet.sendTransaction({ to, value: parseEther("0.001"), nonce, gasLimit: 21000, type: 2, maxFeePerGas: fee.maxFeePerGas, maxPriorityFeePerGas: fee.maxPriorityFeePerGas });
       nonce++;
       row.hash = tx.hash;
       let receipt = null;
-      while (!receipt && Date.now() - t0 < TIMEOUT_MS) {
+      while (!receipt && performance.now() - m0 < TIMEOUT_MS) {
         receipt = await provider.getTransactionReceipt(tx.hash);
         if (!receipt) await sleep(POLL_MS);
       }
-      const ms = Date.now() - t0;
-      if (receipt) { row = { ...row, block: receipt.blockNumber, ms: ms.toFixed(0), status: receipt.status === 1 ? "ok" : "reverted" }; }
+      const dateMs = Date.now() - t0, monoMs = performance.now() - m0;
+      const step = Math.abs(dateMs - monoMs) > 0.1 * monoMs;
+      if (receipt) { row = { ...row, block: receipt.blockNumber, ms: (step ? monoMs : dateMs).toFixed(0), mono: monoMs.toFixed(0), flag: step ? "clock-step" : "", status: receipt.status === 1 ? "ok" : "reverted" }; }
       else row.status = "timeout";
     } catch (e) {
       row.status = "send-failed: " + (e.shortMessage || e.message).replace(/[,\n]/g, " ").slice(0, 80);
@@ -71,7 +77,7 @@ async function main() {
   const dir = path.join(__dirname, "results"); fs.mkdirSync(dir, { recursive: true });
   const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
   const raw = path.join(dir, `confirmation-${net}${run ? "-run" + run : ""}-${stamp}.csv`);
-  fs.writeFileSync(raw, "i,send_utc,hash,block,confirm_ms,status\n" + rows.map((r) => [r.i, r.send_utc, r.hash, r.block, r.ms, r.status].join(",")).join("\n") + "\n");
+  fs.writeFileSync(raw, "i,send_utc,hash,block,confirm_ms,status,confirm_mono_ms,clock_flag\n" + rows.map((r) => [r.i, r.send_utc, r.hash, r.block, r.ms, r.status, r.mono, r.flag].join(",")).join("\n") + "\n");
   const sum = path.join(dir, "confirmation-summary.csv");
   if (!fs.existsSync(sum)) fs.writeFileSync(sum, "utc_time,run,network,count,confirmed,mean_ms,std_ms,min_ms,max_ms\n");
   fs.appendFileSync(sum, [new Date().toISOString(), run, net, count, ok.length, ok.length ? mean.toFixed(0) : "", ok.length ? std.toFixed(0) : "", ok.length ? Math.min(...ok) : "", ok.length ? Math.max(...ok) : ""].join(",") + "\n");

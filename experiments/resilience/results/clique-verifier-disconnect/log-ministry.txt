@@ -1,0 +1,337 @@
+INFO [12-22|23:08:10.004] Commit new sealing work                  number=1712 sealhash=d5a5fc..83d072 uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed=1.634ms
+WARN [12-22|23:08:10.005] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:08:11.011] Imported new chain segment               number=1712 hash=679fdc..b2666f blocks=1 txs=1 mgas=0.021 elapsed="565.617µs" mgasps=37.128  dirty=50.54KiB
+INFO [12-22|23:08:11.011] "🔗 block reached canonical chain"        number=1705 hash=667e0e..11fefc
+INFO [12-22|23:08:11.011] Commit new sealing work                  number=1713 sealhash=3cd658..60c034 uncles=0 txs=0 gas=0     fees=0       elapsed="137.646µs"
+INFO [12-22|23:08:11.012] Commit new sealing work                  number=1713 sealhash=3cd658..60c034 uncles=0 txs=0 gas=0     fees=0       elapsed="351.342µs"
+INFO [12-22|23:08:13.013] Commit new sealing work                  number=1713 sealhash=8ae9ec..f45d33 uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed=1.099ms
+INFO [12-22|23:08:16.001] Successfully sealed new block            number=1713 sealhash=8ae9ec..f45d33 hash=dc687f..5c5859 elapsed=2.988s
+INFO [12-22|23:08:16.001] "🔨 mined potential block"                number=1713 hash=dc687f..5c5859
+INFO [12-22|23:08:16.002] Commit new sealing work                  number=1714 sealhash=674a4e..bd6f7d uncles=0 txs=0 gas=0     fees=0       elapsed="302.218µs"
+WARN [12-22|23:08:16.002] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:08:16.002] Commit new sealing work                  number=1714 sealhash=625567..023824 uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed="548.676µs"
+WARN [12-22|23:08:16.002] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:08:20.005] Commit new sealing work                  number=1714 sealhash=48c4b2..a9cc0e uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed=2.157ms
+WARN [12-22|23:08:20.006] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:08:21.612] Imported new chain segment               number=1714 hash=9e95f9..feb167 blocks=1 txs=2 mgas=0.042 elapsed="544.038µs" mgasps=77.200  dirty=52.56KiB
+INFO [12-22|23:08:21.612] "🔗 block reached canonical chain"        number=1707 hash=04aee8..7d07c2
+INFO [12-22|23:08:21.612] Commit new sealing work                  number=1715 sealhash=0e2b4d..5be75b uncles=0 txs=0 gas=0     fees=0       elapsed="129.2µs"
+INFO [12-22|23:08:21.612] Commit new sealing work                  number=1715 sealhash=0e2b4d..5be75b uncles=0 txs=0 gas=0     fees=0       elapsed="178.931µs"
+INFO [12-22|23:08:23.616] Commit new sealing work                  number=1715 sealhash=63a7fd..313bf7 uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed=2.279ms
+INFO [12-22|23:08:25.617] Commit new sealing work                  number=1715 sealhash=09fed4..96e335 uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed=3.045ms
+INFO [12-22|23:08:26.004] Successfully sealed new block            number=1715 sealhash=09fed4..96e335 hash=62dbc5..95d9e9 elapsed=387.287ms
+INFO [12-22|23:08:26.004] "🔨 mined potential block"                number=1715 hash=62dbc5..95d9e9
+INFO [12-22|23:08:26.006] Commit new sealing work                  number=1716 sealhash=39a445..be91dc uncles=0 txs=0 gas=0     fees=0       elapsed=1.612ms
+WARN [12-22|23:08:26.007] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:08:26.007] Commit new sealing work                  number=1716 sealhash=39a445..be91dc uncles=0 txs=0 gas=0     fees=0       elapsed=2.579ms
+INFO [12-22|23:08:29.911] Commit new sealing work                  number=1716 sealhash=b9f55a..6a80d1 uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed="311.424µs"
+WARN [12-22|23:08:29.911] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:08:31.514] Imported new chain segment               number=1716 hash=eb718e..34be50 blocks=1 txs=1 mgas=0.021 elapsed="747.943µs" mgasps=28.077  dirty=54.58KiB
+INFO [12-22|23:08:31.515] "🔗 block reached canonical chain"        number=1709 hash=c06b16..ac7d0c
+INFO [12-22|23:08:31.515] Commit new sealing work                  number=1717 sealhash=45a94c..c84e72 uncles=0 txs=0 gas=0     fees=0       elapsed="142.535µs"
+INFO [12-22|23:08:31.515] Commit new sealing work                  number=1717 sealhash=ceba9c..97807b uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed="343.681µs"
+INFO [12-22|23:08:35.519] Commit new sealing work                  number=1717 sealhash=aecfa4..6a403d uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed=2.719ms
+INFO [12-22|23:08:36.001] Successfully sealed new block            number=1717 sealhash=aecfa4..6a403d hash=78a1b7..61f0fc elapsed=482.634ms
+INFO [12-22|23:08:36.001] "🔨 mined potential block"                number=1717 hash=78a1b7..61f0fc
+INFO [12-22|23:08:36.001] Commit new sealing work                  number=1718 sealhash=3e362f..4042ae uncles=0 txs=0 gas=0     fees=0       elapsed="227.703µs"
+WARN [12-22|23:08:36.001] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:08:36.001] Commit new sealing work                  number=1718 sealhash=3e362f..4042ae uncles=0 txs=0 gas=0     fees=0       elapsed="337.458µs"
+INFO [12-22|23:08:38.003] Commit new sealing work                  number=1718 sealhash=028a0b..fa7ecf uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed=1.222ms
+WARN [12-22|23:08:38.004] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:08:41.011] Imported new chain segment               number=1718 hash=cf0c0b..2f4442 blocks=1 txs=2 mgas=0.042 elapsed=4.043ms     mgasps=10.386  dirty=56.60KiB
+INFO [12-22|23:08:41.012] "🔗 block reached canonical chain"        number=1711 hash=66abc7..4b4812
+INFO [12-22|23:08:41.012] Commit new sealing work                  number=1719 sealhash=8b3f14..94c338 uncles=0 txs=0 gas=0     fees=0       elapsed="556.275µs"
+INFO [12-22|23:08:41.012] Commit new sealing work                  number=1719 sealhash=8b3f14..94c338 uncles=0 txs=0 gas=0     fees=0       elapsed="987.961µs"
+INFO [12-22|23:08:45.013] Commit new sealing work                  number=1719 sealhash=2e036f..b81e82 uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed="546.963µs"
+INFO [12-22|23:08:45.438] Looking for peers                        peercount=1 tried=0 static=3
+INFO [12-22|23:08:46.001] Successfully sealed new block            number=1719 sealhash=2e036f..b81e82 hash=8f85d7..105b46 elapsed=987.876ms
+INFO [12-22|23:08:46.001] "🔨 mined potential block"                number=1719 hash=8f85d7..105b46
+INFO [12-22|23:08:46.002] Commit new sealing work                  number=1720 sealhash=68c578..86d11f uncles=0 txs=0 gas=0     fees=0       elapsed="641.215µs"
+WARN [12-22|23:08:46.002] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:08:46.002] Commit new sealing work                  number=1720 sealhash=f7bb89..a64164 uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed=1.081ms
+WARN [12-22|23:08:46.002] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:08:50.004] Commit new sealing work                  number=1720 sealhash=666bfe..7d2ca8 uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed="547.429µs"
+WARN [12-22|23:08:50.004] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:08:51.014] Imported new chain segment               number=1720 hash=278162..85555f blocks=1 txs=2 mgas=0.042 elapsed=3.928ms     mgasps=10.690  dirty=58.62KiB
+INFO [12-22|23:08:51.016] "🔗 block reached canonical chain"        number=1713 hash=dc687f..5c5859
+INFO [12-22|23:08:51.017] Commit new sealing work                  number=1721 sealhash=9ab774..5d6fc8 uncles=0 txs=0 gas=0     fees=0       elapsed=2.248ms
+INFO [12-22|23:08:51.018] Commit new sealing work                  number=1721 sealhash=9ab774..5d6fc8 uncles=0 txs=0 gas=0     fees=0       elapsed=4.151ms
+INFO [12-22|23:08:53.016] Commit new sealing work                  number=1721 sealhash=0b62b3..9493d0 uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed=1.749ms
+INFO [12-22|23:08:55.016] Commit new sealing work                  number=1721 sealhash=b87f2e..c0e045 uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed="432.683µs"
+INFO [12-22|23:08:56.005] Successfully sealed new block            number=1721 sealhash=b87f2e..c0e045 hash=ed0b07..7b12fc elapsed=989.405ms
+INFO [12-22|23:08:56.006] "🔨 mined potential block"                number=1721 hash=ed0b07..7b12fc
+INFO [12-22|23:08:56.008] Commit new sealing work                  number=1722 sealhash=471a3d..9a8e2b uncles=0 txs=0 gas=0     fees=0       elapsed=1.883ms
+WARN [12-22|23:08:56.008] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:08:56.009] Commit new sealing work                  number=1722 sealhash=471a3d..9a8e2b uncles=0 txs=0 gas=0     fees=0       elapsed=3.093ms
+INFO [12-22|23:08:58.009] Commit new sealing work                  number=1722 sealhash=f9f914..5c12b1 uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed=2.151ms
+WARN [12-22|23:08:58.010] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:09:00.348] Looking for peers                        peercount=1 tried=1 static=3
+INFO [12-22|23:09:01.921] Commit new sealing work                  number=1722 sealhash=b10daa..0ac8e5 uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed=2.679ms
+WARN [12-22|23:09:01.921] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:09:03.922] Commit new sealing work                  number=1722 sealhash=99e481..8ed0fa uncles=0 txs=3 gas=63000 fees=6.3e-05 elapsed=2.642ms
+WARN [12-22|23:09:03.922] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:09:04.946] Imported new chain segment               number=1722 hash=a38ee8..c007e7 blocks=1 txs=1 mgas=0.021 elapsed=4.365ms     mgasps=4.810   dirty=60.64KiB
+INFO [12-22|23:09:04.948] "🔗 block reached canonical chain"        number=1715 hash=62dbc5..95d9e9
+INFO [12-22|23:09:04.948] Commit new sealing work                  number=1723 sealhash=32cc70..d805d5 uncles=0 txs=0 gas=0     fees=0       elapsed=1.156ms
+INFO [12-22|23:09:04.950] Commit new sealing work                  number=1723 sealhash=367cde..30ad46 uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed=3.006ms
+INFO [12-22|23:09:06.004] Successfully sealed new block            number=1723 sealhash=367cde..30ad46 hash=d90d29..77638d elapsed=1.054s
+INFO [12-22|23:09:06.005] "🔨 mined potential block"                number=1723 hash=d90d29..77638d
+INFO [12-22|23:09:06.007] Commit new sealing work                  number=1724 sealhash=2af0dc..4827a3 uncles=0 txs=0 gas=0     fees=0       elapsed=2.093ms
+WARN [12-22|23:09:06.007] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:09:06.008] Commit new sealing work                  number=1724 sealhash=2af0dc..4827a3 uncles=0 txs=0 gas=0     fees=0       elapsed=2.859ms
+INFO [12-22|23:09:08.007] Commit new sealing work                  number=1724 sealhash=a0d7a3..e0ca2f uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed=2.067ms
+WARN [12-22|23:09:08.007] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:09:10.006] Commit new sealing work                  number=1724 sealhash=a24611..508c31 uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed="381.212µs"
+WARN [12-22|23:09:10.006] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:09:11.010] Imported new chain segment               number=1724 hash=84bf59..3b75e0 blocks=1 txs=2 mgas=0.042 elapsed=3.554ms     mgasps=11.817  dirty=62.67KiB
+INFO [12-22|23:09:11.012] "🔗 block reached canonical chain"        number=1717 hash=78a1b7..61f0fc
+INFO [12-22|23:09:11.012] Commit new sealing work                  number=1725 sealhash=c54c28..b0d26b uncles=0 txs=0 gas=0     fees=0       elapsed="837.975µs"
+INFO [12-22|23:09:11.012] Commit new sealing work                  number=1725 sealhash=c54c28..b0d26b uncles=0 txs=0 gas=0     fees=0       elapsed=1.438ms
+INFO [12-22|23:09:13.012] Commit new sealing work                  number=1725 sealhash=a7531f..39df53 uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed="724.799µs"
+INFO [12-22|23:09:16.002] Successfully sealed new block            number=1725 sealhash=a7531f..39df53 hash=4139d4..e02c96 elapsed=2.989s
+INFO [12-22|23:09:16.002] "🔨 mined potential block"                number=1725 hash=4139d4..e02c96
+INFO [12-22|23:09:16.002] Commit new sealing work                  number=1726 sealhash=8135fe..675f80 uncles=0 txs=0 gas=0     fees=0       elapsed="336.425µs"
+WARN [12-22|23:09:16.002] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:09:16.002] Commit new sealing work                  number=1726 sealhash=9f6efe..e22398 uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed="658.264µs"
+WARN [12-22|23:09:16.002] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:09:20.005] Commit new sealing work                  number=1726 sealhash=10ef59..177940 uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed=1.923ms
+WARN [12-22|23:09:20.005] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:09:20.348] Looking for peers                        peercount=1 tried=0 static=3
+INFO [12-22|23:09:21.005] Imported new chain segment               number=1726 hash=758efb..a6dc8c blocks=1 txs=2 mgas=0.042 elapsed=1.035ms     mgasps=40.558  dirty=64.69KiB
+INFO [12-22|23:09:21.005] "🔗 block reached canonical chain"        number=1719 hash=8f85d7..105b46
+INFO [12-22|23:09:21.005] Commit new sealing work                  number=1727 sealhash=be12bb..f67bd6 uncles=0 txs=0 gas=0     fees=0       elapsed="225.143µs"
+INFO [12-22|23:09:21.005] Commit new sealing work                  number=1727 sealhash=be12bb..f67bd6 uncles=0 txs=0 gas=0     fees=0       elapsed="475.371µs"
+INFO [12-22|23:09:23.007] Commit new sealing work                  number=1727 sealhash=a9a492..8af283 uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed=2.156ms
+INFO [12-22|23:09:25.006] Commit new sealing work                  number=1727 sealhash=5c0e79..5731b7 uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed="219.45µs"
+INFO [12-22|23:09:26.004] Successfully sealed new block            number=1727 sealhash=5c0e79..5731b7 hash=b178b1..79481d elapsed=998.272ms
+INFO [12-22|23:09:26.005] "🔨 mined potential block"                number=1727 hash=b178b1..79481d
+INFO [12-22|23:09:26.007] Commit new sealing work                  number=1728 sealhash=3c5f4c..e6ce31 uncles=0 txs=0 gas=0     fees=0       elapsed=1.667ms
+WARN [12-22|23:09:26.008] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:09:26.008] Commit new sealing work                  number=1728 sealhash=3c5f4c..e6ce31 uncles=0 txs=0 gas=0     fees=0       elapsed=2.870ms
+INFO [12-22|23:09:28.008] Commit new sealing work                  number=1728 sealhash=50ca79..b2fb54 uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed=2.039ms
+WARN [12-22|23:09:28.009] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:09:31.918] Commit new sealing work                  number=1728 sealhash=ba5342..466b0a uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed=1.148ms
+WARN [12-22|23:09:31.919] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:09:33.920] Commit new sealing work                  number=1728 sealhash=698835..637b79 uncles=0 txs=3 gas=63000 fees=6.3e-05 elapsed=2.207ms
+WARN [12-22|23:09:33.920] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:09:34.852] Imported new chain segment               number=1728 hash=d757f3..116670 blocks=1 txs=1 mgas=0.021 elapsed="533.191µs" mgasps=39.386  dirty=66.71KiB
+INFO [12-22|23:09:34.852] "🔗 block reached canonical chain"        number=1721 hash=ed0b07..7b12fc
+INFO [12-22|23:09:34.852] Commit new sealing work                  number=1729 sealhash=9f6247..0305dc uncles=0 txs=0 gas=0     fees=0       elapsed="137.098µs"
+INFO [12-22|23:09:34.852] Commit new sealing work                  number=1729 sealhash=40caec..6ade3a uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed="339.298µs"
+INFO [12-22|23:09:36.002] Successfully sealed new block            number=1729 sealhash=40caec..6ade3a hash=594726..25a874 elapsed=1.149s
+INFO [12-22|23:09:36.002] "🔨 mined potential block"                number=1729 hash=594726..25a874
+INFO [12-22|23:09:36.004] Commit new sealing work                  number=1730 sealhash=47ca48..b319e3 uncles=0 txs=0 gas=0     fees=0       elapsed=1.553ms
+WARN [12-22|23:09:36.004] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:09:36.004] Commit new sealing work                  number=1730 sealhash=47ca48..b319e3 uncles=0 txs=0 gas=0     fees=0       elapsed=2.227ms
+INFO [12-22|23:09:38.004] Commit new sealing work                  number=1730 sealhash=cb5b1a..99d68b uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed=1.037ms
+WARN [12-22|23:09:38.004] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:09:40.004] Commit new sealing work                  number=1730 sealhash=fedd2d..a08ec9 uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed="370.829µs"
+WARN [12-22|23:09:40.004] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:09:41.009] Imported new chain segment               number=1730 hash=cdbc40..92e6fb blocks=1 txs=2 mgas=0.042 elapsed=1.204ms     mgasps=34.883  dirty=68.73KiB
+INFO [12-22|23:09:41.010] "🔗 block reached canonical chain"        number=1723 hash=d90d29..77638d
+INFO [12-22|23:09:41.010] Commit new sealing work                  number=1731 sealhash=72f5f3..3c1dea uncles=0 txs=0 gas=0     fees=0       elapsed="123.01µs"
+INFO [12-22|23:09:41.010] Commit new sealing work                  number=1731 sealhash=72f5f3..3c1dea uncles=0 txs=0 gas=0     fees=0       elapsed="267.593µs"
+INFO [12-22|23:09:43.013] Commit new sealing work                  number=1731 sealhash=95e5e0..910099 uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed=1.827ms
+INFO [12-22|23:09:46.002] Successfully sealed new block            number=1731 sealhash=95e5e0..910099 hash=54f275..bd738d elapsed=2.988s
+INFO [12-22|23:09:46.002] "🔨 mined potential block"                number=1731 hash=54f275..bd738d
+INFO [12-22|23:09:46.002] Commit new sealing work                  number=1732 sealhash=d78b43..92ba46 uncles=0 txs=0 gas=0     fees=0       elapsed="249.15µs"
+WARN [12-22|23:09:46.002] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:09:46.002] Commit new sealing work                  number=1732 sealhash=5e3d15..88b355 uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed="437.165µs"
+WARN [12-22|23:09:46.002] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:09:50.003] Commit new sealing work                  number=1732 sealhash=283186..9cfdf4 uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed="589.358µs"
+WARN [12-22|23:09:50.003] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:09:51.012] Imported new chain segment               number=1732 hash=9ef16e..5f87da blocks=1 txs=2 mgas=0.042 elapsed=2.477ms     mgasps=16.951  dirty=70.75KiB
+INFO [12-22|23:09:51.013] "🔗 block reached canonical chain"        number=1725 hash=4139d4..e02c96
+INFO [12-22|23:09:51.013] Commit new sealing work                  number=1733 sealhash=cbcc56..a846f0 uncles=0 txs=0 gas=0     fees=0       elapsed="150.527µs"
+INFO [12-22|23:09:51.013] Commit new sealing work                  number=1733 sealhash=cbcc56..a846f0 uncles=0 txs=0 gas=0     fees=0       elapsed="305.039µs"
+INFO [12-22|23:09:53.015] Commit new sealing work                  number=1733 sealhash=34235d..031d2c uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed=1.928ms
+INFO [12-22|23:09:55.014] Commit new sealing work                  number=1733 sealhash=515a28..2ebac5 uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed="252.575µs"
+INFO [12-22|23:09:55.259] Looking for peers                        peercount=1 tried=1 static=3
+INFO [12-22|23:09:56.004] Successfully sealed new block            number=1733 sealhash=515a28..2ebac5 hash=fa01d0..075a37 elapsed=989.299ms
+INFO [12-22|23:09:56.004] "🔨 mined potential block"                number=1733 hash=fa01d0..075a37
+INFO [12-22|23:09:56.006] Commit new sealing work                  number=1734 sealhash=aeac32..da53bd uncles=0 txs=0 gas=0     fees=0       elapsed=2.221ms
+WARN [12-22|23:09:56.007] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:09:56.007] Commit new sealing work                  number=1734 sealhash=aeac32..da53bd uncles=0 txs=0 gas=0     fees=0       elapsed=3.151ms
+INFO [12-22|23:09:58.007] Commit new sealing work                  number=1734 sealhash=94c005..ce4379 uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed=2.122ms
+WARN [12-22|23:09:58.007] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:10:01.925] Commit new sealing work                  number=1734 sealhash=d71458..bc5c35 uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed=2.797ms
+WARN [12-22|23:10:01.926] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:10:03.923] Commit new sealing work                  number=1734 sealhash=c86eab..cc6a44 uncles=0 txs=3 gas=63000 fees=6.3e-05 elapsed="303.34µs"
+WARN [12-22|23:10:03.923] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:10:04.774] Imported new chain segment               number=1734 hash=bd71e1..052d73 blocks=1 txs=1 mgas=0.021 elapsed=5.685ms     mgasps=3.693   dirty=72.77KiB
+INFO [12-22|23:10:04.777] "🔗 block reached canonical chain"        number=1727 hash=b178b1..79481d
+INFO [12-22|23:10:04.777] Commit new sealing work                  number=1735 sealhash=200804..05ec64 uncles=0 txs=0 gas=0     fees=0       elapsed=1.569ms
+INFO [12-22|23:10:04.779] Commit new sealing work                  number=1735 sealhash=9eea84..01d5ad uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed=3.500ms
+INFO [12-22|23:10:06.001] Successfully sealed new block            number=1735 sealhash=9eea84..01d5ad hash=0420aa..0e09af elapsed=1.222s
+INFO [12-22|23:10:06.001] "🔨 mined potential block"                number=1735 hash=0420aa..0e09af
+INFO [12-22|23:10:06.002] Commit new sealing work                  number=1736 sealhash=8964ef..97305b uncles=0 txs=0 gas=0     fees=0       elapsed="218.714µs"
+WARN [12-22|23:10:06.002] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:10:06.002] Commit new sealing work                  number=1736 sealhash=8964ef..97305b uncles=0 txs=0 gas=0     fees=0       elapsed="350.222µs"
+INFO [12-22|23:10:08.003] Commit new sealing work                  number=1736 sealhash=36e327..fda06a uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed=1.663ms
+WARN [12-22|23:10:08.004] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:10:10.003] Commit new sealing work                  number=1736 sealhash=48220c..4c21fa uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed="397.393µs"
+WARN [12-22|23:10:10.003] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:10:11.008] Imported new chain segment               number=1736 hash=5fe164..4e0b1a blocks=1 txs=2 mgas=0.042 elapsed=3.014ms     mgasps=13.930  dirty=74.79KiB
+INFO [12-22|23:10:11.009] "🔗 block reached canonical chain"        number=1729 hash=594726..25a874
+INFO [12-22|23:10:11.009] Commit new sealing work                  number=1737 sealhash=3c7ee7..b89f63 uncles=0 txs=0 gas=0     fees=0       elapsed="593.255µs"
+INFO [12-22|23:10:11.010] Commit new sealing work                  number=1737 sealhash=3c7ee7..b89f63 uncles=0 txs=0 gas=0     fees=0       elapsed=1.872ms
+INFO [12-22|23:10:13.010] Commit new sealing work                  number=1737 sealhash=8d7a6e..9de449 uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed=1.747ms
+INFO [12-22|23:10:16.003] Successfully sealed new block            number=1737 sealhash=8d7a6e..9de449 hash=8772f4..cc82cf elapsed=2.992s
+INFO [12-22|23:10:16.003] "🔨 mined potential block"                number=1737 hash=8772f4..cc82cf
+INFO [12-22|23:10:16.005] Commit new sealing work                  number=1738 sealhash=92d756..075cc7 uncles=0 txs=0 gas=0     fees=0       elapsed=1.931ms
+WARN [12-22|23:10:16.006] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:10:16.007] Commit new sealing work                  number=1738 sealhash=7ca3e9..3e9125 uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed=3.715ms
+WARN [12-22|23:10:16.008] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:10:20.005] Commit new sealing work                  number=1738 sealhash=b4801d..2a3940 uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed="323.238µs"
+WARN [12-22|23:10:20.006] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:10:21.007] Imported new chain segment               number=1738 hash=38cdc0..ff4f79 blocks=1 txs=2 mgas=0.042 elapsed="520.178µs" mgasps=80.742  dirty=76.82KiB
+INFO [12-22|23:10:21.007] "🔗 block reached canonical chain"        number=1731 hash=54f275..bd738d
+INFO [12-22|23:10:21.007] Commit new sealing work                  number=1739 sealhash=526469..cb02ab uncles=0 txs=0 gas=0     fees=0       elapsed="116.132µs"
+INFO [12-22|23:10:21.007] Commit new sealing work                  number=1739 sealhash=526469..cb02ab uncles=0 txs=0 gas=0     fees=0       elapsed="224.307µs"
+INFO [12-22|23:10:23.008] Commit new sealing work                  number=1739 sealhash=9e31f9..96ec53 uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed="634.991µs"
+INFO [12-22|23:10:25.009] Commit new sealing work                  number=1739 sealhash=1e37ae..296871 uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed="511.178µs"
+INFO [12-22|23:10:26.001] Successfully sealed new block            number=1739 sealhash=1e37ae..296871 hash=931da0..1814c5 elapsed=992.167ms
+INFO [12-22|23:10:26.001] "🔨 mined potential block"                number=1739 hash=931da0..1814c5
+INFO [12-22|23:10:26.001] Commit new sealing work                  number=1740 sealhash=afa6a4..655823 uncles=0 txs=0 gas=0     fees=0       elapsed="325.523µs"
+WARN [12-22|23:10:26.001] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:10:26.001] Commit new sealing work                  number=1740 sealhash=afa6a4..655823 uncles=0 txs=0 gas=0     fees=0       elapsed="467.1µs"
+INFO [12-22|23:10:28.002] Commit new sealing work                  number=1740 sealhash=222351..c27686 uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed="341.504µs"
+WARN [12-22|23:10:28.002] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:10:30.081] Looking for peers                        peercount=1 tried=1 static=3
+INFO [12-22|23:10:31.510] Imported new chain segment               number=1740 hash=97b342..042722 blocks=1 txs=1 mgas=0.021 elapsed="773.398µs" mgasps=27.153  dirty=78.84KiB
+INFO [12-22|23:10:31.510] "🔗 block reached canonical chain"        number=1733 hash=fa01d0..075a37
+INFO [12-22|23:10:31.510] Commit new sealing work                  number=1741 sealhash=b52971..73c7e1 uncles=0 txs=0 gas=0     fees=0       elapsed="205.695µs"
+INFO [12-22|23:10:31.511] Commit new sealing work                  number=1741 sealhash=ff5245..ebe7b0 uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed="486.409µs"
+INFO [12-22|23:10:35.512] Commit new sealing work                  number=1741 sealhash=4dd7c8..05997c uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed="402.402µs"
+INFO [12-22|23:10:36.001] Successfully sealed new block            number=1741 sealhash=4dd7c8..05997c hash=96eb4b..875b54 elapsed=489.257ms
+INFO [12-22|23:10:36.002] "🔨 mined potential block"                number=1741 hash=96eb4b..875b54
+INFO [12-22|23:10:36.002] Commit new sealing work                  number=1742 sealhash=b8a8c0..25c827 uncles=0 txs=0 gas=0     fees=0       elapsed="653.105µs"
+WARN [12-22|23:10:36.003] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:10:36.003] Commit new sealing work                  number=1742 sealhash=b8a8c0..25c827 uncles=0 txs=0 gas=0     fees=0       elapsed=1.218ms
+INFO [12-22|23:10:38.004] Commit new sealing work                  number=1742 sealhash=b14197..85047d uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed=1.810ms
+WARN [12-22|23:10:38.004] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:10:40.004] Commit new sealing work                  number=1742 sealhash=6bc149..78cd29 uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed=1.315ms
+WARN [12-22|23:10:40.004] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:10:41.007] Imported new chain segment               number=1742 hash=013607..ac2661 blocks=1 txs=2 mgas=0.042 elapsed="690.073µs" mgasps=60.863  dirty=80.86KiB
+INFO [12-22|23:10:41.007] "🔗 block reached canonical chain"        number=1735 hash=0420aa..0e09af
+INFO [12-22|23:10:41.007] Commit new sealing work                  number=1743 sealhash=31dd5e..821649 uncles=0 txs=0 gas=0     fees=0       elapsed="128.656µs"
+INFO [12-22|23:10:41.008] Commit new sealing work                  number=1743 sealhash=31dd5e..821649 uncles=0 txs=0 gas=0     fees=0       elapsed="247.858µs"
+INFO [12-22|23:10:43.009] Commit new sealing work                  number=1743 sealhash=0fb8b3..272f5e uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed="641.317µs"
+INFO [12-22|23:10:46.003] Successfully sealed new block            number=1743 sealhash=0fb8b3..272f5e hash=a6a932..e3bdb4 elapsed=2.994s
+INFO [12-22|23:10:46.003] "🔨 mined potential block"                number=1743 hash=a6a932..e3bdb4
+INFO [12-22|23:10:46.006] Commit new sealing work                  number=1744 sealhash=9542ba..30acc5 uncles=0 txs=0 gas=0     fees=0       elapsed=1.954ms
+WARN [12-22|23:10:46.006] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:10:46.008] Commit new sealing work                  number=1744 sealhash=bbd678..fcc5d4 uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed=3.907ms
+WARN [12-22|23:10:46.008] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:10:50.010] Commit new sealing work                  number=1744 sealhash=5db993..9d3800 uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed=2.772ms
+WARN [12-22|23:10:50.011] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:10:51.009] Imported new chain segment               number=1744 hash=cedbf2..12fb8f blocks=1 txs=2 mgas=0.042 elapsed=2.646ms     mgasps=15.872  dirty=82.89KiB
+INFO [12-22|23:10:51.009] "🔗 block reached canonical chain"        number=1737 hash=8772f4..cc82cf
+INFO [12-22|23:10:51.009] Commit new sealing work                  number=1745 sealhash=0cee61..aff8ea uncles=0 txs=0 gas=0     fees=0       elapsed="296.142µs"
+INFO [12-22|23:10:51.009] Commit new sealing work                  number=1745 sealhash=0cee61..aff8ea uncles=0 txs=0 gas=0     fees=0       elapsed="623.285µs"
+INFO [12-22|23:10:53.009] Commit new sealing work                  number=1745 sealhash=be7a85..4af801 uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed="324.973µs"
+INFO [12-22|23:10:55.013] Commit new sealing work                  number=1745 sealhash=1f56e2..51eb5c uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed=3.040ms
+INFO [12-22|23:10:56.005] Successfully sealed new block            number=1745 sealhash=1f56e2..51eb5c hash=682e35..5ef69e elapsed=991.938ms
+INFO [12-22|23:10:56.005] "🔨 mined potential block"                number=1745 hash=682e35..5ef69e
+INFO [12-22|23:10:56.008] Commit new sealing work                  number=1746 sealhash=905fa8..5cc8e2 uncles=0 txs=0 gas=0     fees=0       elapsed=2.145ms
+WARN [12-22|23:10:56.008] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:10:56.009] Commit new sealing work                  number=1746 sealhash=905fa8..5cc8e2 uncles=0 txs=0 gas=0     fees=0       elapsed=2.854ms
+INFO [12-22|23:10:58.009] Commit new sealing work                  number=1746 sealhash=c14a51..97fdae uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed=2.329ms
+WARN [12-22|23:10:58.009] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:11:01.520] Imported new chain segment               number=1746 hash=7b056f..5cb761 blocks=1 txs=1 mgas=0.021 elapsed=6.010ms     mgasps=3.494   dirty=84.91KiB
+INFO [12-22|23:11:01.523] "🔗 block reached canonical chain"        number=1739 hash=931da0..1814c5
+INFO [12-22|23:11:01.523] Commit new sealing work                  number=1747 sealhash=32b3e2..386b27 uncles=0 txs=0 gas=0     fees=0       elapsed=1.954ms
+INFO [12-22|23:11:01.524] Commit new sealing work                  number=1747 sealhash=50a56d..5fa3fd uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed=2.471ms
+INFO [12-22|23:11:04.986] Looking for peers                        peercount=2 tried=1 static=3
+INFO [12-22|23:11:05.524] Commit new sealing work                  number=1747 sealhash=30cb15..2929ae uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed=1.140ms
+INFO [12-22|23:11:06.004] Successfully sealed new block            number=1747 sealhash=30cb15..2929ae hash=12f4a3..f82fda elapsed=479.477ms
+INFO [12-22|23:11:06.004] "🔨 mined potential block"                number=1747 hash=12f4a3..f82fda
+INFO [12-22|23:11:06.007] Commit new sealing work                  number=1748 sealhash=707703..dc2bba uncles=0 txs=0 gas=0     fees=0       elapsed=2.283ms
+WARN [12-22|23:11:06.008] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:11:06.008] Commit new sealing work                  number=1748 sealhash=707703..dc2bba uncles=0 txs=0 gas=0     fees=0       elapsed=3.610ms
+INFO [12-22|23:11:08.008] Commit new sealing work                  number=1748 sealhash=29208d..bde57b uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed=2.465ms
+WARN [12-22|23:11:08.008] Block sealing failed                     err="signed recently, must wait for others"
+WARN [12-22|23:11:10.008] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:11:10.008] Commit new sealing work                  number=1748 sealhash=f53635..c04acb uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed=1.850ms
+INFO [12-22|23:11:11.002] Imported new chain segment               number=1748 hash=ff15a7..3b76ae blocks=1 txs=2 mgas=0.042 elapsed="731.079µs" mgasps=57.449  dirty=86.93KiB
+INFO [12-22|23:11:11.003] "🔗 block reached canonical chain"        number=1741 hash=96eb4b..875b54
+INFO [12-22|23:11:11.003] Commit new sealing work                  number=1749 sealhash=1bce8f..b949e2 uncles=0 txs=0 gas=0     fees=0       elapsed="152.876µs"
+INFO [12-22|23:11:11.003] Commit new sealing work                  number=1749 sealhash=1bce8f..b949e2 uncles=0 txs=0 gas=0     fees=0       elapsed="321.332µs"
+INFO [12-22|23:11:13.004] Commit new sealing work                  number=1749 sealhash=06f216..bf3e55 uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed="655.393µs"
+INFO [12-22|23:11:16.000] Successfully sealed new block            number=1749 sealhash=06f216..bf3e55 hash=dfadad..f2850e elapsed=2.996s
+INFO [12-22|23:11:16.000] "🔨 mined potential block"                number=1749 hash=dfadad..f2850e
+INFO [12-22|23:11:16.001] Commit new sealing work                  number=1750 sealhash=34e8b4..be60f4 uncles=0 txs=0 gas=0     fees=0       elapsed="222.864µs"
+WARN [12-22|23:11:16.001] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:11:16.001] Commit new sealing work                  number=1750 sealhash=203f9a..caa6ed uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed="429.892µs"
+WARN [12-22|23:11:16.001] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:11:20.002] Commit new sealing work                  number=1750 sealhash=c0d40e..919255 uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed="275.566µs"
+WARN [12-22|23:11:20.002] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:11:21.002] Imported new chain segment               number=1750 hash=08f264..fc1847 blocks=1 txs=2 mgas=0.042 elapsed="536.841µs" mgasps=78.235  dirty=88.96KiB
+INFO [12-22|23:11:21.002] "🔗 block reached canonical chain"        number=1743 hash=a6a932..e3bdb4
+INFO [12-22|23:11:21.002] Commit new sealing work                  number=1751 sealhash=c3a4ae..0d4305 uncles=0 txs=0 gas=0     fees=0       elapsed="125.611µs"
+INFO [12-22|23:11:21.003] Commit new sealing work                  number=1751 sealhash=c3a4ae..0d4305 uncles=0 txs=0 gas=0     fees=0       elapsed="256.549µs"
+INFO [12-22|23:11:23.006] Commit new sealing work                  number=1751 sealhash=dfe86b..a6485b uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed=2.015ms
+INFO [12-22|23:11:25.008] Commit new sealing work                  number=1751 sealhash=a85bbf..5ca3da uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed=2.631ms
+INFO [12-22|23:11:26.001] Successfully sealed new block            number=1751 sealhash=a85bbf..5ca3da hash=b27bb8..a700d4 elapsed=993.509ms
+INFO [12-22|23:11:26.001] "🔨 mined potential block"                number=1751 hash=b27bb8..a700d4
+INFO [12-22|23:11:26.001] Commit new sealing work                  number=1752 sealhash=5e52db..3c08ef uncles=0 txs=0 gas=0     fees=0       elapsed="223.786µs"
+WARN [12-22|23:11:26.001] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:11:26.001] Commit new sealing work                  number=1752 sealhash=5e52db..3c08ef uncles=0 txs=0 gas=0     fees=0       elapsed="415.028µs"
+INFO [12-22|23:11:27.906] Commit new sealing work                  number=1752 sealhash=788a20..7d7eea uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed="553.988µs"
+WARN [12-22|23:11:27.906] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:11:31.018] Imported new chain segment               number=1752 hash=f86427..faef55 blocks=1 txs=1 mgas=0.021 elapsed=5.568ms     mgasps=3.771   dirty=90.98KiB
+INFO [12-22|23:11:31.020] "🔗 block reached canonical chain"        number=1745 hash=682e35..5ef69e
+INFO [12-22|23:11:31.021] Commit new sealing work                  number=1753 sealhash=79bcb6..5b0380 uncles=0 txs=0 gas=0     fees=0       elapsed=1.199ms
+INFO [12-22|23:11:31.022] Commit new sealing work                  number=1753 sealhash=fe7a1b..5a000e uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed=2.603ms
+INFO [12-22|23:11:35.022] Commit new sealing work                  number=1753 sealhash=894015..5f6aff uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed=1.878ms
+INFO [12-22|23:11:36.001] Successfully sealed new block            number=1753 sealhash=894015..5f6aff hash=ee1997..6957ab elapsed=979.264ms
+INFO [12-22|23:11:36.002] "🔨 mined potential block"                number=1753 hash=ee1997..6957ab
+INFO [12-22|23:11:36.002] Commit new sealing work                  number=1754 sealhash=e4e2d3..91d726 uncles=0 txs=0 gas=0     fees=0       elapsed="207.165µs"
+WARN [12-22|23:11:36.002] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:11:36.002] Commit new sealing work                  number=1754 sealhash=e4e2d3..91d726 uncles=0 txs=0 gas=0     fees=0       elapsed="319.088µs"
+INFO [12-22|23:11:38.002] Commit new sealing work                  number=1754 sealhash=55702b..de3f1c uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed="277.003µs"
+WARN [12-22|23:11:38.002] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:11:40.002] Commit new sealing work                  number=1754 sealhash=c8ef1a..0ee244 uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed="458.882µs"
+WARN [12-22|23:11:40.003] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:11:41.012] Imported new chain segment               number=1754 hash=8acc51..ea34bc blocks=1 txs=2 mgas=0.042 elapsed=6.522ms     mgasps=6.439   dirty=93.00KiB
+INFO [12-22|23:11:41.012] "🔗 block reached canonical chain"        number=1747 hash=12f4a3..f82fda
+INFO [12-22|23:11:41.012] Commit new sealing work                  number=1755 sealhash=226f77..adc0e8 uncles=0 txs=0 gas=0     fees=0       elapsed="144.013µs"
+INFO [12-22|23:11:41.012] Commit new sealing work                  number=1755 sealhash=226f77..adc0e8 uncles=0 txs=0 gas=0     fees=0       elapsed="291.915µs"
+INFO [12-22|23:11:43.013] Commit new sealing work                  number=1755 sealhash=78671e..51ece8 uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed="979.466µs"
+INFO [12-22|23:11:46.002] Successfully sealed new block            number=1755 sealhash=78671e..51ece8 hash=b17d36..b42090 elapsed=2.989s
+INFO [12-22|23:11:46.002] "🔨 mined potential block"                number=1755 hash=b17d36..b42090
+INFO [12-22|23:11:46.004] Commit new sealing work                  number=1756 sealhash=367591..483a02 uncles=0 txs=0 gas=0     fees=0       elapsed=1.726ms
+WARN [12-22|23:11:46.005] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:11:46.006] Commit new sealing work                  number=1756 sealhash=a56332..45986e uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed=3.481ms
+WARN [12-22|23:11:46.006] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:11:50.007] Commit new sealing work                  number=1756 sealhash=525011..57a0bf uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed=2.675ms
+WARN [12-22|23:11:50.007] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:11:51.008] Imported new chain segment               number=1756 hash=9bbcc4..cd2863 blocks=1 txs=2 mgas=0.042 elapsed="648.578µs" mgasps=64.757  dirty=95.03KiB
+INFO [12-22|23:11:51.008] "🔗 block reached canonical chain"        number=1749 hash=dfadad..f2850e
+INFO [12-22|23:11:51.008] Commit new sealing work                  number=1757 sealhash=734045..4fa121 uncles=0 txs=0 gas=0     fees=0       elapsed="296.222µs"
+INFO [12-22|23:11:51.009] Commit new sealing work                  number=1757 sealhash=734045..4fa121 uncles=0 txs=0 gas=0     fees=0       elapsed=1.206ms
+INFO [12-22|23:11:53.011] Commit new sealing work                  number=1757 sealhash=2ce12e..66e380 uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed=1.889ms
+INFO [12-22|23:11:55.011] Commit new sealing work                  number=1757 sealhash=61342a..8de5d5 uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed=1.765ms
+INFO [12-22|23:11:56.005] Successfully sealed new block            number=1757 sealhash=61342a..8de5d5 hash=b97d98..a28e1b elapsed=993.837ms
+INFO [12-22|23:11:56.005] "🔨 mined potential block"                number=1757 hash=b97d98..a28e1b
+INFO [12-22|23:11:56.008] Commit new sealing work                  number=1758 sealhash=73166f..b0ec83 uncles=0 txs=0 gas=0     fees=0       elapsed=2.229ms
+WARN [12-22|23:11:56.008] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:11:56.009] Commit new sealing work                  number=1758 sealhash=73166f..b0ec83 uncles=0 txs=0 gas=0     fees=0       elapsed=3.448ms
+INFO [12-22|23:11:57.911] Commit new sealing work                  number=1758 sealhash=f123ea..51a41d uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed="978.356µs"
+WARN [12-22|23:11:57.912] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:12:01.009] Imported new chain segment               number=1758 hash=d979d8..e0946a blocks=1 txs=1 mgas=0.021 elapsed="505.376µs" mgasps=41.553  dirty=97.05KiB
+INFO [12-22|23:12:01.009] "🔗 block reached canonical chain"        number=1751 hash=b27bb8..a700d4
+INFO [12-22|23:12:01.010] Commit new sealing work                  number=1759 sealhash=d4aab7..6655a5 uncles=0 txs=0 gas=0     fees=0       elapsed="132.872µs"
+INFO [12-22|23:12:01.010] Commit new sealing work                  number=1759 sealhash=8d52e6..44ed20 uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed="287.66µs"
+INFO [12-22|23:12:05.011] Commit new sealing work                  number=1759 sealhash=276671..f45628 uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed="591.511µs"
+INFO [12-22|23:12:06.005] Successfully sealed new block            number=1759 sealhash=276671..f45628 hash=2fdfba..4f1778 elapsed=994.368ms
+INFO [12-22|23:12:06.006] "🔨 mined potential block"                number=1759 hash=2fdfba..4f1778
+INFO [12-22|23:12:06.008] Commit new sealing work                  number=1760 sealhash=ab34d6..53f0ab uncles=0 txs=0 gas=0     fees=0       elapsed=1.960ms
+WARN [12-22|23:12:06.009] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:12:06.009] Commit new sealing work                  number=1760 sealhash=ab34d6..53f0ab uncles=0 txs=0 gas=0     fees=0       elapsed=3.193ms
+INFO [12-22|23:12:08.009] Commit new sealing work                  number=1760 sealhash=f009c5..a4690b uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed=2.008ms
+WARN [12-22|23:12:08.009] Block sealing failed                     err="signed recently, must wait for others"
+INFO [12-22|23:12:11.018] Imported new chain segment               number=1760 hash=4a9ff7..c60e57 blocks=1 txs=1 mgas=0.021 elapsed=6.396ms     mgasps=3.283   dirty=99.08KiB
+INFO [12-22|23:12:11.020] "🔗 block reached canonical chain"        number=1753 hash=ee1997..6957ab
+INFO [12-22|23:12:11.021] Commit new sealing work                  number=1761 sealhash=b09d49..ddafb5 uncles=0 txs=0 gas=0     fees=0       elapsed=1.181ms
+INFO [12-22|23:12:11.021] Commit new sealing work                  number=1761 sealhash=b09d49..ddafb5 uncles=0 txs=0 gas=0     fees=0       elapsed=1.956ms

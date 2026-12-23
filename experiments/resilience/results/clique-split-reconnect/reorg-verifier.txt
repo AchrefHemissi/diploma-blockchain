@@ -1,0 +1,2 @@
+INFO [12-22|23:17:25.653] Chain reorg detected                     number=1762 hash=fb66a5..f5942e drop=1 dropfrom=7cc93a..054e24 add=1 addfrom=68b92c..4a1953
+INFO [12-22|23:17:30.005] Chain reorg detected                     number=1762 hash=fb66a5..f5942e drop=1 dropfrom=68b92c..4a1953 add=2 addfrom=f1bf66..46c8ab
