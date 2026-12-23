@@ -1,0 +1,95 @@
+\section{Architecture}
+\label{sec:architecture}
+
+\subsection{Three nodes, three organizations}
+
+The network has three nodes. Each represents a different organization and has a different type (\cref{fig:architecture}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node/.style={draw,rounded corners=3pt,minimum width=3.6cm,minimum height=1.5cm,align=center,thick},
+  mine/.style={node,fill=blue!8},
+  read/.style={node,fill=green!10},
+  ext/.style={draw,rounded corners=3pt,minimum width=2.8cm,minimum height=1cm,align=center},
+  lbl/.style={font=\scriptsize,align=center}
+]
+\node[mine] (uni) at (0,3.2) {\textbf{University}\\miner (PoW) / signer (Clique)\\\scriptsize role in contract: ISSUER};
+\node[mine] (min) at (7,3.2) {\textbf{Ministry}\\miner (PoW) / signer (Clique)\\\scriptsize role in contract: ADMIN};
+\node[read] (ver) at (3.5,0) {\textbf{Verifier}\\does not mine or sign\\\scriptsize no key, no unlocked account};
+\draw[<->,thick] (uni) -- node[above,lbl]{P2P} (min);
+\draw[<->,thick] (uni) -- node[left,lbl]{P2P} (ver);
+\draw[<->,thick] (min) -- node[right,lbl]{P2P} (ver);
+\node[draw,dashed,rounded corners=3pt,minimum width=2.6cm,minimum height=1cm,align=center,fill=yellow!15] (flt) at (3.5,-2.3) {\textbf{RPC filter}\\allowlist\\[-1pt]\scriptsize \texttt{eth\_call}, \texttt{eth\_chainId},\\[-2pt]\scriptsize \texttt{eth\_blockNumber}, \texttt{net\_version}};
+\node[ext] (rec) at (3.5,-4.9) {Recruiter\\(browser, read only)};
+\draw[->,thick] (ver) -- node[right,lbl]{JSON-RPC (not published)} (flt);
+\draw[->,thick] (rec) -- node[right,lbl]{only path from outside} (flt);
+\begin{scope}[on background layer]
+  \node[draw=gray,dotted,rounded corners=6pt,fit=(uni)(min)(ver)(flt),inner sep=10pt,label={[font=\scriptsize,gray]above left:Docker network (static IPs)}] {};
+\end{scope}
+\end{tikzpicture}
+\caption{Architecture of the private network. The Verifier is reached from outside only through the RPC filter. Its Geth port is not published. Host scripts (deployment, issuance, administration) reach the two mining or signing nodes on \texttt{127.0.0.1} only.}
+\label{fig:architecture}
+\end{figure}
+
+We separate three levels of roles (\cref{tab:roles}): what a node does in the network, what an account may do in the contract, and who may read.
+
+\begin{table}[H]
+\centering
+\caption{Roles by level.}
+\label{tab:roles}
+% source: README.md section 4.1
+\begin{tabularx}{\textwidth}{@{}lXXX@{}}
+\toprule
+Level & University & Ministry & Verifier \\
+\midrule
+Network, PoW & Miner & Miner & Non-mining node: receives and checks every block \\
+Network, Clique & Signer & Signer (independent witness) & Non-signer: reads and checks every block \\
+Contract: issue, revoke & \texttt{ISSUER\_ROLE} & --- & --- \\
+Contract: governance & --- & \texttt{DEFAULT\_ADMIN\_ROLE} (deployer): grants and revokes \texttt{ISSUER\_ROLE} & --- \\
+Public access & --- & --- & Read only, through the RPC filter \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The contract roles are part of the design. The contract itself is not written yet (\cref{sec:design}).
+
+\subsection{Why the Ministry is a signer}
+
+If the University were the only signer, it could write the chain alone. The Ministry is added as an independent witness: neither institution can produce blocks without the other. The price is a liveness limit that we measure in \cref{sec:results}: if one of the two stops, block production stops.
+
+\subsection{Separate keys}
+
+The key that signs blocks must stay unlocked on the node, which is the most exposed place. It must therefore hold no contract power. Each institution uses three different keys (\cref{tab:keys}).
+
+\begin{table}[H]
+\centering
+\caption{Keys by node. P2P: peer-to-peer identity only. The signer key signs blocks. The account key signs transactions.}
+\label{tab:keys}
+% source: README.md section 4.1
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Node key (P2P) & Signer key (blocks) & Account key (transactions) \\
+\midrule
+University & yes & yes, unlocked on the node & yes, \texttt{ISSUER}, used by scripts only \\
+Ministry & yes & yes, unlocked on the node & yes, \texttt{ADMIN}, kept offline, used rarely \\
+Verifier & yes & no & no \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A leaked signer key can then seal blocks but cannot issue a diploma or change a role. The node keys are committed in the repository, because they only identify a node to its peers and control no funded account and no role (\fpath{network/pow/nodekeys/}, \fpath{network/clique/nodekeys/}). They give stable \texttt{enode} addresses on every machine.
+
+\subsection{RPC filter}
+
+Geth can only enable whole API namespaces. The \texttt{eth} namespace contains both \texttt{eth\_call} (safe) and \texttt{eth\_sendTransaction} (dangerous). A small Node.js proxy (\fpath{network/rpc-filter/filter.js}) therefore sits in front of the Verifier. Its rules, from the project README (section 4.5):
+
+\begin{itemize}
+  \item Allowlist: \texttt{eth\_call}, \texttt{eth\_chainId}, \texttt{eth\_blockNumber}, \texttt{net\_version}. Any other method gets the JSON-RPC error $-32601$ and is never forwarded.
+  \item Batches: at most 20 items. One forbidden item rejects the whole batch.
+  \item Every request is rebuilt before it is forwarded, with only the four standard fields (\texttt{jsonrpc}, \texttt{id}, \texttt{method}, \texttt{params}). The reason is a bypass that we found and fixed (\cref{sec:filter-tests}).
+  \item Limits: only \texttt{POST} and \texttt{OPTIONS}, body at most 64 KB, 60 calls per minute per client IP, upstream timeout 10 s.
+  \item Logs contain the time, the client IP, the method names and the status, never the parameters.
+\end{itemize}
+
+The filter must only ever point to the Verifier. A signer's \texttt{eth} API can use the unlocked signer key (\texttt{eth\_sendTransaction}, \texttt{eth\_sign}), so anything that can reach a signer's RPC can make that node sign. For this reason the two signer ports are bound to \texttt{127.0.0.1}, and \texttt{admin}, \texttt{personal}, \texttt{miner} and \texttt{clique} are used only from the local console, never over HTTP.

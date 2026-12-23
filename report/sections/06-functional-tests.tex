@@ -1,0 +1,64 @@
+\section{Functional tests}
+\label{sec:functional}
+
+\subsection{Synchronization test}
+
+\paragraph{Protocol.} After each start, \fpath{snapshot.sh} queries the three nodes at the same instant and prints, per node, the peer count, the syncing state, the latest block number and its hash. It retries until the three agree. The test passes only if the three nodes report the same block number and hash, two peers each, and are not syncing. On Clique the script also prints \texttt{clique.getSigners()}.
+
+\paragraph{Observations.} \Cref{fig:sync-pow} shows a PoW start. The first three attempts show different heads, which is normal while blocks are being produced and propagated. The Verifier even reports an active synchronization (\texttt{syncing=[object Object]}). At the fourth attempt the three nodes agree on block 110 with the same hash. \Cref{fig:sync-clique} shows the Clique network, where the three nodes agree at the first attempt.
+
+\begin{figure}[H]
+\centering
+% source: docs/screenshots/pow/sync-check.png
+\includegraphics[width=\textwidth]{pow-sync-check.png}
+\caption{\texttt{snapshot.sh} on the PoW network. The nodes agree on block 110 at the fourth attempt.}
+\label{fig:sync-pow}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+% source: docs/screenshots/clique/sync-check.png
+\includegraphics[width=\textwidth]{clique-sync-check.png}
+\caption{\texttt{snapshot.sh} on the Clique network. Same block and hash on the three nodes, two peers each, signers: University and Ministry.}
+\label{fig:sync-clique}
+\end{figure}
+
+\paragraph{Interpretation.} The nodes share the genesis block, the network id and their static peers, and they converge to one chain on both networks. \Cref{sec:results} reuses the same check after every resilience test.
+
+\subsection{RPC filter tests}
+\label{sec:filter-tests}
+
+\paragraph{Unit tests.} \fpath{filter.test.js} runs against a fake upstream, without Docker. The recorded run reports 21 tests, 21 passed, 0 failed (\fpath{docs/screenshots/rpc-filter/unit-tests.txt}). They cover the oversized body (HTTP 413), invalid JSON ($-32700$), the rate limit with batch items counted, CORS preflight, other HTTP methods, an upstream that is down or too slow (generic error that does not reveal the upstream URL), logs without parameters, and the stripping of extra keys.
+
+\paragraph{Live check.} \fpath{network/rpc-filter/check.sh} runs on each live network. Both recorded runs end with ``ALL CHECKS PASSED'' (\fpath{docs/screenshots/rpc-filter/pow-check.txt}, \fpath{clique-check.txt}):
+\begin{itemize}
+  \item \texttt{eth\_blockNumber}, \texttt{eth\_chainId} (42 on PoW, 43 on Clique) and \texttt{eth\_call} are answered.
+  \item \texttt{eth\_sendTransaction}, \texttt{eth\_sign}, \texttt{admin\_peers}, \texttt{personal\_unlockAccount} and \texttt{miner\_stop} are refused with the error $-32601$.
+  \item An ethers v6 \texttt{JsonRpcProvider} reads the block number and the network through the filter.
+\end{itemize}
+
+\paragraph{Bypass found and fixed.} While testing, we sent an allowed method with an extra key that differs only by its case. The recorded evidence (\fpath{bypass-before.txt}, \fpath{bypass-after.txt}) shows the following.
+
+\begin{table}[H]
+\centering
+\caption[Case-insensitive key bypass, before and after the fix]{Case-insensitive key bypass, before and after the fix. The probe is an \texttt{eth\_call} request with an extra key \texttt{Method} set to \texttt{web3\_clientVersion}.}
+\label{tab:bypass}
+% source: docs/screenshots/rpc-filter/bypass-before.txt, bypass-after.txt
+\begin{tabularx}{\textwidth}{@{}p{3.3cm}XX@{}}
+\toprule
+ & Before the fix & After the fix \\
+\midrule
+Control (blocked method sent normally) & error $-32601$, refused & error $-32601$, refused \\
+Probe, single call & Geth answered with its version string: the blocked method ran & error $-32602$ ``missing value for required argument 0, which is what an \texttt{eth\_call} without arguments returns: the blocked method did not run \\
+Probe inside a batch & the version string again & an answer with result \texttt{0x2a} (42, the chain id), not the version string \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The cause is that Geth's JSON decoder matches keys case-insensitively, so the extra \texttt{Method} key overrode the checked \texttt{method}. The fix rebuilds every item with only the four standard fields, and rejects a \texttt{params} that is not an array or an \texttt{id} that is not a string, a number or null. The method that leaked was harmless (\texttt{web3\_clientVersion}), but the same path would have allowed any method of the open namespaces.
+
+\paragraph{Halt test.} \fpath{check.sh clique --halt-test} stops the Ministry. The block number was 325 before the stop, 326 fifteen seconds after and still 326 forty seconds after, so the chain halted after one last block. Reads through the filter kept working. After the restart the block number reached 330 and \fpath{snapshot.sh} reported agreement (\fpath{docs/screenshots/rpc-filter/clique-check.txt}).
+
+\subsection{Contract tests}
+
+\todo{Contract tests: the 8 required cases (issue, double issuance rejected, unauthorized issuance rejected, verify, revoke, verify a revoked diploma, valid Merkle proof accepted, wrong proof rejected) and the extra cases listed in the project README, section 5.3. No contract or contract test exists in the repository at the time of writing.}

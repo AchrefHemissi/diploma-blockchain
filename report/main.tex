@@ -1,0 +1,81 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,calc,backgrounds}
+\usepackage[style=numeric,sorting=none,backend=biber]{biblatex}
+\usepackage{csquotes}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}
+
+\addbibresource{references.bib}
+\graphicspath{{figures/}}
+\setlist{itemsep=2pt,topsep=4pt}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.1}
+
+% Placeholder for work not yet done. Highlighted so it cannot be missed.
+\newcommand{\todo}[1]{\par\noindent\fcolorbox{orange}{yellow!35}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\textbf{TODO:} #1}}\par}
+\DeclareUrlCommand\fpath{\urlstyle{tt}}
+\Urlmuskip=0mu plus 1mu
+\def\UrlBreaks{\do\/\do\-\do\_\do\.}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\large Institut National des Sciences Appliqu\'ees et de Technologie (INSAT)\par}
+  {\large Computer Science Engineering, GL5\par}
+  \vspace{0.5cm}
+  {\large Module: Blockchain\par}
+  {\large Academic year 2026--2027\par}
+  \vspace{2.5cm}
+  {\Huge\bfseries Integrity and Authenticity of Digital Diplomas on a Blockchain\par}
+  \vspace{0.8cm}
+  {\Large Feasibility study: private consortium network, consensus comparison and resilience\par}
+  \vspace{3cm}
+  {\large Authors: \todo{student names}\par}
+  \vspace{0.4cm}
+  {\large Supervisor: \todo{supervisor name}\par}
+  \vfill
+  {\large December 2026\par}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+\listoffigures
+\listoftables
+\clearpage
+
+\input{sections/01-context}
+\input{sections/02-state-of-the-art}
+\input{sections/03-architecture}
+\input{sections/04-technical-choices}
+\input{sections/05-design-implementation}
+\input{sections/06-functional-tests}
+\input{sections/07-experimental-results}
+\input{sections/08-stride}
+\input{sections/09-limits}
+\input{sections/10-perspectives-conclusion}
+
+\clearpage
+\printbibliography[title={References}]
+
+\end{document}
