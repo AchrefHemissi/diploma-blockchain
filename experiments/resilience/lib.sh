@@ -12,7 +12,7 @@ DOCKER_NET="${NET}_${NET}-net"
 if [[ "$NET" == "pow" ]]; then SUBNET=172.25.0; FILTER_URL=http://127.0.0.1:8080; UNI_RPC=http://127.0.0.1:8042; else SUBNET=172.26.0; FILTER_URL=http://127.0.0.1:9080; UNI_RPC=http://127.0.0.1:9042; fi
 declare -A IP=([university]=$SUBNET.11 [ministry]=$SUBNET.12 [verifier]=$SUBNET.13)
 OUT="$RES_DIR/results/$NET-$TEST"; mkdir -p "$OUT"
-EVENTS="$OUT/events.log"; STATES="$OUT/states.jsonl"
+EVENTS="$OUT/events.txt"; STATES="$OUT/states.jsonl"
 
 now() { date -u +%Y-%m-%dT%H:%M:%S.%3NZ; }
 mono() { awk '{print $1}' /proc/uptime; }           # seconds, monotonic (runs about 3% fast in this WSL2, see experiments/conditions.md)
@@ -84,5 +84,5 @@ caught_up() {
 time_until() { local max="$1"; shift; local t0; t0="$(date +%s.%N)"; local end=$(( $(date +%s) + max )); while (( $(date +%s) < end )); do if "$@" >/dev/null 2>&1; then echo "$(echo "$(date +%s.%N) - $t0" | bc)"; return 0; fi; sleep 1; done; echo "timeout"; return 1; }
 
 # traffic_start <seconds>: traffic.js in the background (University RPC); traffic_wait prints its summary line
-traffic_start() { node "$ROOT/experiments/consensus/traffic.js" "$NET" "$1" > "$OUT/traffic.log" 2>&1 & TRAFFIC_PID=$!; log "traffic.js started for $1 s (pid $TRAFFIC_PID)"; }
-traffic_wait() { wait "$TRAFFIC_PID" 2>/dev/null; log "traffic.js finished: $(tail -1 "$OUT/traffic.log")"; }
+traffic_start() { node "$ROOT/experiments/consensus/traffic.js" "$NET" "$1" > "$OUT/traffic.txt" 2>&1 & TRAFFIC_PID=$!; log "traffic.js started for $1 s (pid $TRAFFIC_PID)"; }
+traffic_wait() { wait "$TRAFFIC_PID" 2>/dev/null; log "traffic.js finished: $(tail -1 "$OUT/traffic.txt")"; }

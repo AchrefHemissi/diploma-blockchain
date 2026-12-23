@@ -8,10 +8,10 @@ Everything below is what was observed in these runs. One run per test and networ
 
 - Scripts: [`run-tests.sh`](run-tests.sh) runs the four test scripts in order; [`lib.sh`](lib.sh) holds the shared helpers; [`signtx.js`](signtx.js) signs transactions offline.
 - Before each test `snapshot.sh` must report OK (same block and hash on the 3 nodes, 2 peers each, not syncing). After each test it must report OK again before the next one starts.
-- Per node, a state line is recorded before, during and after the fault: block number, hash, peer count, `eth.syncing`, transaction pool (pending/queued). It is read with `docker exec <node> geth attach` on the IPC socket. Files: `states.jsonl` (machine readable) and `events.log` (readable) in each result folder.
-- `traffic.js` (one transfer every 3 s from the University RPC) runs during tests a, b and e. Its final line is in `events.log`.
+- Per node, a state line is recorded before, during and after the fault: block number, hash, peer count, `eth.syncing`, transaction pool (pending/queued). It is read with `docker exec <node> geth attach` on the IPC socket. Files: `states.jsonl` (machine readable) and `events.txt` (readable) in each result folder.
+- `traffic.js` (one transfer every 3 s from the University RPC) runs during tests a, b and e. Its output is in `traffic.txt` and its final line is repeated in `events.txt`.
 - Logs of the 3 nodes for the test period are saved in each folder (`log-*.txt`); lines containing "Chain reorg detected" are in `reorg-*.txt`.
-- Results folder naming: `<network>-<test>/`. `*-INVALID/` folders are failed attempts kept for the record; they are not used below.
+- Results folder naming: `<network>-<test>/`. `*-INVALID/` folders are attempts that were excluded and are kept for the record, each with a `REASON.txt`; they are not used below.
 
 | Test | Script | Result folder |
 |---|---|---|
@@ -24,9 +24,9 @@ Run: `network/<net>/scripts/start.sh`, wait for `snapshot.sh` OK, then `experime
 
 ## Things to know before reading the numbers
 
-- **Planned and actual duration of the PoW outages.** Tests a and b were meant to last 2 minutes. In the two PoW runs they lasted about 297 s according to the timestamps in `events.log` (stop 22:25:17, start 22:30:15; disconnect 22:30:37, reconnect 22:35:34). The first 60 s wait took 60 s, the second took about 237 s. The block numbers agree with the longer duration (PoW test b: University 984 to 1015, 31 blocks in that time), so the clock was not wrong; why the second wait ran long was not determined. The Clique runs of the same tests lasted 120 s as planned. Compare PoW and Clique with this in mind.
-- **Catch-up time in tests a and b.** In test b the script first waits for the peer count to return to 2 and then times the catch-up, so the printed "caught up … from the reconnect" value starts after the peers returned. The time since the reconnect is the sum: PoW 7.13 + 0.53 = 7.7 s, Clique 10.88 + 0.58 = 11.5 s. In test a the catch-up is timed from the restart (PoW 11.1 s, Clique 11.4 s).
-- **Failed attempt.** The first PoW run of test e got stuck: `state()` in `lib.sh` used a bare `wait`, which also waited for the background sampler, so the script never got past the first "during" snapshot with the Ministry stopped (about 13 minutes). I stopped it by hand, restarted the Ministry (`snapshot.sh` OK), fixed `lib.sh` (wait only for the node queries) and repeated the test. The first attempt is kept in `results/pow-ministry-stop-attempt1-INVALID/` with `REASON.txt`. Tests a to d had finished before this and were not affected (the bare `wait` only blocks when a background sampler is running, which only test e uses).
+- **Repeated PoW tests a and b.** The first PoW runs of tests a and b lasted about 297 s instead of the planned 120 s (stop 22:25:17, start 22:30:15; disconnect 22:30:37, reconnect 22:35:34 on 2026-12-22). Cause: `state()` in `lib.sh` used a bare `wait`, which also waited for `traffic.js` (240 s, running in the background). The state "during-60s" therefore returned only when `traffic.js` ended, and only then did the second 60 s wait start: 60 s + the rest of the `traffic.js` run + 60 s, which matches the timestamps. After the fix (`wait` only for the node queries) the two tests were repeated on PoW on 2026-12-23; the first runs are kept in `results/pow-verifier-stop-INVALID/` and `results/pow-verifier-disconnect-INVALID/` with `REASON.txt` and are not used below. The repeated runs lasted 122.5 s (a: stop 08:24:43.85, start 08:26:46.34) and 120.6 s (b: disconnect 08:29:13.0, reconnect 08:31:13.6). The Clique runs of the same tests were made with the fixed `lib.sh` and lasted 120 s.
+- **Catch-up time in tests a and b.** In test b the script first waits for the peer count to return to 2 and then times the catch-up, so the printed "caught up … from the reconnect" value starts after the peers returned. The time since the reconnect is the sum: PoW 16.04 + 0.39 = 16.4 s, Clique 10.88 + 0.58 = 11.5 s. In test a the catch-up is timed from the restart (PoW 3.3 s, Clique 11.4 s).
+- **Failed attempt (test e).** The first PoW run of test e got stuck because of the same bare `wait` in `state()`: it also waited for the background sampler, so the script never got past the first "during" snapshot with the Ministry stopped (about 13 minutes). I stopped it by hand, restarted the Ministry (`snapshot.sh` OK), fixed `lib.sh` (wait only for the node queries) and repeated the test. The first attempt is kept in `results/pow-ministry-stop-attempt1-INVALID/` with `REASON.txt`. The same bug is what made PoW tests a and b run long (first bullet above), which was only recognised afterwards; tests a and b were then repeated. Tests c and d were not affected: they do not use a background `traffic.js` or sampler while `state()` runs.
 - The PoW block production in these tests is random; one run says little about the typical block time (see [`../consensus/`](../consensus/README.md) for 10 runs).
 
 ## Results
@@ -35,11 +35,11 @@ Run: `network/<net>/scripts/start.sh`, wait for `snapshot.sh` OK, then `experime
 
 | | PoW | Clique |
 |---|---|---|
-| Outage (docker stop to docker start) | about 297 s (planned 120 s) | 120 s |
-| University and Ministry during the outage | kept going; 1 peer each | kept going; 1 peer each |
+| Outage (docker stop to docker start) | 122.5 s | 120 s |
+| University and Ministry during the outage | kept going; 1 peer each (University head 1118 at +60 s, 1119 at +120 s: PoW blocks are slow) | kept going; 1 peer each |
 | Verifier head at restart vs the others | behind (it was down) | behind |
-| Catch-up after restart (until within 1 block of the University, same hash) | 11.1 s | 11.4 s |
-| Transfers sent / confirmed (traffic.js) | 81 / 81 | 80 / 80 |
+| Catch-up after restart (until within 1 block of the University, same hash) | 3.3 s | 11.4 s |
+| Transfers sent / confirmed (traffic.js) | 80 / 80 | 80 / 80 |
 | `snapshot.sh` after | OK | OK |
 | "Chain reorg detected" lines | 0 | 0 |
 
@@ -49,15 +49,15 @@ The Verifier came back with its two peers (static peers in `config.toml`), synce
 
 | | PoW | Clique |
 |---|---|---|
-| Outage | about 297 s (planned 120 s) | 120 s |
-| Verifier while disconnected | still running, 0 peers, head frozen (985 of 1015; 1713 of 1737) | 0 peers, head frozen |
-| Verifier txpool while disconnected | 3 pending (its own, never mined while it had no peers) | 1 pending |
-| Peers back to 2, after the reconnect | 7.1 s | 10.9 s |
-| Head equal to the University's, after the peers returned | 0.5 s more | 0.6 s more |
+| Outage | 120.6 s | 120 s |
+| Verifier while disconnected | still running, 0 peers, head frozen (1139 while the University went from 1148 to 1154) | 0 peers, head frozen |
+| Verifier txpool while disconnected | 1 pending | 1 pending |
+| Peers back to 2, after the reconnect | 16.0 s | 10.9 s |
+| Head equal to the University's, after the peers returned | 0.4 s more | 0.6 s more |
 | Transfers sent / confirmed | 80 / 80 | 80 / 80 |
 | Read through the RPC filter after the reconnect (`eth_blockNumber`) | answered | answered |
 | `snapshot.sh` after | OK | OK |
-| "Chain reorg detected" lines | 0 | 0 |
+| "Chain reorg detected" lines | Ministry 1 (depth 1, block 1144, at 08:29:44, during the disconnect, between the two nodes that were still connected), others 0 | 0 |
 
 The reconnect used `--ip` and the aliases `verifier` and `<net>-verifier`, so the RPC filter (which reaches the Verifier by the name `verifier`) worked again without a restart. A `docker network connect` without the aliases was not tried here.
 
@@ -100,8 +100,8 @@ On Clique block production stopped when the Ministry was stopped (consistent wit
 
 ## Interpretation (only what the observations support)
 
-- **Losing the read-only node has no effect on the chain** on either network: the other two nodes continue, and the Verifier catches up by itself in about 11 s after a restart or about 8 to 11 s after a reconnect. A diploma verifier that goes offline therefore needs no manual action.
+- **Losing the read-only node has no effect on the chain** on either network: the other two nodes continue, and the Verifier catches up by itself: 3 s (PoW) and 11 s (Clique) after a restart, 16 s (PoW) and 11 s (Clique) after a reconnect, counted until it is within one block of the University. A diploma verifier that goes offline therefore needs no manual action.
 - **A split on PoW creates two chains; the longer one wins** and the shorter side's blocks are discarded: here 9 to 11 blocks on the Ministry side. Transactions on the discarded side are not lost unless they conflict with the winning chain; the conflicting one (same sender and nonce) was lost.
 - **A split on Clique mostly stops production** (2 signers), so little can diverge in 5 minutes; the nodes agreed 5 s after the reconnect.
 - **A single signer down stops the Clique chain** (0 blocks in 114 s) but not reads; on PoW the same event does not stop it. This matches the choice of two signers in the Clique design: the trade is availability of writes for a fixed block time and no idle CPU use.
-- **Limits.** One run per test and network. The PoW outages in tests a and b were longer than planned. The split was a clean network cut, not a partial or flapping one, and no transaction was sent during the split other than the four listed above (and the traffic of the other tests).
+- **Limits.** One run per test and network. The split was a clean network cut, not a partial or flapping one, and no transaction was sent during the split other than the four listed above (and the traffic of the other tests).

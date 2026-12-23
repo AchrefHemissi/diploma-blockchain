@@ -1,2 +1,2 @@
-peers_back_s=7.129714002
-catch_up_s=.531524865
+peers_back_s=16.038114018
+catch_up_s=.385905833

@@ -20,7 +20,7 @@ for item in "${TESTS[@]}"; do
     if "$HERE/$script.sh" "$NET" > "$HERE/results/$NET-$name.console.txt" 2>&1; then note "OK    $NET $name (attempt $attempt)"; break; fi
     note "FAIL  $NET $name (attempt $attempt): see results/$NET-$name.console.txt"
     mv "$dir" "$dir-attempt$attempt-INVALID" 2>/dev/null; mv "$HERE/results/$NET-$name.console.txt" "$dir-attempt$attempt-INVALID/console.txt" 2>/dev/null
-    echo "attempt $attempt failed; excluded from the analysis. See console.txt and events.log in this folder." > "$dir-attempt$attempt-INVALID/REASON.txt"
+    echo "attempt $attempt failed; excluded from the analysis. See console.txt and events.txt in this folder." > "$dir-attempt$attempt-INVALID/REASON.txt"
     # bring the network back before any repeat or the next test
     if ! "$ROOT/network/$NET/scripts/snapshot.sh" >/dev/null 2>&1; then
       note "network not in agreement: restarting the 3 nodes once"; docker restart "$NET-university" "$NET-ministry" "$NET-verifier" >/dev/null 2>&1; sleep 30

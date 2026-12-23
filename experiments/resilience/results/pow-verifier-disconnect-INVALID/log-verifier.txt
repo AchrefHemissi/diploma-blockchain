@@ -1,0 +1,15 @@
+INFO [12-22|22:30:32.016] Imported new chain segment               number=985 hash=c05db1..6faa4f blocks=1  txs=1  mgas=0.021 elapsed=3.071ms  mgasps=6.837  dirty=32.90KiB
+INFO [12-22|22:30:50.174] Looking for peers                        peercount=2 tried=2 static=3
+INFO [12-22|22:31:01.901] Looking for peers                        peercount=1 tried=0 static=3
+INFO [12-22|22:31:36.685] Looking for peers                        peercount=0 tried=2 static=3
+INFO [12-22|22:32:11.573] Looking for peers                        peercount=0 tried=2 static=3
+INFO [12-22|22:32:46.468] Looking for peers                        peercount=0 tried=2 static=3
+INFO [12-22|22:33:21.363] Looking for peers                        peercount=0 tried=2 static=3
+INFO [12-22|22:33:56.252] Looking for peers                        peercount=0 tried=2 static=3
+INFO [12-22|22:34:31.142] Looking for peers                        peercount=0 tried=2 static=3
+INFO [12-22|22:35:05.935] Looking for peers                        peercount=0 tried=2 static=3
+INFO [12-22|22:35:40.826] Looking for peers                        peercount=0 tried=2 static=3
+INFO [12-22|22:35:40.843] Imported new chain segment               number=986 hash=cb1e7c..971dd6 blocks=1  txs=4  mgas=0.084 elapsed=12.395ms mgasps=6.777  age=5m8s     dirty=33.91KiB
+INFO [12-22|22:35:40.863] Imported new chain segment               number=1016 hash=5317ee..4f444c blocks=30 txs=75 mgas=1.575 elapsed=19.801ms mgasps=79.538 dirty=58.60KiB
+INFO [12-22|22:35:41.461] Imported new chain segment               number=1017 hash=5c6c0c..65f91c blocks=1  txs=0  mgas=0.000 elapsed=3.134ms  mgasps=0.000  dirty=59.14KiB
+INFO [12-22|22:35:42.957] Imported new chain segment               number=1018 hash=19aa7a..27dc44 blocks=1  txs=0  mgas=0.000 elapsed=3.483ms  mgasps=0.000  dirty=59.67KiB

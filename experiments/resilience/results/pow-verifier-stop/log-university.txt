@@ -1,385 +1,412 @@
-INFO [12-22|22:25:05.290] Generating DAG in progress               epoch=1 percentage=36 elapsed=22.991s
-INFO [12-22|22:25:05.955] Generating DAG in progress               epoch=1 percentage=37 elapsed=23.656s
-INFO [12-22|22:25:06.648] Generating DAG in progress               epoch=1 percentage=38 elapsed=24.348s
-INFO [12-22|22:25:07.429] Generating DAG in progress               epoch=1 percentage=39 elapsed=25.239s
-INFO [12-22|22:25:08.206] Generating DAG in progress               epoch=1 percentage=40 elapsed=26.017s
-INFO [12-22|22:25:08.285] Setting new local account                address=0xBFdF6A750a519a575458a4232dea08dF1465573D
-INFO [12-22|22:25:08.285] Submitted transaction                    hash=0x4694eee53e3f55f598bbbb15e8500b65faeb19839a13190553698bdc620082cd from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=156 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:25:08.841] Commit new sealing work                  number=946 sealhash=9aa82d..108282 uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed="754.485µs"
-INFO [12-22|22:25:08.998] Generating DAG in progress               epoch=1 percentage=41 elapsed=26.808s
-INFO [12-22|22:25:09.672] Generating DAG in progress               epoch=1 percentage=42 elapsed=27.483s
-INFO [12-22|22:25:10.394] Generating DAG in progress               epoch=1 percentage=43 elapsed=28.204s
-INFO [12-22|22:25:10.984] Generating DAG in progress               epoch=1 percentage=44 elapsed=28.794s
-INFO [12-22|22:25:11.277] Submitted transaction                    hash=0xb811dd0c2cb1dfbbb3908ab41edf5dc9a88957f64765f3c9d6c253fa4847b794 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=157 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:25:11.581] Generating DAG in progress               epoch=1 percentage=45 elapsed=29.392s
-INFO [12-22|22:25:12.188] Generating DAG in progress               epoch=1 percentage=46 elapsed=29.998s
-INFO [12-22|22:25:12.840] Generating DAG in progress               epoch=1 percentage=47 elapsed=30.650s
-INFO [12-22|22:25:12.872] Commit new sealing work                  number=946 sealhash=045e8b..55d27d uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed="355.044µs"
-INFO [12-22|22:25:13.467] Generating DAG in progress               epoch=1 percentage=48 elapsed=31.277s
-INFO [12-22|22:25:14.051] Generating DAG in progress               epoch=1 percentage=49 elapsed=31.862s
-INFO [12-22|22:25:14.271] Submitted transaction                    hash=0xbc651559adf343fbf02da6cd335fbb246f7fc072fd0ffe4a2c5e242d9d4c5a80 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=158 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:25:14.644] Generating DAG in progress               epoch=1 percentage=50 elapsed=32.455s
-INFO [12-22|22:25:14.879] Commit new sealing work                  number=946 sealhash=2dd703..e5749f uncles=0 txs=3 gas=63000 fees=6.3e-05 elapsed="420.642µs"
-INFO [12-22|22:25:15.265] Generating DAG in progress               epoch=1 percentage=51 elapsed=33.075s
-INFO [12-22|22:25:15.742] Generating DAG in progress               epoch=1 percentage=52 elapsed=33.552s
-INFO [12-22|22:25:16.396] Looking for peers                        peercount=1 tried=0 static=3
-INFO [12-22|22:25:16.534] Generating DAG in progress               epoch=1 percentage=53 elapsed=34.344s
-INFO [12-22|22:25:17.275] Submitted transaction                    hash=0xa06721227a27f94eb9de5ca4c3ffd9609d7be3a4cc13d5b0bc048e776da9865d from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=159 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:25:17.509] Generating DAG in progress               epoch=1 percentage=54 elapsed=35.319s
-INFO [12-22|22:25:18.202] Generating DAG in progress               epoch=1 percentage=55 elapsed=36.013s
-INFO [12-22|22:25:18.927] Commit new sealing work                  number=946 sealhash=a10751..aec04e uncles=0 txs=4 gas=84000 fees=8.4e-05 elapsed="523.352µs"
-INFO [12-22|22:25:18.982] Generating DAG in progress               epoch=1 percentage=56 elapsed=36.792s
-INFO [12-22|22:25:19.557] Generating DAG in progress               epoch=1 percentage=57 elapsed=37.367s
-INFO [12-22|22:25:20.168] Generating DAG in progress               epoch=1 percentage=58 elapsed=37.979s
-INFO [12-22|22:25:20.271] Submitted transaction                    hash=0xc38fe3d25c33f47417a0bbd414fe9ee53c0c838c1efe7f3545920d1f6fb30327 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=160 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:25:20.922] Generating DAG in progress               epoch=1 percentage=59 elapsed=38.733s
-INFO [12-22|22:25:20.927] Commit new sealing work                  number=946 sealhash=0eb2f3..aa6865 uncles=0 txs=5 gas=105,000 fees=0.000105 elapsed="403.94µs"
-INFO [12-22|22:25:21.582] Generating DAG in progress               epoch=1 percentage=60 elapsed=39.392s
-INFO [12-22|22:25:22.124] Generating DAG in progress               epoch=1 percentage=61 elapsed=39.934s
-INFO [12-22|22:25:22.720] Generating DAG in progress               epoch=1 percentage=62 elapsed=40.531s
-INFO [12-22|22:25:23.272] Submitted transaction                    hash=0xf5caa9ede68925c81cddc1cfec31fbea3b80bbc8eb65e4e75bce4ffe77793115 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=161 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:25:23.323] Generating DAG in progress               epoch=1 percentage=63 elapsed=41.133s
-INFO [12-22|22:25:24.033] Generating DAG in progress               epoch=1 percentage=64 elapsed=41.844s
-INFO [12-22|22:25:24.728] Generating DAG in progress               epoch=1 percentage=65 elapsed=42.538s
-INFO [12-22|22:25:24.954] Commit new sealing work                  number=946 sealhash=befe8d..f70f31 uncles=0 txs=6 gas=126,000 fees=0.000126 elapsed=4.630ms
-INFO [12-22|22:25:25.378] Generating DAG in progress               epoch=1 percentage=66 elapsed=43.188s
-INFO [12-22|22:25:25.959] Generating DAG in progress               epoch=1 percentage=67 elapsed=43.770s
-INFO [12-22|22:25:26.282] Submitted transaction                    hash=0x9a7184cda6757cde4c32c0b7b29a617dfe25b2566293e44b76a57dd3571e09dd from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=162 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:25:26.565] Generating DAG in progress               epoch=1 percentage=68 elapsed=44.375s
-INFO [12-22|22:25:26.955] Commit new sealing work                  number=946 sealhash=36b34b..9981f0 uncles=0 txs=7 gas=147,000 fees=0.000147 elapsed="422.755µs"
-INFO [12-22|22:25:27.264] Generating DAG in progress               epoch=1 percentage=69 elapsed=45.075s
-INFO [12-22|22:25:28.064] Generating DAG in progress               epoch=1 percentage=70 elapsed=45.874s
-INFO [12-22|22:25:28.772] Generating DAG in progress               epoch=1 percentage=71 elapsed=46.582s
-INFO [12-22|22:25:29.266] Submitted transaction                    hash=0xcca80fe155f25c227e556366b65b65ae82aee3a5d68648f524d3938b3c67e4f3 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=163 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:25:29.386] Generating DAG in progress               epoch=1 percentage=72 elapsed=47.196s
-INFO [12-22|22:25:30.007] Generating DAG in progress               epoch=1 percentage=73 elapsed=47.818s
-INFO [12-22|22:25:30.615] Generating DAG in progress               epoch=1 percentage=74 elapsed=48.425s
-INFO [12-22|22:25:30.987] Commit new sealing work                  number=946 sealhash=6c7b7e..4a3e1e uncles=0 txs=8 gas=168,000 fees=0.000168 elapsed="494.198µs"
-INFO [12-22|22:25:31.245] Generating DAG in progress               epoch=1 percentage=75 elapsed=49.056s
-INFO [12-22|22:25:31.978] Generating DAG in progress               epoch=1 percentage=76 elapsed=49.788s
-INFO [12-22|22:25:32.275] Submitted transaction                    hash=0xca097c20e10400b5157ca82e66b517fa9bc9a2982e8a504a1ba76061effb1008 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=164 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:25:32.634] Generating DAG in progress               epoch=1 percentage=77 elapsed=50.445s
-INFO [12-22|22:25:33.003] Commit new sealing work                  number=946 sealhash=eb3759..4fe36a uncles=0 txs=9 gas=189,000 fees=0.000189 elapsed="508.069µs"
-INFO [12-22|22:25:33.365] Generating DAG in progress               epoch=1 percentage=78 elapsed=51.175s
-INFO [12-22|22:25:33.996] Generating DAG in progress               epoch=1 percentage=79 elapsed=51.807s
-INFO [12-22|22:25:34.613] Generating DAG in progress               epoch=1 percentage=80 elapsed=52.423s
-INFO [12-22|22:25:35.267] Submitted transaction                    hash=0x5921dbdd118ee5efed56330e67d6d4f7b974a4a02f21df246a30a95adbde399f from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=165 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:25:35.294] Generating DAG in progress               epoch=1 percentage=81 elapsed=53.104s
-INFO [12-22|22:25:36.052] Generating DAG in progress               epoch=1 percentage=82 elapsed=53.863s
-INFO [12-22|22:25:36.798] Generating DAG in progress               epoch=1 percentage=83 elapsed=54.609s
-INFO [12-22|22:25:36.918] Commit new sealing work                  number=946 sealhash=1c13bc..3fa388 uncles=0 txs=10 gas=210,000 fees=0.00021  elapsed="484.512µs"
-INFO [12-22|22:25:37.366] Generating DAG in progress               epoch=1 percentage=84 elapsed=55.283s
-INFO [12-22|22:25:37.978] Generating DAG in progress               epoch=1 percentage=85 elapsed=55.895s
-INFO [12-22|22:25:38.176] Submitted transaction                    hash=0x35f3d75f4c04a05b2504c6c4afd4ab44c3f38fdedcf33da87232ebd57be0f715 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=166 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:25:38.482] Generating DAG in progress               epoch=1 percentage=86 elapsed=56.399s
-INFO [12-22|22:25:38.933] Commit new sealing work                  number=946 sealhash=dd39b9..e0340b uncles=0 txs=11 gas=231,000 fees=0.000231 elapsed="820.466µs"
-INFO [12-22|22:25:39.200] Generating DAG in progress               epoch=1 percentage=87 elapsed=57.117s
-INFO [12-22|22:25:39.772] Generating DAG in progress               epoch=1 percentage=88 elapsed=57.689s
-INFO [12-22|22:25:40.484] Generating DAG in progress               epoch=1 percentage=89 elapsed=58.401s
-INFO [12-22|22:25:41.088] Generating DAG in progress               epoch=1 percentage=90 elapsed=59.005s
-INFO [12-22|22:25:41.261] Submitted transaction                    hash=0x298e987167395f6f4cd749aa213e25b6b2d0c8cf86a955ecba458689bebc1260 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=167 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:25:41.672] Generating DAG in progress               epoch=1 percentage=91 elapsed=59.589s
-INFO [12-22|22:25:42.359] Generating DAG in progress               epoch=1 percentage=92 elapsed=1m0.276s
-INFO [12-22|22:25:42.964] Commit new sealing work                  number=946 sealhash=d9da2b..0f4873 uncles=0 txs=12 gas=252,000 fees=0.000252 elapsed="576.837µs"
-INFO [12-22|22:25:43.055] Generating DAG in progress               epoch=1 percentage=93 elapsed=1m0.972s
-INFO [12-22|22:25:43.665] Generating DAG in progress               epoch=1 percentage=94 elapsed=1m1.581s
-INFO [12-22|22:25:44.265] Submitted transaction                    hash=0x05144907f065e2998aa7afaff9b2a7fd08e4f179f1b2dbf82717c45ee0863cd6 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=168 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:25:44.388] Generating DAG in progress               epoch=1 percentage=95 elapsed=1m2.304s
-INFO [12-22|22:25:44.972] Commit new sealing work                  number=946 sealhash=da35d8..1a600a uncles=0 txs=13 gas=273,000 fees=0.000273 elapsed="600.312µs"
-INFO [12-22|22:25:45.018] Generating DAG in progress               epoch=1 percentage=96 elapsed=1m2.935s
-INFO [12-22|22:25:45.422] Generating DAG in progress               epoch=1 percentage=97 elapsed=1m3.339s
-INFO [12-22|22:25:45.979] Generating DAG in progress               epoch=1 percentage=98 elapsed=1m3.895s
-INFO [12-22|22:25:46.835] Generating DAG in progress               epoch=1 percentage=99 elapsed=1m4.752s
-INFO [12-22|22:25:46.838] Generated ethash verification cache      epoch=1 elapsed=1m4.755s
-INFO [12-22|22:25:47.251] Submitted transaction                    hash=0x414abf52ab520f8659c4016bbf1bab4d4e2713f2d1561a6e3825682c78f57e21 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=169 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:25:48.973] Commit new sealing work                  number=946 sealhash=491066..5ce7bd uncles=0 txs=14 gas=294,000 fees=0.000294 elapsed="380.179µs"
-INFO [12-22|22:25:50.249] Submitted transaction                    hash=0xdc929c1d9b361249e874a6b633a28b50da5c90104bd3b15f80893eb3bc22b400 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=170 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:25:50.367] Successfully sealed new block            number=946 sealhash=491066..5ce7bd hash=6f0d00..d3d856 elapsed=1.394s
-INFO [12-22|22:25:50.368] "🔨 mined potential block"                number=946 hash=6f0d00..d3d856
-INFO [12-22|22:25:50.368] Commit new sealing work                  number=947 sealhash=5e85be..c4989e uncles=0 txs=0  gas=0       fees=0        elapsed="178.581µs"
-INFO [12-22|22:25:50.368] Commit new sealing work                  number=947 sealhash=d1ae0f..3a788f uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="429.069µs"
-INFO [12-22|22:25:51.290] Looking for peers                        peercount=1 tried=1 static=3
-INFO [12-22|22:25:53.251] Submitted transaction                    hash=0x35edb0e42dc2d89f16b51e658f040e06d744cc2cd5d5db883fe416563254d273 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=171 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:25:53.856] Imported new chain segment               number=947 hash=a3cfd1..eaf0a1 blocks=1 txs=1  mgas=0.021 elapsed=3.282ms     mgasps=6.398 dirty=2.03KiB
-INFO [12-22|22:25:53.857] Commit new sealing work                  number=948 sealhash=09c3f3..b1d55e uncles=0 txs=0  gas=0       fees=0        elapsed="109.275µs"
-INFO [12-22|22:25:53.857] Commit new sealing work                  number=948 sealhash=dd752b..5d0475 uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="279.172µs"
-INFO [12-22|22:25:56.251] Submitted transaction                    hash=0x6a03fb20fc8a3b162386966cc69ec9bd42b8b9fff11f5895ed9253de9e594c39 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=172 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:25:57.858] Commit new sealing work                  number=948 sealhash=71d9c0..0b06f4 uncles=0 txs=2  gas=42000   fees=4.2e-05  elapsed="247.988µs"
-INFO [12-22|22:25:59.243] Imported new chain segment               number=948 hash=f3629b..883701 blocks=1 txs=2  mgas=0.042 elapsed=2.232ms     mgasps=18.811 dirty=3.04KiB
-INFO [12-22|22:25:59.243] Commit new sealing work                  number=949 sealhash=94ef9d..048723 uncles=0 txs=0  gas=0       fees=0        elapsed="132.073µs"
-INFO [12-22|22:25:59.243] Commit new sealing work                  number=949 sealhash=94ef9d..048723 uncles=0 txs=0  gas=0       fees=0        elapsed="249.542µs"
-INFO [12-22|22:25:59.252] Submitted transaction                    hash=0x80f87667fed0c2e5c8ada2e78f3015986effe33d9f342ef2cfe15887fb6c8323 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=173 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:26:01.244] Commit new sealing work                  number=949 sealhash=5eb694..79aa0a uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="280.802µs"
-INFO [12-22|22:26:02.250] Submitted transaction                    hash=0xb11aecd35eff2b609e9ab30761e04bad93a5df114d97c0d98c311221b2495805 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=174 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:26:03.244] Commit new sealing work                  number=949 sealhash=1b1081..4533e0 uncles=0 txs=2  gas=42000   fees=4.2e-05  elapsed="231.025µs"
-INFO [12-22|22:26:05.252] Submitted transaction                    hash=0x4ae0e1700abece9c7748541538a82b772786036d9a9e32122ff4e54346c2ba11 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=175 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:26:05.723] Looking for peers                        peercount=1 tried=1 static=3
-INFO [12-22|22:26:07.135] Commit new sealing work                  number=949 sealhash=5f2d5a..3c050c uncles=0 txs=3  gas=63000   fees=6.3e-05  elapsed="267.741µs"
-INFO [12-22|22:26:08.141] Submitted transaction                    hash=0x99718aabf4b45e491ca35509bc89ac7946cd52c4e804a32c15c7c703b98342d3 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=176 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:26:09.136] Commit new sealing work                  number=949 sealhash=e97e13..c1afff uncles=0 txs=4  gas=84000   fees=8.4e-05  elapsed="257.894µs"
-INFO [12-22|22:26:11.248] Submitted transaction                    hash=0x8e96f11a16b1928642b680572340dd0a41537e21ae99f1e1ed9c56c15afb225c from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=177 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:26:13.138] Commit new sealing work                  number=949 sealhash=06c460..b6a9da uncles=0 txs=5  gas=105,000 fees=0.000105 elapsed="460.401µs"
-INFO [12-22|22:26:14.252] Submitted transaction                    hash=0xfcff63c0958620dab6267c640bc135bd0f802d8c6c0a172d822b10c51111ebdb from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=178 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:26:15.139] Commit new sealing work                  number=949 sealhash=044fac..86dc90 uncles=0 txs=6  gas=126,000 fees=0.000126 elapsed="282.329µs"
-INFO [12-22|22:26:17.250] Submitted transaction                    hash=0x8000bf157ab2e13af7bc25c9f1f71d25af2f9639ba5ba4b3c4e5192c3bc98345 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=179 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:26:19.140] Commit new sealing work                  number=949 sealhash=fd2cf8..f4cf29 uncles=0 txs=7  gas=147,000 fees=0.000147 elapsed="375.496µs"
-INFO [12-22|22:26:20.252] Submitted transaction                    hash=0xeea36570519c150a76a52280b531b4a3e51e74431061b5f7e57ef1497a24dccb from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=180 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:26:21.141] Commit new sealing work                  number=949 sealhash=f28878..5c9cec uncles=0 txs=8  gas=168,000 fees=0.000168 elapsed="292.172µs"
-INFO [12-22|22:26:23.251] Submitted transaction                    hash=0x2d98c97295ba67b0fe764fbbeac98787c18b37f2942a5d664f78494ab0bf1e19 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=181 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:26:25.142] Commit new sealing work                  number=949 sealhash=86c823..f73092 uncles=0 txs=9  gas=189,000 fees=0.000189 elapsed="434.741µs"
-INFO [12-22|22:26:26.180] Looking for peers                        peercount=1 tried=0 static=3
-INFO [12-22|22:26:26.252] Submitted transaction                    hash=0x03fe0e6ed94f4412ec373e5661c6bb1a19ce44580d0829229aeed0fb8c67226a from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=182 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:26:27.143] Commit new sealing work                  number=949 sealhash=6ba9aa..1b79f2 uncles=0 txs=10 gas=210,000 fees=0.00021  elapsed="303.993µs"
-INFO [12-22|22:26:27.797] Successfully sealed new block            number=949 sealhash=6ba9aa..1b79f2 hash=281958..566c73 elapsed=654.164ms
-INFO [12-22|22:26:27.797] "🔨 mined potential block"                number=949 hash=281958..566c73
-INFO [12-22|22:26:27.797] Commit new sealing work                  number=950 sealhash=e7e349..230ef9 uncles=0 txs=0  gas=0       fees=0        elapsed="194.839µs"
-INFO [12-22|22:26:27.797] Commit new sealing work                  number=950 sealhash=e7e349..230ef9 uncles=0 txs=0  gas=0       fees=0        elapsed="296.098µs"
-INFO [12-22|22:26:29.251] Submitted transaction                    hash=0x07114d229bce724868c5b4425462a3bb2fc4dc179a9d9d9e61ca6e1f91667b37 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=183 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:26:29.798] Commit new sealing work                  number=950 sealhash=8fb5ad..7a7976 uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="350.109µs"
-INFO [12-22|22:26:31.208] Imported new chain segment               number=950 hash=02e105..5e2747 blocks=1 txs=1  mgas=0.021 elapsed=2.480ms     mgasps=8.466  dirty=5.06KiB
-INFO [12-22|22:26:31.208] Commit new sealing work                  number=951 sealhash=4f30b0..750187 uncles=0 txs=0  gas=0       fees=0        elapsed="100.096µs"
-INFO [12-22|22:26:31.208] Commit new sealing work                  number=951 sealhash=4f30b0..750187 uncles=0 txs=0  gas=0       fees=0        elapsed="237.956µs"
-INFO [12-22|22:26:32.250] Submitted transaction                    hash=0x640d77a96f8a34b43975529c4ed99b2c529b863d083c476c2e05e34d96de9e8b from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=184 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:26:33.209] Commit new sealing work                  number=951 sealhash=335701..de4209 uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="297.08µs"
-INFO [12-22|22:26:33.308] Successfully sealed new block            number=951 sealhash=335701..de4209 hash=f4f508..66e8cd elapsed=98.729ms
-INFO [12-22|22:26:33.308] "🔨 mined potential block"                number=951 hash=f4f508..66e8cd
-INFO [12-22|22:26:33.308] Commit new sealing work                  number=952 sealhash=955324..6d68cf uncles=0 txs=0  gas=0       fees=0        elapsed="162.444µs"
-INFO [12-22|22:26:33.308] Commit new sealing work                  number=952 sealhash=955324..6d68cf uncles=0 txs=0  gas=0       fees=0        elapsed="290.429µs"
-INFO [12-22|22:26:35.252] Submitted transaction                    hash=0x9929fa4db71a7dc899fae93504dd3ee863379f13232edf14bacf4ef7f09acc28 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=185 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:26:35.308] Commit new sealing work                  number=952 sealhash=2c0fe4..b78464 uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="227.259µs"
-INFO [12-22|22:26:38.106] Successfully sealed new block            number=952 sealhash=2c0fe4..b78464 hash=3b0a8d..95c4a8 elapsed=2.908s
-INFO [12-22|22:26:38.106] "🔨 mined potential block"                number=952 hash=3b0a8d..95c4a8
-INFO [12-22|22:26:38.106] Commit new sealing work                  number=953 sealhash=732678..fcce2f uncles=0 txs=0  gas=0       fees=0        elapsed="149.395µs"
-INFO [12-22|22:26:38.106] Commit new sealing work                  number=953 sealhash=732678..fcce2f uncles=0 txs=0  gas=0       fees=0        elapsed="217.206µs"
-INFO [12-22|22:26:38.140] Submitted transaction                    hash=0x1439321c1ab51c80eb45405207c8db9396fac9ad7e9bc48cf1164fe78512ecd5 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=186 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:26:38.515] Imported new chain segment               number=953 hash=3da6fe..314cd5 blocks=1 txs=0  mgas=0.000 elapsed=2.555ms     mgasps=0.000  dirty=7.63KiB
-INFO [12-22|22:26:38.515] "🔗 block reached canonical chain"        number=946 hash=6f0d00..d3d856
-INFO [12-22|22:26:38.515] Commit new sealing work                  number=954 sealhash=c04ecf..ef7804 uncles=0 txs=0  gas=0       fees=0        elapsed="198.666µs"
-INFO [12-22|22:26:38.515] Commit new sealing work                  number=954 sealhash=22f52b..456d06 uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="345.967µs"
-INFO [12-22|22:26:40.738] Successfully sealed new block            number=954 sealhash=22f52b..456d06 hash=774d04..ba58db elapsed=2.222s
-INFO [12-22|22:26:40.738] "🔨 mined potential block"                number=954 hash=774d04..ba58db
-INFO [12-22|22:26:40.738] Commit new sealing work                  number=955 sealhash=e2ac7e..55e41f uncles=0 txs=0  gas=0       fees=0        elapsed="96.671µs"
-INFO [12-22|22:26:40.738] Commit new sealing work                  number=955 sealhash=e2ac7e..55e41f uncles=0 txs=0  gas=0       fees=0        elapsed="171.089µs"
-INFO [12-22|22:26:41.251] Submitted transaction                    hash=0x0b431081547f0de2140c2c19dedd0c44b20b947d12d747676fe67b6845cfca01 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=187 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:26:42.739] Commit new sealing work                  number=955 sealhash=b7521b..0a86d0 uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="295.184µs"
-INFO [12-22|22:26:44.250] Submitted transaction                    hash=0x27c72a8467035326cc7b37d31f41fbae71fb04bb3b1ee31b4afff8a9b52b660a from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=188 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:26:44.739] Commit new sealing work                  number=955 sealhash=276629..2d721d uncles=0 txs=2  gas=42000   fees=4.2e-05  elapsed="326.727µs"
-INFO [12-22|22:26:47.251] Submitted transaction                    hash=0x30acf4d3d1e5ba232691c9aa6e4df5a8c317b7eef74540f418e0f01bc8889aed from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=189 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:26:48.741] Commit new sealing work                  number=955 sealhash=d9cc02..5074df uncles=0 txs=3  gas=63000   fees=6.3e-05  elapsed="277.926µs"
-INFO [12-22|22:26:50.250] Submitted transaction                    hash=0xb677d3683b6b58f8654107a8c6f7f2e8698dcac1534fa9a676329d528270f2dd from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=190 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:26:50.741] Commit new sealing work                  number=955 sealhash=433bbd..cf7b6b uncles=0 txs=4  gas=84000   fees=8.4e-05  elapsed="313.28µs"
-INFO [12-22|22:26:53.252] Submitted transaction                    hash=0x8519dae3d23d618be67ee0342fb3a38d027d94a1972be6186adedd2759681754 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=191 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:26:54.743] Commit new sealing work                  number=955 sealhash=c5b535..a9e1e4 uncles=0 txs=5  gas=105,000 fees=0.000105 elapsed="301.203µs"
-INFO [12-22|22:26:56.254] Submitted transaction                    hash=0x0efe0f0c7e74be81e980102439bb567da10f721cf1c810e4cadb541f051894bc from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=192 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:26:56.743] Commit new sealing work                  number=955 sealhash=b102af..430d76 uncles=0 txs=6  gas=126,000 fees=0.000126 elapsed="349.171µs"
-INFO [12-22|22:26:59.251] Submitted transaction                    hash=0x01595e9d51b4dae8b071c8350f4fddb7987f6d5941ca32fa6d6921ca7bb442c5 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=193 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:27:00.745] Commit new sealing work                  number=955 sealhash=196094..7da555 uncles=0 txs=7  gas=147,000 fees=0.000147 elapsed="322.055µs"
-INFO [12-22|22:27:01.070] Looking for peers                        peercount=1 tried=1 static=3
-INFO [12-22|22:27:02.250] Submitted transaction                    hash=0x2a06b2a6bb2f596fa68b6a4f50210383a29f35f7996c7ab69b27b1cc9fccf6cb from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=194 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:27:02.745] Commit new sealing work                  number=955 sealhash=13f70b..39d5e6 uncles=0 txs=8  gas=168,000 fees=0.000168 elapsed="602.651µs"
-INFO [12-22|22:27:04.433] Successfully sealed new block            number=955 sealhash=13f70b..39d5e6 hash=51342d..7e5720 elapsed=1.688s
-INFO [12-22|22:27:04.433] "🔨 mined potential block"                number=955 hash=51342d..7e5720
-INFO [12-22|22:27:04.434] Commit new sealing work                  number=956 sealhash=561fc7..203255 uncles=0 txs=0  gas=0       fees=0        elapsed="154.98µs"
-INFO [12-22|22:27:04.434] Commit new sealing work                  number=956 sealhash=561fc7..203255 uncles=0 txs=0  gas=0       fees=0        elapsed="294.281µs"
-INFO [12-22|22:27:05.251] Submitted transaction                    hash=0xf45b26f169870d6014adc367de1fd28ea66fe5eb6a2d2c0229335bdadf71b6fc from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=195 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:27:06.435] Commit new sealing work                  number=956 sealhash=1b9ef6..41261b uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="337.216µs"
-INFO [12-22|22:27:08.140] Submitted transaction                    hash=0xce22f85ce4a1a7acb2f85c81f9b30b00fd997b5bd9bf9d0c42be8ea6e264e9c8 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=196 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:27:08.326] Commit new sealing work                  number=956 sealhash=3cd56f..d34c54 uncles=0 txs=2  gas=42000   fees=4.2e-05  elapsed="301.685µs"
-INFO [12-22|22:27:11.251] Submitted transaction                    hash=0x61bab804732167e272988d119ac8c26790151117ad457925913cdebe2e63c238 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=197 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:27:11.328] Imported new chain segment               number=956 hash=80d46c..36cc52 blocks=1 txs=2  mgas=0.042 elapsed=2.404ms     mgasps=17.471 dirty=10.66KiB
-INFO [12-22|22:27:11.328] "🔗 block reached canonical chain"        number=949 hash=281958..566c73
-INFO [12-22|22:27:11.328] Commit new sealing work                  number=957 sealhash=e36b6d..c0d2d0 uncles=0 txs=0  gas=0       fees=0        elapsed="174.133µs"
-INFO [12-22|22:27:11.329] Commit new sealing work                  number=957 sealhash=085636..8e7d62 uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="297.597µs"
-INFO [12-22|22:27:14.252] Submitted transaction                    hash=0x5f780e1cbbca24e4738978f5e761dcb12befbcd887e852a3638ca73db8d18bfb from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=198 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:27:15.329] Commit new sealing work                  number=957 sealhash=a61e32..869cc7 uncles=0 txs=2  gas=42000   fees=4.2e-05  elapsed="294.434µs"
-INFO [12-22|22:27:17.251] Submitted transaction                    hash=0x4d98d4654a3e1db0e979c49ea53eab4b5c2e112686901babc63bbc10551673b4 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=199 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:27:17.330] Commit new sealing work                  number=957 sealhash=e6d95b..4f8094 uncles=0 txs=3  gas=63000   fees=6.3e-05  elapsed="331.92µs"
-INFO [12-22|22:27:20.252] Submitted transaction                    hash=0x25ef02be59dc7c39343c2281e723cf7f516529861605c65b11579aedde07b068 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=200 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:27:21.331] Commit new sealing work                  number=957 sealhash=cefeb6..ae342d uncles=0 txs=4  gas=84000   fees=8.4e-05  elapsed="308.988µs"
-INFO [12-22|22:27:23.250] Submitted transaction                    hash=0x2ede68d0648b07a2ab2fab81de148ecab8ad1a29604cb40358f0e655429c791e from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=201 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:27:23.332] Commit new sealing work                  number=957 sealhash=064595..3ba733 uncles=0 txs=5  gas=105,000 fees=0.000105 elapsed="256.606µs"
-INFO [12-22|22:27:25.415] Imported new chain segment               number=957 hash=0290c6..144733 blocks=1 txs=5  mgas=0.105 elapsed=2.387ms     mgasps=43.975 dirty=11.68KiB
-INFO [12-22|22:27:25.416] Commit new sealing work                  number=958 sealhash=c435e9..354fb0 uncles=0 txs=0  gas=0       fees=0        elapsed="131.44µs"
-INFO [12-22|22:27:25.416] Commit new sealing work                  number=958 sealhash=c435e9..354fb0 uncles=0 txs=0  gas=0       fees=0        elapsed="269.775µs"
-INFO [12-22|22:27:26.251] Submitted transaction                    hash=0xa251eecf658dc0dbf780d6831c24e1eb6a9d9ef27cb3f767b88938b23c0ce67b from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=202 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:27:27.416] Commit new sealing work                  number=958 sealhash=b2514e..aaaf36 uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="263.494µs"
-INFO [12-22|22:27:28.974] Successfully sealed new block            number=958 sealhash=b2514e..aaaf36 hash=6b53d1..6550f3 elapsed=1.557s
-INFO [12-22|22:27:28.974] "🔗 block reached canonical chain"        number=951 hash=f4f508..66e8cd
-INFO [12-22|22:27:28.974] "🔨 mined potential block"                number=958 hash=6b53d1..6550f3
-INFO [12-22|22:27:28.975] Commit new sealing work                  number=959 sealhash=a93815..84db1d uncles=0 txs=0  gas=0       fees=0        elapsed="124.19µs"
-INFO [12-22|22:27:28.975] Commit new sealing work                  number=959 sealhash=a93815..84db1d uncles=0 txs=0  gas=0       fees=0        elapsed="272.202µs"
-INFO [12-22|22:27:29.251] Submitted transaction                    hash=0x5b2d00a19b13d3afe004e9f3c104fabd3ee0e9b7a87e4adcc497d8cbc94811fc from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=203 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:27:30.944] Imported new chain segment               number=959 hash=37e34d..36b88b blocks=1 txs=0  mgas=0.000 elapsed=2.695ms     mgasps=0.000  dirty=13.23KiB
-INFO [12-22|22:27:30.944] "🔗 block reached canonical chain"        number=952 hash=3b0a8d..95c4a8
-INFO [12-22|22:27:30.944] Commit new sealing work                  number=960 sealhash=4d2604..baab3c uncles=0 txs=0  gas=0       fees=0        elapsed="173.022µs"
-INFO [12-22|22:27:30.945] Commit new sealing work                  number=960 sealhash=1fc35f..65852e uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="338.672µs"
-INFO [12-22|22:27:32.251] Submitted transaction                    hash=0x918c0f44e619df6f88515712023afe8febda7fe02409891ff64ba8a356807b17 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=204 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:27:32.945] Commit new sealing work                  number=960 sealhash=84de9c..6774b9 uncles=0 txs=2  gas=42000   fees=4.2e-05  elapsed="314.191µs"
-INFO [12-22|22:27:33.010] Imported new chain segment               number=960 hash=cbc05c..b08d3c blocks=1 txs=2  mgas=0.042 elapsed=2.279ms     mgasps=18.425 dirty=14.24KiB
-INFO [12-22|22:27:33.010] Commit new sealing work                  number=961 sealhash=e9826b..5e8cdb uncles=0 txs=0  gas=0       fees=0        elapsed="116.503µs"
-INFO [12-22|22:27:33.010] Commit new sealing work                  number=961 sealhash=e9826b..5e8cdb uncles=0 txs=0  gas=0       fees=0        elapsed="226.704µs"
-INFO [12-22|22:27:35.251] Submitted transaction                    hash=0xc7393879ad94a2e8a1bc2ecd8db5647bbff34e01384cbe1b2c63963a809e9ece from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=205 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:27:35.962] Looking for peers                        peercount=1 tried=1 static=3
-INFO [12-22|22:27:36.901] Commit new sealing work                  number=961 sealhash=53351a..4f009b uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="283.611µs"
-INFO [12-22|22:27:38.140] Submitted transaction                    hash=0xc8ef58caad9493ce40acb775c5fbce99b53057b281c80af0aedfc340313b1660 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=206 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:27:38.902] Commit new sealing work                  number=961 sealhash=6fec6e..5ee884 uncles=0 txs=2  gas=42000   fees=4.2e-05  elapsed="342.753µs"
-INFO [12-22|22:27:41.250] Submitted transaction                    hash=0xb2cab4b7ddb615cb0bd63c0077ae3761647f1d3f2afd0555df76813bc17bf5aa from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=207 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:27:42.903] Commit new sealing work                  number=961 sealhash=561672..3404b6 uncles=0 txs=3  gas=63000   fees=6.3e-05  elapsed="267.419µs"
-INFO [12-22|22:27:44.251] Submitted transaction                    hash=0x6e877f25d624b46a2d9227aff1e662c49e2774003303c3b8fece00bf4a1f92ae from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=208 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:27:44.904] Commit new sealing work                  number=961 sealhash=dff549..79f0ab uncles=0 txs=4  gas=84000   fees=8.4e-05  elapsed="233.662µs"
-INFO [12-22|22:27:47.250] Submitted transaction                    hash=0x1cb064182110a07ee71eaf2b9f82dae148ce420512a39705c2ae0dde99270747 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=209 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:27:48.906] Commit new sealing work                  number=961 sealhash=89b1d6..95a861 uncles=0 txs=5  gas=105,000 fees=0.000105 elapsed="252.338µs"
-INFO [12-22|22:27:50.251] Submitted transaction                    hash=0x18d0cf6c031b7d9bd4965f9e0fe7110b99419ed8f8987b15321818224194f888 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=210 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:27:50.906] Commit new sealing work                  number=961 sealhash=9aac1f..ecb4ec uncles=0 txs=6  gas=126,000 fees=0.000126 elapsed="310.749µs"
-INFO [12-22|22:27:51.109] Successfully sealed new block            number=961 sealhash=9aac1f..ecb4ec hash=677a90..2e127b elapsed=202.486ms
-INFO [12-22|22:27:51.109] "🔗 block reached canonical chain"        number=954 hash=774d04..ba58db
-INFO [12-22|22:27:51.109] "🔨 mined potential block"                number=961 hash=677a90..2e127b
-INFO [12-22|22:27:51.109] Commit new sealing work                  number=962 sealhash=ce77c7..475812 uncles=0 txs=0  gas=0       fees=0        elapsed="145.683µs"
-INFO [12-22|22:27:51.109] Commit new sealing work                  number=962 sealhash=ce77c7..475812 uncles=0 txs=0  gas=0       fees=0        elapsed="256.705µs"
-INFO [12-22|22:27:53.251] Submitted transaction                    hash=0x2a3eb48f4ace193d8c4dba40f407b3d6ab6fb7b7e26620176c9dcbebbc50d66c from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=211 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:27:55.111] Commit new sealing work                  number=962 sealhash=aaefb6..a0e789 uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="209.057µs"
-INFO [12-22|22:27:56.254] Submitted transaction                    hash=0xe9dbf48825c64f64f774cabaebea23cedb2155f7da66414787591edda552ca6b from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=212 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:27:57.112] Commit new sealing work                  number=962 sealhash=e2181c..e7ada9 uncles=0 txs=2  gas=42000   fees=4.2e-05  elapsed="305.212µs"
-INFO [12-22|22:27:59.251] Submitted transaction                    hash=0xfd560fa08884d37f83026b72946d79ac11035706e9a2b82aeceb1d3b4b8129a9 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=213 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:28:01.115] Commit new sealing work                  number=962 sealhash=9529c0..890499 uncles=0 txs=3  gas=63000   fees=6.3e-05  elapsed="224.139µs"
-INFO [12-22|22:28:01.398] Imported new chain segment               number=962 hash=46932a..25db31 blocks=1 txs=3  mgas=0.063 elapsed=2.709ms     mgasps=23.253 dirty=16.26KiB
-INFO [12-22|22:28:01.399] "🔗 block reached canonical chain"        number=955 hash=51342d..7e5720
-INFO [12-22|22:28:01.399] Commit new sealing work                  number=963 sealhash=86460c..97ab1c uncles=0 txs=0  gas=0       fees=0        elapsed="191.264µs"
-INFO [12-22|22:28:01.399] Commit new sealing work                  number=963 sealhash=86460c..97ab1c uncles=0 txs=0  gas=0       fees=0        elapsed="244.868µs"
-INFO [12-22|22:28:02.251] Submitted transaction                    hash=0x224b16b339309db908c03f0572f587ad8507e5be9302ba82a1d0333d5ab3a0ce from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=214 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:28:03.400] Commit new sealing work                  number=963 sealhash=cb91ec..23245c uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="291.88µs"
-INFO [12-22|22:28:05.250] Submitted transaction                    hash=0xe6e923b659c6cedd4e7bf2e24a42f091fd1077e63306268537899bdcfef8b3b1 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=215 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:28:05.400] Commit new sealing work                  number=963 sealhash=4c0ae4..3d30f9 uncles=0 txs=2  gas=42000   fees=4.2e-05  elapsed="311.239µs"
-INFO [12-22|22:28:08.140] Submitted transaction                    hash=0xe5858ecee605ae320dc31ca4b87202551c2c10fa71fc6fa935ac58c7adcc45c0 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=216 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:28:09.291] Commit new sealing work                  number=963 sealhash=e420c3..0f3bab uncles=0 txs=3  gas=63000   fees=6.3e-05  elapsed="201.365µs"
-INFO [12-22|22:28:10.743] Looking for peers                        peercount=1 tried=1 static=3
-INFO [12-22|22:28:11.250] Submitted transaction                    hash=0xd6be1eb9818181eff3a4b209205d746340b6673ecc76f5b81ccbf9cb2c3f4d2a from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=217 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:28:11.292] Commit new sealing work                  number=963 sealhash=0676ed..6a411f uncles=0 txs=4  gas=84000   fees=8.4e-05  elapsed="213.211µs"
-INFO [12-22|22:28:13.133] Successfully sealed new block            number=963 sealhash=0676ed..6a411f hash=83b6e1..f57809 elapsed=1.841s
-INFO [12-22|22:28:13.133] "🔨 mined potential block"                number=963 hash=83b6e1..f57809
-INFO [12-22|22:28:13.133] Commit new sealing work                  number=964 sealhash=149892..84cdee uncles=0 txs=0  gas=0       fees=0        elapsed="178.167µs"
-INFO [12-22|22:28:13.134] Commit new sealing work                  number=964 sealhash=149892..84cdee uncles=0 txs=0  gas=0       fees=0        elapsed="294.665µs"
-INFO [12-22|22:28:14.252] Submitted transaction                    hash=0xb512e743035a6d15579b1969587765d588e4c605b8ccfd211de0f46d70436457 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=218 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:28:15.134] Commit new sealing work                  number=964 sealhash=962fa5..79e410 uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="272.242µs"
-INFO [12-22|22:28:17.250] Submitted transaction                    hash=0x34ca5e3a498c2e0b53d92edcfc0dc863377e4009385c3a789ec0ac90d1385adc from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=219 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:28:19.136] Commit new sealing work                  number=964 sealhash=520e81..f49518 uncles=0 txs=2  gas=42000   fees=4.2e-05  elapsed="223.625µs"
-INFO [12-22|22:28:20.251] Submitted transaction                    hash=0x2daa038c2aca33870a9c9af395bc3bdb367f5844781da6e7eea0597db71b8e4b from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=220 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:28:21.136] Commit new sealing work                  number=964 sealhash=6ecb26..33ef09 uncles=0 txs=3  gas=63000   fees=6.3e-05  elapsed="304.423µs"
-INFO [12-22|22:28:21.713] Imported new chain segment               number=964 hash=32f5f8..ddeb4d blocks=1 txs=3  mgas=0.063 elapsed=2.642ms     mgasps=23.838 dirty=18.29KiB
-INFO [12-22|22:28:21.714] Commit new sealing work                  number=965 sealhash=0d8457..c9611a uncles=0 txs=0  gas=0       fees=0        elapsed="124.852µs"
-INFO [12-22|22:28:21.714] Commit new sealing work                  number=965 sealhash=0d8457..c9611a uncles=0 txs=0  gas=0       fees=0        elapsed="191.22µs"
-INFO [12-22|22:28:22.388] Successfully sealed new block            number=965 sealhash=0d8457..c9611a hash=9fdd2b..298f1a elapsed=674.659ms
-INFO [12-22|22:28:22.388] "🔗 block reached canonical chain"        number=958 hash=6b53d1..6550f3
-INFO [12-22|22:28:22.388] "🔨 mined potential block"                number=965 hash=9fdd2b..298f1a
-INFO [12-22|22:28:22.389] Commit new sealing work                  number=966 sealhash=8f34e5..eed539 uncles=0 txs=0  gas=0       fees=0        elapsed="143.196µs"
-INFO [12-22|22:28:22.389] Commit new sealing work                  number=966 sealhash=8f34e5..eed539 uncles=0 txs=0  gas=0       fees=0        elapsed="303.817µs"
-INFO [12-22|22:28:23.252] Submitted transaction                    hash=0x77a52e99dfe986b5b9e0cf1d6f36364eff036644802749f62cfe64c19a5f2544 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=221 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:28:24.390] Commit new sealing work                  number=966 sealhash=2d1429..446dbc uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="238.379µs"
-INFO [12-22|22:28:26.251] Submitted transaction                    hash=0x6f5d0f78a69920b7294274d3e9c815d514df23ac6029eeda68cdf14ab02336bc from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=222 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:28:26.390] Commit new sealing work                  number=966 sealhash=0d1117..8b6be2 uncles=0 txs=2  gas=42000   fees=4.2e-05  elapsed="266.269µs"
-INFO [12-22|22:28:27.755] Imported new chain segment               number=966 hash=0325bc..b1f3e3 blocks=1 txs=2  mgas=0.042 elapsed=2.365ms     mgasps=17.752 dirty=19.84KiB
-INFO [12-22|22:28:27.755] Commit new sealing work                  number=967 sealhash=4cf01c..117e40 uncles=0 txs=0  gas=0       fees=0        elapsed="135.913µs"
-INFO [12-22|22:28:27.755] Commit new sealing work                  number=967 sealhash=4cf01c..117e40 uncles=0 txs=0  gas=0       fees=0        elapsed="263.246µs"
-INFO [12-22|22:28:29.251] Submitted transaction                    hash=0xa3a0fbbd820ca66a1fafeaa9e85dfde652cdf4832f85e78143fb3d182638697c from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=223 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:28:29.756] Commit new sealing work                  number=967 sealhash=eba998..8a08aa uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="292.846µs"
-INFO [12-22|22:28:32.251] Submitted transaction                    hash=0x8c735d64171bd14cd7a543ed4b80cd7835ae2d5688627d9646b309d8f99c9373 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=224 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:28:33.758] Commit new sealing work                  number=967 sealhash=9d58b7..615f9e uncles=0 txs=2  gas=42000   fees=4.2e-05  elapsed="272.742µs"
-INFO [12-22|22:28:35.251] Submitted transaction                    hash=0x87b66b13c0f002948c4d4f6ba06b7c3551594c74685c5671178ede2c80a921d1 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=225 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:28:35.758] Commit new sealing work                  number=967 sealhash=7eecd2..d624c8 uncles=0 txs=3  gas=63000   fees=6.3e-05  elapsed="277.148µs"
-INFO [12-22|22:28:38.145] Submitted transaction                    hash=0x740e2fdd3a36661a7afd60a1f85fd6de0f9e48d5cec8e1f3524b9bb74a80a584 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=226 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:28:39.652] Commit new sealing work                  number=967 sealhash=a74b87..2fcdd3 uncles=0 txs=4  gas=84000   fees=8.4e-05  elapsed="243.281µs"
-INFO [12-22|22:28:41.252] Submitted transaction                    hash=0x022bf2e4ae7c17659512456ff0bb0e0871d30c9781f79135d693ce121a24b93d from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=227 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:28:41.652] Commit new sealing work                  number=967 sealhash=af3636..2204bf uncles=0 txs=5  gas=105,000 fees=0.000105 elapsed="413.476µs"
-INFO [12-22|22:28:44.250] Submitted transaction                    hash=0x39b5237f1eb6bd62e3fe5b1eb3f030286f1c578328eb96eb3c238b6c2c452882 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=228 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:28:45.636] Looking for peers                        peercount=1 tried=1 static=3
-INFO [12-22|22:28:45.654] Commit new sealing work                  number=967 sealhash=0abdec..57fc0b uncles=0 txs=6  gas=126,000 fees=0.000126 elapsed="401.858µs"
-INFO [12-22|22:28:45.973] Successfully sealed new block            number=967 sealhash=0abdec..57fc0b hash=08df1c..c02dc6 elapsed=319.320ms
-INFO [12-22|22:28:45.973] "🔨 mined potential block"                number=967 hash=08df1c..c02dc6
-INFO [12-22|22:28:45.974] Commit new sealing work                  number=968 sealhash=ffefb8..4d257a uncles=0 txs=0  gas=0       fees=0        elapsed="166.539µs"
-INFO [12-22|22:28:45.974] Commit new sealing work                  number=968 sealhash=ffefb8..4d257a uncles=0 txs=0  gas=0       fees=0        elapsed="273.022µs"
-INFO [12-22|22:28:47.249] Submitted transaction                    hash=0x7c61294c7430ac3f91f736da8fa4df72a69a997b4cc14aac981e5fd20be54a85 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=229 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:28:47.975] Commit new sealing work                  number=968 sealhash=447703..3b54f2 uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="328.641µs"
-INFO [12-22|22:28:50.250] Submitted transaction                    hash=0xf6e2e184e210e39363ee86c45aaebbd8057ad2891ddff465f3fbd7e4fe938029 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=230 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:28:51.022] Imported new chain segment               number=968 hash=303534..65c250 blocks=1 txs=1  mgas=0.021 elapsed=2.437ms     mgasps=8.617  dirty=21.87KiB
-INFO [12-22|22:28:51.023] "🔗 block reached canonical chain"        number=961 hash=677a90..2e127b
-INFO [12-22|22:28:51.023] Commit new sealing work                  number=969 sealhash=6f7521..1e6cc3 uncles=0 txs=0  gas=0       fees=0        elapsed="201.438µs"
-INFO [12-22|22:28:51.023] Commit new sealing work                  number=969 sealhash=6a0c2c..965325 uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="360.116µs"
-INFO [12-22|22:28:53.251] Submitted transaction                    hash=0xc5cc3cc091b3ab8126a855a4796eb43d46595f91c3aad597e062c8421789e1bc from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=231 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:28:55.024] Commit new sealing work                  number=969 sealhash=5d6152..198866 uncles=0 txs=2  gas=42000   fees=4.2e-05  elapsed="208.207µs"
-INFO [12-22|22:28:55.829] Imported new chain segment               number=969 hash=ca989b..ab7650 blocks=1 txs=2  mgas=0.042 elapsed=2.589ms     mgasps=16.217 dirty=22.88KiB
-INFO [12-22|22:28:55.830] Commit new sealing work                  number=970 sealhash=b052a7..50df5d uncles=0 txs=0  gas=0       fees=0        elapsed="127.546µs"
-INFO [12-22|22:28:55.830] Commit new sealing work                  number=970 sealhash=b052a7..50df5d uncles=0 txs=0  gas=0       fees=0        elapsed="242.943µs"
-INFO [12-22|22:28:56.252] Submitted transaction                    hash=0x94b85e52ab51dbb1b8445a1aec9ee84061578ea919ab84758e5b57bcf37c2afc from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=232 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:28:57.831] Commit new sealing work                  number=970 sealhash=4da0d4..428df4 uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="279.645µs"
-INFO [12-22|22:28:59.250] Submitted transaction                    hash=0xcea1e29e5fbae79ef35d9c05a466bce159e86e68544f725d4c9c47715a2d9a9b from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=233 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:28:59.831] Commit new sealing work                  number=970 sealhash=8ac6d5..d17ef7 uncles=0 txs=2  gas=42000   fees=4.2e-05  elapsed="235.66µs"
-INFO [12-22|22:29:02.250] Submitted transaction                    hash=0xa23098e6223da71ac16658fecf1a75c064544660e996c1cfff051849f489f9f5 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=234 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:29:03.318] Successfully sealed new block            number=970 sealhash=8ac6d5..d17ef7 hash=7cfe33..da68ac elapsed=3.487s
-INFO [12-22|22:29:03.318] "🔗 block reached canonical chain"        number=963 hash=83b6e1..f57809
-INFO [12-22|22:29:03.318] "🔨 mined potential block"                number=970 hash=7cfe33..da68ac
-INFO [12-22|22:29:03.319] Commit new sealing work                  number=971 sealhash=31022e..293d19 uncles=0 txs=0  gas=0       fees=0        elapsed="183.467µs"
-INFO [12-22|22:29:03.319] Commit new sealing work                  number=971 sealhash=d118b8..32196b uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="361.776µs"
-INFO [12-22|22:29:05.251] Submitted transaction                    hash=0x373755404d89de8415d1ab38b3d28132e86609138accd925b508f1dbc9b14489 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=235 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:29:05.320] Commit new sealing work                  number=971 sealhash=e7e98b..ad7132 uncles=0 txs=2  gas=42000   fees=4.2e-05  elapsed="251.638µs"
-INFO [12-22|22:29:08.145] Submitted transaction                    hash=0xc7bdc1fc4451ffd814b2cd7ccc47cfe696ffc544d3f334df60f354a0220bd0be from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=236 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
-INFO [12-22|22:29:09.215] Commit new sealing work                  number=971 sealhash=41b8ff..adde2d uncles=0 txs=3  gas=63000   fees=6.3e-05  elapsed="248.428µs"
-INFO [12-22|22:29:13.906] Imported new chain segment               number=971 hash=df3131..f0e02c blocks=1 txs=3  mgas=0.063 elapsed=2.348ms     mgasps=26.826 dirty=24.90KiB
-INFO [12-22|22:29:13.906] Commit new sealing work                  number=972 sealhash=9e40de..6bf49a uncles=0 txs=0  gas=0       fees=0        elapsed="146.571µs"
-INFO [12-22|22:29:13.906] Commit new sealing work                  number=972 sealhash=9e40de..6bf49a uncles=0 txs=0  gas=0       fees=0        elapsed="237.096µs"
-INFO [12-22|22:29:20.532] Looking for peers                        peercount=1 tried=1 static=3
-INFO [12-22|22:29:20.858] Imported new chain segment               number=972 hash=993535..eb3bab blocks=1 txs=0  mgas=0.000 elapsed=2.468ms     mgasps=0.000  dirty=25.44KiB
-INFO [12-22|22:29:20.859] "🔗 block reached canonical chain"        number=965 hash=9fdd2b..298f1a
-INFO [12-22|22:29:20.859] Commit new sealing work                  number=973 sealhash=0d0f7f..8b31fb uncles=0 txs=0  gas=0       fees=0        elapsed="166.76µs"
-INFO [12-22|22:29:20.859] Commit new sealing work                  number=973 sealhash=0d0f7f..8b31fb uncles=0 txs=0  gas=0       fees=0        elapsed="285.302µs"
-INFO [12-22|22:29:34.274] Imported new chain segment               number=973 hash=d04e4f..4cb73f blocks=1 txs=0  mgas=0.000 elapsed=2.471ms     mgasps=0.000  dirty=25.98KiB
-INFO [12-22|22:29:34.274] Commit new sealing work                  number=974 sealhash=9e2b38..c90605 uncles=0 txs=0  gas=0       fees=0        elapsed="133.007µs"
-INFO [12-22|22:29:34.274] Commit new sealing work                  number=974 sealhash=9e2b38..c90605 uncles=0 txs=0  gas=0       fees=0        elapsed="270.418µs"
-INFO [12-22|22:29:38.108] Successfully sealed new block            number=974 sealhash=9e2b38..c90605 hash=4cd8e0..b8e19e elapsed=3.943s
-INFO [12-22|22:29:38.108] "🔗 block reached canonical chain"        number=967 hash=08df1c..c02dc6
-INFO [12-22|22:29:38.108] "🔨 mined potential block"                number=974 hash=4cd8e0..b8e19e
-INFO [12-22|22:29:38.108] Commit new sealing work                  number=975 sealhash=fbafee..0fd143 uncles=0 txs=0  gas=0       fees=0        elapsed="157.97µs"
-INFO [12-22|22:29:38.108] Commit new sealing work                  number=975 sealhash=fbafee..0fd143 uncles=0 txs=0  gas=0       fees=0        elapsed="240.594µs"
-INFO [12-22|22:29:46.769] Successfully sealed new block            number=975 sealhash=fbafee..0fd143 hash=bb4a48..03c378 elapsed=8.660s
-INFO [12-22|22:29:46.769] "🔨 mined potential block"                number=975 hash=bb4a48..03c378
-INFO [12-22|22:29:46.769] Commit new sealing work                  number=976 sealhash=f93800..7f04b2 uncles=0 txs=0  gas=0       fees=0        elapsed="174.006µs"
-INFO [12-22|22:29:46.769] Commit new sealing work                  number=976 sealhash=f93800..7f04b2 uncles=0 txs=0  gas=0       fees=0        elapsed="293.853µs"
-INFO [12-22|22:29:48.056] Successfully sealed new block            number=976 sealhash=f93800..7f04b2 hash=244a33..90b370 elapsed=1.286s
-INFO [12-22|22:29:48.056] "🔨 mined potential block"                number=976 hash=244a33..90b370
-INFO [12-22|22:29:48.056] Commit new sealing work                  number=977 sealhash=0c6f9c..62b775 uncles=0 txs=0  gas=0       fees=0        elapsed="153.727µs"
-INFO [12-22|22:29:48.056] Commit new sealing work                  number=977 sealhash=0c6f9c..62b775 uncles=0 txs=0  gas=0       fees=0        elapsed="262.326µs"
-INFO [12-22|22:29:49.399] Successfully sealed new block            number=977 sealhash=0c6f9c..62b775 hash=fa17c2..9113d2 elapsed=1.342s
-INFO [12-22|22:29:49.399] "🔗 block reached canonical chain"        number=970 hash=7cfe33..da68ac
-INFO [12-22|22:29:49.399] "🔨 mined potential block"                number=977 hash=fa17c2..9113d2
-INFO [12-22|22:29:49.399] Commit new sealing work                  number=978 sealhash=05dc73..a2e2f8 uncles=0 txs=0  gas=0       fees=0        elapsed="147.824µs"
-INFO [12-22|22:29:49.399] Commit new sealing work                  number=978 sealhash=05dc73..a2e2f8 uncles=0 txs=0  gas=0       fees=0        elapsed="268.599µs"
-INFO [12-22|22:29:54.125] Imported new chain segment               number=978 hash=b9e233..57f49d blocks=1 txs=0  mgas=0.000 elapsed=2.596ms     mgasps=0.000  dirty=28.66KiB
-INFO [12-22|22:29:54.126] Commit new sealing work                  number=979 sealhash=c7535c..cf3595 uncles=0 txs=0  gas=0       fees=0        elapsed="115.65µs"
-INFO [12-22|22:29:54.126] Commit new sealing work                  number=979 sealhash=c7535c..cf3595 uncles=0 txs=0  gas=0       fees=0        elapsed="209.712µs"
-INFO [12-22|22:29:55.423] Looking for peers                        peercount=1 tried=1 static=3
-INFO [12-22|22:29:58.807] Imported new chain segment               number=979 hash=d615c7..479e97 blocks=1 txs=0  mgas=0.000 elapsed=2.705ms     mgasps=0.000  dirty=29.20KiB
-INFO [12-22|22:29:58.808] Commit new sealing work                  number=980 sealhash=b83f93..558773 uncles=0 txs=0  gas=0       fees=0        elapsed="98.117µs"
-INFO [12-22|22:29:58.808] Commit new sealing work                  number=980 sealhash=b83f93..558773 uncles=0 txs=0  gas=0       fees=0        elapsed="207.482µs"
-INFO [12-22|22:30:02.030] Successfully sealed new block            number=980 sealhash=b83f93..558773 hash=772298..281195 elapsed=3.222s
-INFO [12-22|22:30:02.031] "🔨 mined potential block"                number=980 hash=772298..281195
-INFO [12-22|22:30:02.031] Commit new sealing work                  number=981 sealhash=0c9fa2..37115f uncles=0 txs=0  gas=0       fees=0        elapsed="176.592µs"
-INFO [12-22|22:30:02.031] Commit new sealing work                  number=981 sealhash=0c9fa2..37115f uncles=0 txs=0  gas=0       fees=0        elapsed="304.703µs"
-INFO [12-22|22:30:07.055] Successfully sealed new block            number=981 sealhash=0c9fa2..37115f hash=93c6a2..d06185 elapsed=5.135s
-INFO [12-22|22:30:07.056] "🔗 block reached canonical chain"        number=974 hash=4cd8e0..b8e19e
-INFO [12-22|22:30:07.056] "🔨 mined potential block"                number=981 hash=93c6a2..d06185
-INFO [12-22|22:30:07.056] Commit new sealing work                  number=982 sealhash=cf28f7..c44417 uncles=0 txs=0  gas=0       fees=0        elapsed="130.356µs"
-INFO [12-22|22:30:07.056] Commit new sealing work                  number=982 sealhash=cf28f7..c44417 uncles=0 txs=0  gas=0       fees=0        elapsed="294.816µs"
-INFO [12-22|22:30:10.184] Successfully sealed new block            number=982 sealhash=cf28f7..c44417 hash=d83856..ec89ad elapsed=3.128s
-INFO [12-22|22:30:10.184] "🔗 block reached canonical chain"        number=975 hash=bb4a48..03c378
-INFO [12-22|22:30:10.184] "🔨 mined potential block"                number=982 hash=d83856..ec89ad
-INFO [12-22|22:30:10.184] Commit new sealing work                  number=983 sealhash=f18e71..82e1e8 uncles=0 txs=0  gas=0       fees=0        elapsed="155.03µs"
-INFO [12-22|22:30:10.184] Commit new sealing work                  number=983 sealhash=f18e71..82e1e8 uncles=0 txs=0  gas=0       fees=0        elapsed="266.657µs"
-INFO [12-22|22:30:15.285] Looking for peers                        peercount=2 tried=1 static=3
-INFO [12-22|22:30:23.809] Imported new chain segment               number=983 hash=bde429..b23d58 blocks=1 txs=0  mgas=0.000 elapsed=2.884ms     mgasps=0.000  dirty=31.35KiB
-INFO [12-22|22:30:23.810] "🔗 block reached canonical chain"        number=976 hash=244a33..90b370
-INFO [12-22|22:30:23.810] Commit new sealing work                  number=984 sealhash=42fc19..3ac450 uncles=0 txs=0  gas=0       fees=0        elapsed="167.104µs"
-INFO [12-22|22:30:23.810] Commit new sealing work                  number=984 sealhash=42fc19..3ac450 uncles=0 txs=0  gas=0       fees=0        elapsed="293.162µs"
-INFO [12-22|22:30:25.449] Successfully sealed new block            number=984 sealhash=42fc19..3ac450 hash=16ce80..bea7b6 elapsed=1.639s
-INFO [12-22|22:30:25.449] "🔗 block reached canonical chain"        number=977 hash=fa17c2..9113d2
-INFO [12-22|22:30:25.449] "🔨 mined potential block"                number=984 hash=16ce80..bea7b6
-INFO [12-22|22:30:25.449] Commit new sealing work                  number=985 sealhash=128bcc..590693 uncles=0 txs=0  gas=0       fees=0        elapsed="119.947µs"
-INFO [12-22|22:30:25.450] Commit new sealing work                  number=985 sealhash=128bcc..590693 uncles=0 txs=0  gas=0       fees=0        elapsed="220.573µs"
+INFO [12-23|08:24:31.296] Generating DAG in progress               epoch=0 percentage=4 elapsed=4.421s
+INFO [12-23|08:24:32.587] Generating DAG in progress               epoch=0 percentage=5 elapsed=5.145s
+INFO [12-23|08:24:33.162] Generating DAG in progress               epoch=0 percentage=6 elapsed=5.721s
+INFO [12-23|08:24:34.004] Generating DAG in progress               epoch=0 percentage=7 elapsed=6.562s
+INFO [12-23|08:24:34.850] Generating DAG in progress               epoch=0 percentage=8 elapsed=7.409s
+INFO [12-23|08:24:35.421] Setting new local account                address=0xBFdF6A750a519a575458a4232dea08dF1465573D
+INFO [12-23|08:24:35.425] Submitted transaction                    hash=0xad31bcb76c9fd22a44a19433770ed715d5eac2c666c7e3d03d44f89985c317eb from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=518 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:24:35.527] Generating DAG in progress               epoch=0 percentage=9 elapsed=8.085s
+INFO [12-23|08:24:36.227] Generating DAG in progress               epoch=0 percentage=10 elapsed=8.786s
+INFO [12-23|08:24:36.840] Generating DAG in progress               epoch=0 percentage=11 elapsed=9.399s
+INFO [12-23|08:24:36.934] Commit new sealing work                  number=1119 sealhash=5101a4..3149fe uncles=0 txs=1 gas=21000 fees=2.1e-05 elapsed="367.495µs"
+INFO [12-23|08:24:37.451] Generating DAG in progress               epoch=0 percentage=12 elapsed=10.009s
+INFO [12-23|08:24:38.237] Generating DAG in progress               epoch=0 percentage=13 elapsed=10.796s
+INFO [12-23|08:24:38.419] Submitted transaction                    hash=0xeb0ba3f42ff108f5dcc27202621ef227833e4d0f0933b85277634ac30b4810f5 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=519 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:24:38.789] Generating DAG in progress               epoch=0 percentage=14 elapsed=11.347s
+INFO [12-23|08:24:38.938] Commit new sealing work                  number=1119 sealhash=f9d0ff..da546e uncles=0 txs=2 gas=42000 fees=4.2e-05 elapsed="323.675µs"
+INFO [12-23|08:24:39.344] Generating DAG in progress               epoch=0 percentage=15 elapsed=11.902s
+INFO [12-23|08:24:40.077] Generating DAG in progress               epoch=0 percentage=16 elapsed=12.635s
+INFO [12-23|08:24:40.791] Generating DAG in progress               epoch=0 percentage=17 elapsed=13.350s
+INFO [12-23|08:24:41.401] Submitted transaction                    hash=0x837c42387aa0464ea6ae46c94dd7876257497eff80ec3976bba49eaf20bac908 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=520 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:24:41.525] Generating DAG in progress               epoch=0 percentage=18 elapsed=14.084s
+INFO [12-23|08:24:42.218] Generating DAG in progress               epoch=0 percentage=19 elapsed=14.777s
+INFO [12-23|08:24:42.819] Generating DAG in progress               epoch=0 percentage=20 elapsed=15.378s
+INFO [12-23|08:24:42.959] Commit new sealing work                  number=1119 sealhash=cf93f3..9508ae uncles=0 txs=3 gas=63000 fees=6.3e-05 elapsed="376.99µs"
+INFO [12-23|08:24:43.149] Looking for peers                        peercount=1 tried=2 static=3
+INFO [12-23|08:24:43.337] Generating DAG in progress               epoch=0 percentage=21 elapsed=15.895s
+INFO [12-23|08:24:44.201] Generating DAG in progress               epoch=0 percentage=22 elapsed=16.759s
+INFO [12-23|08:24:44.410] Submitted transaction                    hash=0x0de7cf8992c8ac958f57971df42fd0172c86de43fbf5006a2d83d3b61c705f61 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=521 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:24:44.820] Generating DAG in progress               epoch=0 percentage=23 elapsed=17.379s
+INFO [12-23|08:24:44.969] Commit new sealing work                  number=1119 sealhash=a16390..6c4562 uncles=0 txs=4 gas=84000 fees=8.4e-05 elapsed="346.179µs"
+INFO [12-23|08:24:45.383] Generating DAG in progress               epoch=0 percentage=24 elapsed=17.941s
+INFO [12-23|08:24:46.084] Generating DAG in progress               epoch=0 percentage=25 elapsed=18.642s
+INFO [12-23|08:24:46.769] Generating DAG in progress               epoch=0 percentage=26 elapsed=19.327s
+INFO [12-23|08:24:47.314] Generating DAG in progress               epoch=0 percentage=27 elapsed=19.872s
+INFO [12-23|08:24:47.422] Submitted transaction                    hash=0xbeb61d105a375f1dfc62b22156ab3d651705c92c9ee8ee9bd9bc03a46969293f from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=522 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:24:47.906] Generating DAG in progress               epoch=0 percentage=28 elapsed=20.465s
+INFO [12-23|08:24:48.498] Generating DAG in progress               epoch=0 percentage=29 elapsed=21.057s
+INFO [12-23|08:24:48.982] Commit new sealing work                  number=1119 sealhash=5f652c..0603dc uncles=0 txs=5 gas=105,000 fees=0.000105 elapsed="420.439µs"
+INFO [12-23|08:24:49.133] Generating DAG in progress               epoch=0 percentage=30 elapsed=21.692s
+INFO [12-23|08:24:49.748] Generating DAG in progress               epoch=0 percentage=31 elapsed=22.306s
+INFO [12-23|08:24:50.418] Submitted transaction                    hash=0x94cf6dc421ad26e2b621cc3f0843f65b1c51de3d97876ad4ad486e17076a64c8 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=523 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:24:50.553] Generating DAG in progress               epoch=0 percentage=32 elapsed=23.111s
+INFO [12-23|08:24:51.002] Commit new sealing work                  number=1119 sealhash=b03371..ab0c4c uncles=0 txs=6 gas=126,000 fees=0.000126 elapsed="442.399µs"
+INFO [12-23|08:24:51.266] Generating DAG in progress               epoch=0 percentage=33 elapsed=23.825s
+INFO [12-23|08:24:51.942] Generating DAG in progress               epoch=0 percentage=34 elapsed=24.501s
+INFO [12-23|08:24:52.690] Generating DAG in progress               epoch=0 percentage=35 elapsed=25.248s
+INFO [12-23|08:24:53.173] Generating DAG in progress               epoch=0 percentage=36 elapsed=25.731s
+INFO [12-23|08:24:53.422] Submitted transaction                    hash=0xc36e7b30f0fba6f82ca07e3f3959bcc4a20c224babe2243ce50092e63212177a from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=524 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:24:53.847] Generating DAG in progress               epoch=0 percentage=37 elapsed=26.405s
+INFO [12-23|08:24:54.626] Generating DAG in progress               epoch=0 percentage=38 elapsed=27.184s
+INFO [12-23|08:24:55.050] Commit new sealing work                  number=1119 sealhash=160979..3f16b3 uncles=0 txs=7 gas=147,000 fees=0.000147 elapsed="431.537µs"
+INFO [12-23|08:24:55.222] Generating DAG in progress               epoch=0 percentage=39 elapsed=27.780s
+INFO [12-23|08:24:55.979] Generating DAG in progress               epoch=0 percentage=40 elapsed=28.538s
+INFO [12-23|08:24:56.431] Submitted transaction                    hash=0x605bdc42df8274e188e9881b6a704c7e776a3a96f1ecb8322782c3940baca760 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=525 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:24:56.760] Generating DAG in progress               epoch=0 percentage=41 elapsed=29.318s
+INFO [12-23|08:24:57.062] Commit new sealing work                  number=1119 sealhash=e9d574..54f986 uncles=0 txs=8 gas=168,000 fees=0.000168 elapsed="442.424µs"
+INFO [12-23|08:24:57.472] Generating DAG in progress               epoch=0 percentage=42 elapsed=30.031s
+INFO [12-23|08:24:58.236] Generating DAG in progress               epoch=0 percentage=43 elapsed=30.794s
+INFO [12-23|08:24:58.832] Generating DAG in progress               epoch=0 percentage=44 elapsed=31.390s
+INFO [12-23|08:24:59.415] Submitted transaction                    hash=0x02259cb0d83ec9df7edde7fa76a3d67807cbfb9eedba0d700cf12af83885d870 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=526 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:24:59.418] Generating DAG in progress               epoch=0 percentage=45 elapsed=31.977s
+INFO [12-23|08:24:59.910] Generating DAG in progress               epoch=0 percentage=46 elapsed=32.469s
+INFO [12-23|08:25:00.513] Generating DAG in progress               epoch=0 percentage=47 elapsed=33.072s
+INFO [12-23|08:25:01.070] Commit new sealing work                  number=1119 sealhash=701b6b..201290 uncles=0 txs=9 gas=189,000 fees=0.000189 elapsed="533.127µs"
+INFO [12-23|08:25:01.240] Generating DAG in progress               epoch=0 percentage=48 elapsed=33.799s
+INFO [12-23|08:25:01.802] Generating DAG in progress               epoch=0 percentage=49 elapsed=34.361s
+INFO [12-23|08:25:01.864] Looking for peers                        peercount=1 tried=0 static=3
+INFO [12-23|08:25:02.386] Generating DAG in progress               epoch=0 percentage=50 elapsed=34.934s
+INFO [12-23|08:25:02.421] Submitted transaction                    hash=0xc628c1177cc2f97577de1c0f7490afc9b006b11772a29d8826ab64501881158f from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=527 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:25:03.554] Generating DAG in progress               epoch=0 percentage=51 elapsed=35.615s
+INFO [12-23|08:25:03.603] Commit new sealing work                  number=1119 sealhash=bd414d..05d7aa uncles=0 txs=10 gas=210,000 fees=0.00021  elapsed=16.262ms
+INFO [12-23|08:25:04.189] Generating DAG in progress               epoch=0 percentage=52 elapsed=36.251s
+INFO [12-23|08:25:05.158] Generating DAG in progress               epoch=0 percentage=53 elapsed=37.219s
+INFO [12-23|08:25:05.424] Submitted transaction                    hash=0x4c8f9d0e1d559aa19f02429ec1893c1547f20c3826c02d92320ed1e74a8ba0ae from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=528 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:25:05.595] Commit new sealing work                  number=1119 sealhash=8ebaa5..74356a uncles=0 txs=11 gas=231,000 fees=0.000231 elapsed="451.598µs"
+INFO [12-23|08:25:05.956] Generating DAG in progress               epoch=0 percentage=54 elapsed=38.018s
+INFO [12-23|08:25:06.621] Generating DAG in progress               epoch=0 percentage=55 elapsed=38.682s
+INFO [12-23|08:25:07.284] Generating DAG in progress               epoch=0 percentage=56 elapsed=39.346s
+INFO [12-23|08:25:07.970] Generating DAG in progress               epoch=0 percentage=57 elapsed=40.031s
+INFO [12-23|08:25:08.408] Submitted transaction                    hash=0x30c696197b2bb7384f33ffd95e8a4e56d9fb5fe5ee23d51579caae11ab389ce6 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=529 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:25:08.703] Generating DAG in progress               epoch=0 percentage=58 elapsed=40.764s
+INFO [12-23|08:25:09.326] Generating DAG in progress               epoch=0 percentage=59 elapsed=41.388s
+INFO [12-23|08:25:09.608] Commit new sealing work                  number=1119 sealhash=65860c..b4a650 uncles=0 txs=12 gas=252,000 fees=0.000252 elapsed="518.595µs"
+INFO [12-23|08:25:09.977] Generating DAG in progress               epoch=0 percentage=60 elapsed=42.039s
+INFO [12-23|08:25:10.580] Generating DAG in progress               epoch=0 percentage=61 elapsed=42.642s
+INFO [12-23|08:25:11.162] Generating DAG in progress               epoch=0 percentage=62 elapsed=43.224s
+INFO [12-23|08:25:11.405] Submitted transaction                    hash=0xd43efc4ac2ccc65d75ceb54a5b1506cf61bedd7ba1b1347882c9d6483530314f from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=530 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:25:11.611] Commit new sealing work                  number=1119 sealhash=55c94e..27be41 uncles=0 txs=13 gas=273,000 fees=0.000273 elapsed="574.327µs"
+INFO [12-23|08:25:11.764] Generating DAG in progress               epoch=0 percentage=63 elapsed=43.826s
+INFO [12-23|08:25:12.424] Generating DAG in progress               epoch=0 percentage=64 elapsed=44.486s
+INFO [12-23|08:25:13.141] Generating DAG in progress               epoch=0 percentage=65 elapsed=45.203s
+INFO [12-23|08:25:13.936] Generating DAG in progress               epoch=0 percentage=66 elapsed=45.998s
+INFO [12-23|08:25:14.411] Submitted transaction                    hash=0xce5138df9453879d8ac7e3fd792b4badef7794168b9a092d348194f51fc0ee0f from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=531 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:25:14.509] Generating DAG in progress               epoch=0 percentage=67 elapsed=46.571s
+INFO [12-23|08:25:15.445] Generating DAG in progress               epoch=0 percentage=68 elapsed=47.506s
+INFO [12-23|08:25:15.646] Commit new sealing work                  number=1119 sealhash=6312f4..5b6825 uncles=0 txs=14 gas=294,000 fees=0.000294 elapsed="638.531µs"
+INFO [12-23|08:25:16.371] Generating DAG in progress               epoch=0 percentage=69 elapsed=48.433s
+INFO [12-23|08:25:17.050] Generating DAG in progress               epoch=0 percentage=70 elapsed=49.112s
+INFO [12-23|08:25:17.367] Looking for peers                        peercount=1 tried=1 static=3
+INFO [12-23|08:25:17.443] Submitted transaction                    hash=0xab528d0060fad872ffca068e74785b5e2f322e55c1795a00e559a0ae603752ae from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=532 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:25:17.657] Commit new sealing work                  number=1119 sealhash=e884f1..fa081e uncles=0 txs=15 gas=315,000 fees=0.000315 elapsed="475.53µs"
+INFO [12-23|08:25:17.915] Generating DAG in progress               epoch=0 percentage=71 elapsed=49.977s
+INFO [12-23|08:25:18.640] Generating DAG in progress               epoch=0 percentage=72 elapsed=50.702s
+INFO [12-23|08:25:19.381] Generating DAG in progress               epoch=0 percentage=73 elapsed=51.443s
+INFO [12-23|08:25:20.105] Generating DAG in progress               epoch=0 percentage=74 elapsed=52.167s
+INFO [12-23|08:25:20.415] Submitted transaction                    hash=0x990df5fb5e6e20d324fe5245a8b00b4c17ccbe2a4a6112198f06d830f0ab8a2a from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=533 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:25:20.853] Generating DAG in progress               epoch=0 percentage=75 elapsed=52.915s
+INFO [12-23|08:25:21.342] Generating DAG in progress               epoch=0 percentage=76 elapsed=53.403s
+INFO [12-23|08:25:21.683] Commit new sealing work                  number=1119 sealhash=9fff00..8e50b3 uncles=0 txs=16 gas=336,000 fees=0.000336 elapsed="534.863µs"
+INFO [12-23|08:25:22.018] Generating DAG in progress               epoch=0 percentage=77 elapsed=54.080s
+INFO [12-23|08:25:22.743] Generating DAG in progress               epoch=0 percentage=78 elapsed=54.805s
+INFO [12-23|08:25:23.118] Generating DAG in progress               epoch=0 percentage=79 elapsed=55.180s
+INFO [12-23|08:25:23.407] Submitted transaction                    hash=0x5a26d2c5347f19d6f9a196439dc482f0e321b4cc3d2c14fb1ba89df470de1d99 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=534 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:25:23.572] Generating DAG in progress               epoch=0 percentage=80 elapsed=55.634s
+INFO [12-23|08:25:23.694] Commit new sealing work                  number=1119 sealhash=1b027d..4d5464 uncles=0 txs=17 gas=357,000 fees=0.000357 elapsed="570.244µs"
+INFO [12-23|08:25:24.077] Generating DAG in progress               epoch=0 percentage=81 elapsed=56.139s
+INFO [12-23|08:25:24.732] Generating DAG in progress               epoch=0 percentage=82 elapsed=56.794s
+INFO [12-23|08:25:25.445] Generating DAG in progress               epoch=0 percentage=83 elapsed=57.507s
+INFO [12-23|08:25:26.423] Submitted transaction                    hash=0x780db94f6481b3cbd8f98330c829628498e49c839745c4af90f99f96b9610346 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=535 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:25:26.432] Generating DAG in progress               epoch=0 percentage=84 elapsed=58.494s
+INFO [12-23|08:25:27.305] Generating DAG in progress               epoch=0 percentage=85 elapsed=59.367s
+INFO [12-23|08:25:27.710] Commit new sealing work                  number=1119 sealhash=a834bc..9bc323 uncles=0 txs=18 gas=378,000 fees=0.000378 elapsed="611.054µs"
+INFO [12-23|08:25:28.111] Generating DAG in progress               epoch=0 percentage=86 elapsed=1m0.172s
+INFO [12-23|08:25:28.706] Generating DAG in progress               epoch=0 percentage=87 elapsed=1m0.768s
+INFO [12-23|08:25:29.242] Generating DAG in progress               epoch=0 percentage=88 elapsed=1m1.304s
+INFO [12-23|08:25:29.403] Submitted transaction                    hash=0xf6d301146c35d18b7bbaa61291aaf9e0f193434b3886dfb5e72238662a11f104 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=536 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:25:29.711] Commit new sealing work                  number=1119 sealhash=b96425..ba4192 uncles=0 txs=19 gas=399,000 fees=0.000399 elapsed="619.136µs"
+INFO [12-23|08:25:29.752] Generating DAG in progress               epoch=0 percentage=89 elapsed=1m1.814s
+INFO [12-23|08:25:30.445] Generating DAG in progress               epoch=0 percentage=90 elapsed=1m2.507s
+INFO [12-23|08:25:30.985] Generating DAG in progress               epoch=0 percentage=91 elapsed=1m3.047s
+INFO [12-23|08:25:31.484] Generating DAG in progress               epoch=0 percentage=92 elapsed=1m3.546s
+INFO [12-23|08:25:31.760] Generating DAG in progress               epoch=0 percentage=93 elapsed=1m3.822s
+INFO [12-23|08:25:32.022] Generating DAG in progress               epoch=0 percentage=94 elapsed=1m4.084s
+INFO [12-23|08:25:32.296] Generating DAG in progress               epoch=0 percentage=95 elapsed=1m4.358s
+INFO [12-23|08:25:32.399] Submitted transaction                    hash=0xf45837ddb04682fbee844ac1d745da25f716f7cc84df8206302798df10e3e0ce from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=537 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:25:32.573] Generating DAG in progress               epoch=0 percentage=96 elapsed=1m4.634s
+INFO [12-23|08:25:32.812] Generating DAG in progress               epoch=0 percentage=97 elapsed=1m4.873s
+INFO [12-23|08:25:33.564] Generating DAG in progress               epoch=0 percentage=98 elapsed=1m5.131s
+INFO [12-23|08:25:34.206] Commit new sealing work                  number=1119 sealhash=053516..0d0953 uncles=0 txs=20 gas=420,000 fees=0.00042  elapsed="692.078µs"
+INFO [12-23|08:25:34.522] Generating DAG in progress               epoch=0 percentage=99 elapsed=1m6.089s
+INFO [12-23|08:25:34.524] Generated ethash verification cache      epoch=0 elapsed=1m6.091s
+INFO [12-23|08:25:35.930] Submitted transaction                    hash=0x0851c7991e9b677ec16ff2ce4d6d074ae4bb92b10eb27c94becb94a0047090b1 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=538 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:25:36.246] Commit new sealing work                  number=1119 sealhash=46d1bc..43b718 uncles=0 txs=21 gas=441,000 fees=0.000441 elapsed=32.765ms
+INFO [12-23|08:25:36.288] Generating DAG in progress               epoch=1 percentage=0  elapsed=1.046s
+INFO [12-23|08:25:37.504] Generating DAG in progress               epoch=1 percentage=1  elapsed=2.261s
+INFO [12-23|08:25:37.877] Looking for peers                        peercount=1 tried=0 static=3
+INFO [12-23|08:25:37.983] Generating DAG in progress               epoch=1 percentage=2  elapsed=2.740s
+INFO [12-23|08:25:38.418] Submitted transaction                    hash=0x2603b3bdbd43d247fab80d19b74df3727562a7cf229f765c757d833193fa0655 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=539 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:25:38.548] Generating DAG in progress               epoch=1 percentage=3  elapsed=3.306s
+INFO [12-23|08:25:39.557] Generating DAG in progress               epoch=1 percentage=4  elapsed=4.314s
+INFO [12-23|08:25:40.246] Commit new sealing work                  number=1119 sealhash=f9f931..00aeae uncles=0 txs=22 gas=462,000 fees=0.000462 elapsed="746.942µs"
+INFO [12-23|08:25:40.488] Generating DAG in progress               epoch=1 percentage=5  elapsed=5.246s
+INFO [12-23|08:25:41.101] Generating DAG in progress               epoch=1 percentage=6  elapsed=5.859s
+INFO [12-23|08:25:41.402] Submitted transaction                    hash=0xe3b153d43d2f7938bd1ad0b90dca55fdd86112b4c8f826efa59f6b41044b7eeb from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=540 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:25:41.645] Generating DAG in progress               epoch=1 percentage=7  elapsed=6.403s
+INFO [12-23|08:25:42.107] Generating DAG in progress               epoch=1 percentage=8  elapsed=6.865s
+INFO [12-23|08:25:42.266] Commit new sealing work                  number=1119 sealhash=20a5a0..057ccc uncles=0 txs=23 gas=483,000 fees=0.000483 elapsed="790.865µs"
+INFO [12-23|08:25:42.726] Generating DAG in progress               epoch=1 percentage=9  elapsed=7.483s
+INFO [12-23|08:25:43.544] Generating DAG in progress               epoch=1 percentage=10 elapsed=8.302s
+INFO [12-23|08:25:44.234] Generating DAG in progress               epoch=1 percentage=11 elapsed=8.992s
+INFO [12-23|08:25:44.428] Submitted transaction                    hash=0xe30f91c7ab592355581fced6f1ab326f23d78b61e51a7e8d1795a9c75ab1ec1c from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=541 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:25:44.903] Generating DAG in progress               epoch=1 percentage=12 elapsed=9.660s
+INFO [12-23|08:25:45.458] Generating DAG in progress               epoch=1 percentage=13 elapsed=10.216s
+INFO [12-23|08:25:46.242] Generating DAG in progress               epoch=1 percentage=14 elapsed=11.000s
+INFO [12-23|08:25:46.299] Commit new sealing work                  number=1119 sealhash=c908ac..de770c uncles=0 txs=24 gas=504,000 fees=0.000504 elapsed="833.564µs"
+INFO [12-23|08:25:47.145] Generating DAG in progress               epoch=1 percentage=15 elapsed=11.903s
+INFO [12-23|08:25:47.423] Submitted transaction                    hash=0x70a427dfe9bf0864dfa030f538cf3162bec0b63f1c3eb2289b196f1a2ff41adb from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=542 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:25:47.947] Generating DAG in progress               epoch=1 percentage=16 elapsed=12.705s
+INFO [12-23|08:25:48.302] Commit new sealing work                  number=1119 sealhash=c5d49a..67f455 uncles=0 txs=25 gas=525,000 fees=0.000525 elapsed="739.873µs"
+INFO [12-23|08:25:48.562] Generating DAG in progress               epoch=1 percentage=17 elapsed=13.319s
+INFO [12-23|08:25:49.040] Generating DAG in progress               epoch=1 percentage=18 elapsed=13.798s
+INFO [12-23|08:25:49.559] Generating DAG in progress               epoch=1 percentage=19 elapsed=14.317s
+INFO [12-23|08:25:50.284] Generating DAG in progress               epoch=1 percentage=20 elapsed=15.041s
+INFO [12-23|08:25:50.414] Submitted transaction                    hash=0x78fdeb91c441dd543af8edf2234fe9e65372dfb90fef6dd57d4ba08699435413 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=543 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:25:51.132] Generating DAG in progress               epoch=1 percentage=21 elapsed=15.889s
+INFO [12-23|08:25:51.912] Generating DAG in progress               epoch=1 percentage=22 elapsed=16.669s
+INFO [12-23|08:25:52.310] Commit new sealing work                  number=1119 sealhash=bb5e23..239f00 uncles=0 txs=26 gas=546,000 fees=0.000546 elapsed="762.199µs"
+INFO [12-23|08:25:52.490] Generating DAG in progress               epoch=1 percentage=23 elapsed=17.247s
+INFO [12-23|08:25:53.212] Generating DAG in progress               epoch=1 percentage=24 elapsed=17.970s
+INFO [12-23|08:25:53.417] Submitted transaction                    hash=0x9264d012d765d3f35c56095d58d5a4c9a14e501eff0f90c784c60807be75f62b from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=544 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:25:54.139] Generating DAG in progress               epoch=1 percentage=25 elapsed=18.897s
+INFO [12-23|08:25:54.326] Commit new sealing work                  number=1119 sealhash=e74d98..b54a41 uncles=0 txs=27 gas=567,000 fees=0.000567 elapsed="863.414µs"
+INFO [12-23|08:25:54.799] Generating DAG in progress               epoch=1 percentage=26 elapsed=19.556s
+INFO [12-23|08:25:55.602] Generating DAG in progress               epoch=1 percentage=27 elapsed=20.360s
+INFO [12-23|08:25:56.418] Submitted transaction                    hash=0x030c8d6b3f2dbd1e5e930ba6454c539ca9d14f783d03e286fa03605bb42614f1 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=545 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:25:56.488] Generating DAG in progress               epoch=1 percentage=28 elapsed=21.245s
+INFO [12-23|08:25:57.377] Generating DAG in progress               epoch=1 percentage=29 elapsed=22.134s
+INFO [12-23|08:25:58.001] Generating DAG in progress               epoch=1 percentage=30 elapsed=22.758s
+INFO [12-23|08:25:58.407] Commit new sealing work                  number=1119 sealhash=0f1c48..5dd7af uncles=0 txs=28 gas=588,000 fees=0.000588 elapsed=17.467ms
+INFO [12-23|08:25:58.609] Generating DAG in progress               epoch=1 percentage=31 elapsed=23.366s
+INFO [12-23|08:25:59.329] Generating DAG in progress               epoch=1 percentage=32 elapsed=24.087s
+INFO [12-23|08:25:59.399] Submitted transaction                    hash=0x0392d3169657d4de13d67ea1cca5f7df8f300eaa8ed9aca29f9be74e00ea822d from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=546 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:26:00.101] Generating DAG in progress               epoch=1 percentage=33 elapsed=24.859s
+INFO [12-23|08:26:00.410] Commit new sealing work                  number=1119 sealhash=4293ad..33c521 uncles=0 txs=29 gas=609,000 fees=0.000609 elapsed="756.218µs"
+INFO [12-23|08:26:01.330] Generating DAG in progress               epoch=1 percentage=34 elapsed=26.088s
+INFO [12-23|08:26:02.380] Generating DAG in progress               epoch=1 percentage=35 elapsed=27.137s
+INFO [12-23|08:26:02.402] Submitted transaction                    hash=0xbce25e56af23a795dab924752bc7c826dca498277c925b9c681e741286bc7db3 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=547 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:26:02.422] Commit new sealing work                  number=1119 sealhash=ee3dd0..a16692 uncles=0 txs=30 gas=630,000 fees=0.00063  elapsed="992.134µs"
+INFO [12-23|08:26:03.154] Generating DAG in progress               epoch=1 percentage=36 elapsed=27.911s
+INFO [12-23|08:26:04.279] Generating DAG in progress               epoch=1 percentage=37 elapsed=28.509s
+INFO [12-23|08:26:05.060] Generating DAG in progress               epoch=1 percentage=38 elapsed=29.290s
+INFO [12-23|08:26:05.881] Generating DAG in progress               epoch=1 percentage=39 elapsed=30.110s
+INFO [12-23|08:26:05.934] Submitted transaction                    hash=0x27b567db48940f29bf64b3fce69c3a0a01fbd215b8ea63f160d987091d65c8de from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=548 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:26:06.629] Generating DAG in progress               epoch=1 percentage=40 elapsed=30.859s
+INFO [12-23|08:26:06.986] Commit new sealing work                  number=1119 sealhash=e2e9fc..8bc07a uncles=0 txs=31 gas=651,000 fees=0.000651 elapsed="868.3µs"
+INFO [12-23|08:26:07.151] Generating DAG in progress               epoch=1 percentage=41 elapsed=31.381s
+INFO [12-23|08:26:07.885] Generating DAG in progress               epoch=1 percentage=42 elapsed=32.114s
+INFO [12-23|08:26:08.409] Submitted transaction                    hash=0x2ec99c218ee3a1c15f89651999b5514c0ec0fbb3a9c6544f738c16b25683ed16 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=549 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:26:08.438] Successfully sealed new block            number=1119 sealhash=e2e9fc..8bc07a hash=91f83e..73aa5d elapsed=1.451s
+INFO [12-23|08:26:08.438] "🔨 mined potential block"                number=1119 hash=91f83e..73aa5d
+INFO [12-23|08:26:08.440] Commit new sealing work                  number=1120 sealhash=fa0f59..11ea00 uncles=0 txs=0  gas=0       fees=0        elapsed="345.63µs"
+INFO [12-23|08:26:08.441] Commit new sealing work                  number=1120 sealhash=477dbe..c882e8 uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed=1.851ms
+INFO [12-23|08:26:08.615] Generating DAG in progress               epoch=1 percentage=43 elapsed=32.844s
+INFO [12-23|08:26:09.271] Generating DAG in progress               epoch=1 percentage=44 elapsed=33.501s
+INFO [12-23|08:26:10.236] Generating DAG in progress               epoch=1 percentage=45 elapsed=34.466s
+INFO [12-23|08:26:10.722] Generating DAG in progress               epoch=1 percentage=46 elapsed=34.952s
+INFO [12-23|08:26:11.446] Submitted transaction                    hash=0xd17a5cff60f054bdd2c34e5db08d6e2a0dc128fb4cca30156857467120a34b24 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=550 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:26:11.476] Generating DAG in progress               epoch=1 percentage=47 elapsed=35.706s
+INFO [12-23|08:26:12.347] Generating DAG in progress               epoch=1 percentage=48 elapsed=36.577s
+INFO [12-23|08:26:12.461] Commit new sealing work                  number=1120 sealhash=8a1817..8438ce uncles=0 txs=2  gas=42000   fees=4.2e-05  elapsed="346.384µs"
+INFO [12-23|08:26:13.192] Generating DAG in progress               epoch=1 percentage=49 elapsed=37.421s
+INFO [12-23|08:26:13.415] Looking for peers                        peercount=1 tried=1 static=3
+INFO [12-23|08:26:13.611] Generating DAG in progress               epoch=1 percentage=50 elapsed=37.841s
+INFO [12-23|08:26:14.406] Submitted transaction                    hash=0x8be246694007c756f7447b92b0c4890708d9ed95e5d751cf63209a25c3da1f94 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=551 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:26:14.435] Generating DAG in progress               epoch=1 percentage=51 elapsed=38.665s
+INFO [12-23|08:26:14.465] Commit new sealing work                  number=1120 sealhash=ed82a8..5025cc uncles=0 txs=3  gas=63000   fees=6.3e-05  elapsed="446.965µs"
+INFO [12-23|08:26:15.794] Generating DAG in progress               epoch=1 percentage=52 elapsed=40.023s
+INFO [12-23|08:26:16.444] Generating DAG in progress               epoch=1 percentage=53 elapsed=40.674s
+INFO [12-23|08:26:17.028] Generating DAG in progress               epoch=1 percentage=54 elapsed=41.258s
+INFO [12-23|08:26:17.409] Submitted transaction                    hash=0xcafa7db1da1a74f848cb0ea5624f6f878c5c3ace591a099eefbe6ac9699d0ee8 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=552 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:26:17.650] Generating DAG in progress               epoch=1 percentage=55 elapsed=41.880s
+INFO [12-23|08:26:18.446] Generating DAG in progress               epoch=1 percentage=56 elapsed=42.676s
+INFO [12-23|08:26:18.489] Commit new sealing work                  number=1120 sealhash=907286..9e3ade uncles=0 txs=4  gas=84000   fees=8.4e-05  elapsed="367.346µs"
+INFO [12-23|08:26:19.620] Generating DAG in progress               epoch=1 percentage=57 elapsed=43.850s
+INFO [12-23|08:26:20.406] Submitted transaction                    hash=0x05fb9db58af4113dc81823f3170452a6eacccc069dfe12f45246ac6406e952e9 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=553 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:26:20.507] Commit new sealing work                  number=1120 sealhash=7370e4..971058 uncles=0 txs=5  gas=105,000 fees=0.000105 elapsed="358.102µs"
+INFO [12-23|08:26:20.521] Generating DAG in progress               epoch=1 percentage=58 elapsed=44.751s
+INFO [12-23|08:26:21.078] Generating DAG in progress               epoch=1 percentage=59 elapsed=45.307s
+INFO [12-23|08:26:21.819] Generating DAG in progress               epoch=1 percentage=60 elapsed=46.049s
+INFO [12-23|08:26:22.423] Generating DAG in progress               epoch=1 percentage=61 elapsed=46.653s
+INFO [12-23|08:26:23.035] Generating DAG in progress               epoch=1 percentage=62 elapsed=47.265s
+INFO [12-23|08:26:23.406] Submitted transaction                    hash=0x9df4febde9dd0f28b6f80ff6612ee74e4bc9e4bb937f92622ac215e1dd2f209d from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=554 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:26:24.044] Generating DAG in progress               epoch=1 percentage=63 elapsed=48.274s
+INFO [12-23|08:26:24.529] Commit new sealing work                  number=1120 sealhash=9971c3..c3f368 uncles=0 txs=6  gas=126,000 fees=0.000126 elapsed="395.332µs"
+INFO [12-23|08:26:25.146] Generating DAG in progress               epoch=1 percentage=64 elapsed=49.376s
+INFO [12-23|08:26:26.207] Generating DAG in progress               epoch=1 percentage=65 elapsed=50.437s
+INFO [12-23|08:26:26.407] Submitted transaction                    hash=0x9433aaafd48dad1c05ef4810bf154b8453e241404293b94b129f331add7508de from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=555 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:26:26.541] Commit new sealing work                  number=1120 sealhash=0f5235..d03a68 uncles=0 txs=7  gas=147,000 fees=0.000147 elapsed="438.965µs"
+INFO [12-23|08:26:26.870] Generating DAG in progress               epoch=1 percentage=66 elapsed=51.100s
+INFO [12-23|08:26:27.603] Generating DAG in progress               epoch=1 percentage=67 elapsed=51.832s
+INFO [12-23|08:26:28.574] Generating DAG in progress               epoch=1 percentage=68 elapsed=52.804s
+INFO [12-23|08:26:29.348] Generating DAG in progress               epoch=1 percentage=69 elapsed=53.578s
+INFO [12-23|08:26:29.442] Submitted transaction                    hash=0xf2349fa1062f11eb58c98954287e480d0f7238a9176a70e1d4d67b33f37e1b59 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=556 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:26:30.200] Generating DAG in progress               epoch=1 percentage=70 elapsed=54.430s
+INFO [12-23|08:26:30.570] Commit new sealing work                  number=1120 sealhash=cd241f..f44ec0 uncles=0 txs=8  gas=168,000 fees=0.000168 elapsed=5.673ms
+INFO [12-23|08:26:30.822] Generating DAG in progress               epoch=1 percentage=71 elapsed=55.052s
+INFO [12-23|08:26:31.539] Generating DAG in progress               epoch=1 percentage=72 elapsed=55.769s
+INFO [12-23|08:26:32.238] Generating DAG in progress               epoch=1 percentage=73 elapsed=56.468s
+INFO [12-23|08:26:32.421] Submitted transaction                    hash=0xfbb42fbd5273f03c7fb6652371bb2bb9df2addd2ab14d6c21af3e2ffe2e3c11f from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=557 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:26:32.573] Commit new sealing work                  number=1120 sealhash=9eb888..c511f5 uncles=0 txs=9  gas=189,000 fees=0.000189 elapsed="419.219µs"
+INFO [12-23|08:26:33.027] Generating DAG in progress               epoch=1 percentage=74 elapsed=57.257s
+INFO [12-23|08:26:33.823] Generating DAG in progress               epoch=1 percentage=75 elapsed=58.053s
+INFO [12-23|08:26:35.075] Generating DAG in progress               epoch=1 percentage=76 elapsed=58.744s
+INFO [12-23|08:26:35.692] Generating DAG in progress               epoch=1 percentage=77 elapsed=59.362s
+INFO [12-23|08:26:35.965] Submitted transaction                    hash=0x12ab2df355becec3fd9252f786b86e04b976588cd4f7d3acffca99e0a34b0007 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=558 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:26:36.282] Generating DAG in progress               epoch=1 percentage=78 elapsed=59.952s
+INFO [12-23|08:26:36.895] Generating DAG in progress               epoch=1 percentage=79 elapsed=1m0.565s
+INFO [12-23|08:26:37.161] Commit new sealing work                  number=1120 sealhash=b1b6e4..d28518 uncles=0 txs=10 gas=210,000 fees=0.00021  elapsed="605.199µs"
+INFO [12-23|08:26:37.677] Generating DAG in progress               epoch=1 percentage=80 elapsed=1m1.347s
+INFO [12-23|08:26:38.419] Submitted transaction                    hash=0xf34b02a47e043e745baf7d9cafd372f9b9c0396091eb8695f478b65e939a212f from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=559 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:26:38.445] Generating DAG in progress               epoch=1 percentage=81 elapsed=1m2.115s
+INFO [12-23|08:26:39.173] Commit new sealing work                  number=1120 sealhash=260add..67cc54 uncles=0 txs=11 gas=231,000 fees=0.000231 elapsed="503.989µs"
+INFO [12-23|08:26:39.417] Generating DAG in progress               epoch=1 percentage=82 elapsed=1m3.087s
+INFO [12-23|08:26:40.021] Generating DAG in progress               epoch=1 percentage=83 elapsed=1m3.691s
+INFO [12-23|08:26:40.662] Generating DAG in progress               epoch=1 percentage=84 elapsed=1m4.332s
+INFO [12-23|08:26:41.403] Submitted transaction                    hash=0x35d9f1f450315506c7fce15af11af1e15fb750b2eb15b5834dfa3b10b908cab2 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=560 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:26:41.477] Generating DAG in progress               epoch=1 percentage=85 elapsed=1m5.147s
+INFO [12-23|08:26:42.370] Generating DAG in progress               epoch=1 percentage=86 elapsed=1m6.039s
+INFO [12-23|08:26:43.086] Generating DAG in progress               epoch=1 percentage=87 elapsed=1m6.756s
+INFO [12-23|08:26:43.209] Commit new sealing work                  number=1120 sealhash=121867..7b809e uncles=0 txs=12 gas=252,000 fees=0.000252 elapsed=24.279ms
+INFO [12-23|08:26:43.810] Generating DAG in progress               epoch=1 percentage=88 elapsed=1m7.479s
+INFO [12-23|08:26:44.450] Submitted transaction                    hash=0x91583dc671aa8154cdab4ebec487c375202971b3ffee0d56a2ee580375bbe847 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=561 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:26:44.724] Generating DAG in progress               epoch=1 percentage=89 elapsed=1m8.394s
+INFO [12-23|08:26:45.196] Commit new sealing work                  number=1120 sealhash=a1d568..f351fe uncles=0 txs=13 gas=273,000 fees=0.000273 elapsed="816.541µs"
+INFO [12-23|08:26:45.744] Generating DAG in progress               epoch=1 percentage=90 elapsed=1m9.414s
+INFO [12-23|08:26:46.490] Generating DAG in progress               epoch=1 percentage=91 elapsed=1m10.159s
+INFO [12-23|08:26:46.817] Looking for peers                        peercount=2 tried=1 static=3
+INFO [12-23|08:26:47.205] Generating DAG in progress               epoch=1 percentage=92 elapsed=1m10.874s
+INFO [12-23|08:26:47.452] Submitted transaction                    hash=0xbdbcfc24c4342b30eb1e5de3dc52eac695e95cc84dcf839ae348f6156985de62 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=562 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:26:47.790] Generating DAG in progress               epoch=1 percentage=93 elapsed=1m11.460s
+INFO [12-23|08:26:48.615] Generating DAG in progress               epoch=1 percentage=94 elapsed=1m12.284s
+INFO [12-23|08:26:49.220] Commit new sealing work                  number=1120 sealhash=1884cf..904088 uncles=0 txs=14 gas=294,000 fees=0.000294 elapsed="581.696µs"
+INFO [12-23|08:26:49.448] Generating DAG in progress               epoch=1 percentage=95 elapsed=1m13.118s
+INFO [12-23|08:26:50.293] Generating DAG in progress               epoch=1 percentage=96 elapsed=1m13.963s
+INFO [12-23|08:26:50.414] Submitted transaction                    hash=0x6bc9c02166fcb2576b5f88b297092aedf610b3a437e4150e5d776e0192412811 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=563 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:26:50.920] Generating DAG in progress               epoch=1 percentage=97 elapsed=1m14.589s
+INFO [12-23|08:26:51.229] Commit new sealing work                  number=1120 sealhash=e06b5b..6bef5d uncles=0 txs=15 gas=315,000 fees=0.000315 elapsed="626.724µs"
+INFO [12-23|08:26:51.451] Generating DAG in progress               epoch=1 percentage=98 elapsed=1m15.121s
+INFO [12-23|08:26:52.393] Generating DAG in progress               epoch=1 percentage=99 elapsed=1m16.063s
+INFO [12-23|08:26:52.395] Generated ethash verification cache      epoch=1 elapsed=1m16.065s
+INFO [12-23|08:26:53.391] Submitted transaction                    hash=0xc4940db0f94db6292d3cf1b5996ea55ce36380fae132e74ff0e6829f211130eb from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=564 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:26:55.230] Commit new sealing work                  number=1120 sealhash=5e748f..1a0876 uncles=0 txs=16 gas=336,000 fees=0.000336 elapsed="481.58µs"
+INFO [12-23|08:26:55.470] Successfully sealed new block            number=1120 sealhash=5e748f..1a0876 hash=527d1d..a5e42a elapsed=240.110ms
+INFO [12-23|08:26:55.471] "🔨 mined potential block"                number=1120 hash=527d1d..a5e42a
+INFO [12-23|08:26:55.471] Commit new sealing work                  number=1121 sealhash=3f909e..e71bf9 uncles=0 txs=0  gas=0       fees=0        elapsed="139.138µs"
+INFO [12-23|08:26:55.471] Commit new sealing work                  number=1121 sealhash=3f909e..e71bf9 uncles=0 txs=0  gas=0       fees=0        elapsed="212.646µs"
+INFO [12-23|08:26:56.391] Submitted transaction                    hash=0x7ddc0e499ca16759bfbdc06cd38b5ad6ebb69b47ed99900ae49dfeee2048f478 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=565 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:26:57.217] Imported new chain segment               number=1121 hash=a337ea..ad60ca blocks=1 txs=0  mgas=0.000 elapsed=2.242ms     mgasps=0.000 dirty=2.56KiB
+INFO [12-23|08:26:57.218] Commit new sealing work                  number=1122 sealhash=3a66d0..a709c9 uncles=0 txs=0  gas=0       fees=0        elapsed="115.347µs"
+INFO [12-23|08:26:57.218] Commit new sealing work                  number=1122 sealhash=f5a1ee..6efb59 uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="275.537µs"
+INFO [12-23|08:26:57.680] Successfully sealed new block            number=1122 sealhash=f5a1ee..6efb59 hash=a2ce2e..4bf06b elapsed=461.926ms
+INFO [12-23|08:26:57.680] "🔨 mined potential block"                number=1122 hash=a2ce2e..4bf06b
+INFO [12-23|08:26:57.680] Commit new sealing work                  number=1123 sealhash=d8c027..a049e1 uncles=0 txs=0  gas=0       fees=0        elapsed="146.879µs"
+INFO [12-23|08:26:57.680] Commit new sealing work                  number=1123 sealhash=d8c027..a049e1 uncles=0 txs=0  gas=0       fees=0        elapsed="439.332µs"
+INFO [12-23|08:26:59.395] Submitted transaction                    hash=0x62acc7aae4a070616f96c16984f75fa279b0739fc58cdc1aee1aae3e328c5216 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=566 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:26:59.681] Commit new sealing work                  number=1123 sealhash=b2e8ab..84bb43 uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="251.94µs"
+INFO [12-23|08:27:02.390] Submitted transaction                    hash=0x47ec9ca28dc8d54b9956bbcfe2101244ad78905cdb2660bec6e0b6e525150b89 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=567 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:27:03.682] Commit new sealing work                  number=1123 sealhash=637f9a..b593f0 uncles=0 txs=2  gas=42000   fees=4.2e-05  elapsed="341.15µs"
+INFO [12-23|08:27:05.978] Submitted transaction                    hash=0xa16faef6e21bca161cebfa67d8d643d926e623f37109e7cd84570df4c00c843a from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=568 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:27:06.270] Commit new sealing work                  number=1123 sealhash=959dbc..d22e3f uncles=0 txs=3  gas=63000   fees=6.3e-05  elapsed="214.722µs"
+INFO [12-23|08:27:08.390] Submitted transaction                    hash=0xdfac0aecd43fafaa024089f0a456118d06d8dc34fb29053930980cb89838c9f3 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=569 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:27:10.271] Commit new sealing work                  number=1123 sealhash=47c70f..387d98 uncles=0 txs=4  gas=84000   fees=8.4e-05  elapsed="256.61µs"
+INFO [12-23|08:27:11.388] Submitted transaction                    hash=0xa30300253764d621d769e2d38be322cd13dc1b535d0974ec8ee660b29fcac4bd from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=570 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:27:12.271] Commit new sealing work                  number=1123 sealhash=5fb1cc..edf573 uncles=0 txs=5  gas=105,000 fees=0.000105 elapsed="348.292µs"
+INFO [12-23|08:27:14.390] Submitted transaction                    hash=0x6eafd99a2a0ccc4baa9fbad614e6b8620caef1c0d01c55c83e45455ace00410f from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=571 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:27:16.273] Commit new sealing work                  number=1123 sealhash=48d7da..0ec2a9 uncles=0 txs=6  gas=126,000 fees=0.000126 elapsed="310.875µs"
+INFO [12-23|08:27:17.389] Submitted transaction                    hash=0x19f8b0c3b9d729a1d40e29387a8abfd55992329f95e3d1767366c56a31c6f9ef from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=572 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:27:18.274] Commit new sealing work                  number=1123 sealhash=c95c44..b68fb6 uncles=0 txs=7  gas=147,000 fees=0.000147 elapsed="404.847µs"
+INFO [12-23|08:27:20.390] Submitted transaction                    hash=0xe2f31ff32e3e566eb6ec191e370472b8971e495f7d1fed9ce9b10ac34f0d999e from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=573 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:27:22.276] Commit new sealing work                  number=1123 sealhash=d335ed..ca1ff2 uncles=0 txs=8  gas=168,000 fees=0.000168 elapsed="447.78µs"
+INFO [12-23|08:27:23.391] Submitted transaction                    hash=0x034a3bbda5c57043f99c9108c9ff5505f9134313284e6c67c2129d7a31fc62fa from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=574 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:27:24.277] Commit new sealing work                  number=1123 sealhash=e328cf..a02ce0 uncles=0 txs=9  gas=189,000 fees=0.000189 elapsed="582.245µs"
+INFO [12-23|08:27:26.390] Submitted transaction                    hash=0x62f3664cb2cb085a3b55084d1dd8f5a545821e3a9bc455d09434044867dbf72a from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=575 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:27:28.067] Imported new chain segment               number=1123 hash=a5736d..6cca82 blocks=1 txs=9  mgas=0.189 elapsed=2.828ms     mgasps=66.814 dirty=4.59KiB
+INFO [12-23|08:27:28.068] Commit new sealing work                  number=1124 sealhash=e42bfa..106e82 uncles=0 txs=0  gas=0       fees=0        elapsed="126.546µs"
+INFO [12-23|08:27:28.068] Commit new sealing work                  number=1124 sealhash=1082de..e90ae2 uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="279.478µs"
+INFO [12-23|08:27:28.381] Successfully sealed new block            number=1124 sealhash=1082de..e90ae2 hash=58a361..8ac142 elapsed=312.900ms
+INFO [12-23|08:27:28.381] "🔨 mined potential block"                number=1124 hash=58a361..8ac142
+INFO [12-23|08:27:28.381] Commit new sealing work                  number=1125 sealhash=fe3a23..d669a5 uncles=0 txs=0  gas=0       fees=0        elapsed="154.125µs"
+INFO [12-23|08:27:28.381] Commit new sealing work                  number=1125 sealhash=fe3a23..d669a5 uncles=0 txs=0  gas=0       fees=0        elapsed="238.737µs"
+INFO [12-23|08:27:29.389] Submitted transaction                    hash=0xa92e64e2a93854f5b8c237d18e18cc79c58b4ef3051b5e44f69db75e3596cbf6 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=576 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:27:30.382] Commit new sealing work                  number=1125 sealhash=826ad5..f9d562 uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="317.835µs"
+INFO [12-23|08:27:32.389] Submitted transaction                    hash=0x29b045a709f60d695f343111a0d259bf88ee0bd35cafbf881dce9298e8314a60 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=577 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:27:34.382] Commit new sealing work                  number=1125 sealhash=662b29..263a96 uncles=0 txs=2  gas=42000   fees=4.2e-05  elapsed="216.773µs"
+INFO [12-23|08:27:36.094] Submitted transaction                    hash=0xc5dbcf6510e82f1daf6322d2b4c4afa9221a256fe9b9b9e8a55f74233e013591 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=578 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:27:37.087] Commit new sealing work                  number=1125 sealhash=af64b0..14e1e9 uncles=0 txs=3  gas=63000   fees=6.3e-05  elapsed="306.449µs"
+INFO [12-23|08:27:38.392] Submitted transaction                    hash=0x79a7067dfc7db38309c2d86c194c6c8e6b7ef60009477716045e21f0eb8ed0ee from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=579 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:27:39.088] Commit new sealing work                  number=1125 sealhash=e7febe..3847ad uncles=0 txs=4  gas=84000   fees=8.4e-05  elapsed="417.978µs"
+INFO [12-23|08:27:41.153] Imported new chain segment               number=1125 hash=5af635..2f753e blocks=1 txs=4  mgas=0.084 elapsed=2.504ms     mgasps=33.538 dirty=6.62KiB
+INFO [12-23|08:27:41.153] Commit new sealing work                  number=1126 sealhash=c6e5c6..000be2 uncles=0 txs=0  gas=0       fees=0        elapsed="157.503µs"
+INFO [12-23|08:27:41.153] Commit new sealing work                  number=1126 sealhash=c6e5c6..000be2 uncles=0 txs=0  gas=0       fees=0        elapsed="255.49µs"
+INFO [12-23|08:27:41.389] Submitted transaction                    hash=0x95124ee93216ba9296613c6e5d51b0cfc18a4db5d6160d239d71da85fd92cf5f from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=580 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:27:43.154] Commit new sealing work                  number=1126 sealhash=02c634..30e90d uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="235.807µs"
+INFO [12-23|08:27:44.391] Submitted transaction                    hash=0x37ca3d3da0e89f072b3ad342d61e8ef5b26fdb3f9fadeec403a4cc2cc234da13 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=581 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:27:45.154] Commit new sealing work                  number=1126 sealhash=5c5d56..761d0d uncles=0 txs=2  gas=42000   fees=4.2e-05  elapsed="272.843µs"
+INFO [12-23|08:27:47.390] Submitted transaction                    hash=0x8dd6373d5e93a5ec0f72a1fe69dcc8727701f83bc00878246001d59c40f3a079 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=582 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:27:49.131] Successfully sealed new block            number=1126 sealhash=5c5d56..761d0d hash=9d84bb..ea5d7c elapsed=3.977s
+INFO [12-23|08:27:49.132] "🔗 block reached canonical chain"        number=1119 hash=91f83e..73aa5d
+INFO [12-23|08:27:49.132] "🔨 mined potential block"                number=1126 hash=9d84bb..ea5d7c
+INFO [12-23|08:27:49.132] Commit new sealing work                  number=1127 sealhash=c2fc70..e39364 uncles=0 txs=0  gas=0       fees=0        elapsed="112.991µs"
+INFO [12-23|08:27:49.132] Commit new sealing work                  number=1127 sealhash=2c2714..f82a92 uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="304.89µs"
+INFO [12-23|08:27:50.390] Submitted transaction                    hash=0x1ad85d026a93d5c897446bf32de0e6387fdaabb50d4e3f9753f874b73b20f711 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=583 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:27:51.132] Commit new sealing work                  number=1127 sealhash=d448ff..d69234 uncles=0 txs=2  gas=42000   fees=4.2e-05  elapsed="242.033µs"
+INFO [12-23|08:27:53.390] Submitted transaction                    hash=0x6d2bb99709ef9aa3cb6e1a93c3bffd942893ababb92a582e2ea0dbff74944e8d from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=584 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:27:55.133] Commit new sealing work                  number=1127 sealhash=62f3a8..ef0a31 uncles=0 txs=3  gas=63000   fees=6.3e-05  elapsed="250.629µs"
+INFO [12-23|08:27:56.391] Submitted transaction                    hash=0xbe67cff8ed7e07c9c0a12585114f9624e0addf031cccc13086ebb30d5fbd8133 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=585 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:27:57.134] Commit new sealing work                  number=1127 sealhash=14949d..16bb12 uncles=0 txs=4  gas=84000   fees=8.4e-05  elapsed="231.609µs"
+INFO [12-23|08:27:59.391] Submitted transaction                    hash=0x541950f032bbcc82d103fe90e61526350dceee359e93ee60e54fa293274ddd67 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=586 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:28:01.136] Commit new sealing work                  number=1127 sealhash=c84756..f4f3dc uncles=0 txs=5  gas=105,000 fees=0.000105 elapsed="401.464µs"
+INFO [12-23|08:28:02.388] Submitted transaction                    hash=0x994b1b32ad871851d93cb9bc04cedc98330d12e88a7b0c57731c6c61921cac73 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=587 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:28:03.136] Commit new sealing work                  number=1127 sealhash=2c894c..dfde1a uncles=0 txs=6  gas=126,000 fees=0.000126 elapsed="260.626µs"
+INFO [12-23|08:28:05.390] Submitted transaction                    hash=0xf4f02b5893659de8e562597615dd4d3783344f92133e47da2629d4ad558c3c9b from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=588 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:28:07.807] Commit new sealing work                  number=1127 sealhash=b417c5..892876 uncles=0 txs=7  gas=147,000 fees=0.000147 elapsed="484.58µs"
+INFO [12-23|08:28:08.505] Successfully sealed new block            number=1127 sealhash=b417c5..892876 hash=3c7e2e..a4a007 elapsed=697.768ms
+INFO [12-23|08:28:08.505] "🔗 block reached canonical chain"        number=1120 hash=527d1d..a5e42a
+INFO [12-23|08:28:08.505] "🔨 mined potential block"                number=1127 hash=3c7e2e..a4a007
+INFO [12-23|08:28:08.505] Commit new sealing work                  number=1128 sealhash=dd1a11..31715d uncles=0 txs=0  gas=0       fees=0        elapsed="143.302µs"
+INFO [12-23|08:28:08.505] Commit new sealing work                  number=1128 sealhash=dd1a11..31715d uncles=0 txs=0  gas=0       fees=0        elapsed="275.328µs"
+INFO [12-23|08:28:09.060] Submitted transaction                    hash=0xba520838baa493e341f9dbd6556174152d5f545d789aca5f8e29199b8ef4e8bb from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=589 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:28:10.506] Commit new sealing work                  number=1128 sealhash=e100b7..048c29 uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="321.219µs"
+INFO [12-23|08:28:11.391] Submitted transaction                    hash=0xd08f450324dbbd9c92663e7afc3f9c08bcc56af8a6858cdd57521f82580195bb from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=590 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:28:12.485] Imported new chain segment               number=1128 hash=c415a3..326fb0 blocks=1 txs=1  mgas=0.021 elapsed=2.671ms     mgasps=7.860  dirty=9.66KiB
+INFO [12-23|08:28:12.485] Commit new sealing work                  number=1129 sealhash=9b0b0d..87a727 uncles=0 txs=0  gas=0       fees=0        elapsed="125.115µs"
+INFO [12-23|08:28:12.486] Commit new sealing work                  number=1129 sealhash=5c2c64..b36260 uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="301.833µs"
+INFO [12-23|08:28:14.390] Submitted transaction                    hash=0x635a7d64cc86b9ae79fdfd90548bbb56d740cfad208efe58de3cd6407cba1013 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=591 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:28:14.486] Commit new sealing work                  number=1129 sealhash=cb62e5..35e070 uncles=0 txs=2  gas=42000   fees=4.2e-05  elapsed="200.563µs"
+INFO [12-23|08:28:17.391] Submitted transaction                    hash=0xf5a3ed73f09576d2e272d5d4628e5540e345fbe0297cf57dce082974aed9f6f1 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=592 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:28:18.488] Commit new sealing work                  number=1129 sealhash=677041..ef7628 uncles=0 txs=3  gas=63000   fees=6.3e-05  elapsed="206.147µs"
+INFO [12-23|08:28:20.390] Submitted transaction                    hash=0xf8a41a68ddd97eacf084851acc0994cec119a6b68e53c877515484347e9d59fd from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=593 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:28:20.489] Commit new sealing work                  number=1129 sealhash=d6e42f..92eb22 uncles=0 txs=4  gas=84000   fees=8.4e-05  elapsed="300.987µs"
+INFO [12-23|08:28:23.390] Submitted transaction                    hash=0x3bc05bbde0ecb216ca355fdafc65b59d43d6d62b88c366f9b49485d5e83fa6d9 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=594 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:28:23.393] Imported new chain segment               number=1129 hash=e92dee..c88294 blocks=1 txs=4  mgas=0.084 elapsed=3.026ms     mgasps=27.758 dirty=10.67KiB
+INFO [12-23|08:28:23.393] "🔗 block reached canonical chain"        number=1122 hash=a2ce2e..4bf06b
+INFO [12-23|08:28:23.393] Commit new sealing work                  number=1130 sealhash=53d3f5..3bab45 uncles=0 txs=0  gas=0       fees=0        elapsed="142.106µs"
+INFO [12-23|08:28:23.393] Commit new sealing work                  number=1130 sealhash=875282..02761c uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="303.071µs"
+INFO [12-23|08:28:26.390] Submitted transaction                    hash=0x83b8ab815b8a61b13be6b092c4b5ef747ab5c9e69e6df3493f9547c7a9a8c5b2 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=595 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:28:27.394] Commit new sealing work                  number=1130 sealhash=8e81d5..d118a1 uncles=0 txs=2  gas=42000   fees=4.2e-05  elapsed="263.785µs"
+INFO [12-23|08:28:27.469] Successfully sealed new block            number=1130 sealhash=8e81d5..d118a1 hash=0b070a..9cf91a elapsed=75.159ms
+INFO [12-23|08:28:27.469] "🔨 mined potential block"                number=1130 hash=0b070a..9cf91a
+INFO [12-23|08:28:27.469] Commit new sealing work                  number=1131 sealhash=4985c0..b4d033 uncles=0 txs=0  gas=0       fees=0        elapsed="154.757µs"
+INFO [12-23|08:28:27.469] Commit new sealing work                  number=1131 sealhash=4985c0..b4d033 uncles=0 txs=0  gas=0       fees=0        elapsed="272.165µs"
+INFO [12-23|08:28:29.390] Submitted transaction                    hash=0xe8bba1603ef3a493042955d7277cf9b236f07d250b6d03d9b0a6e66af76c2b2e from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=596 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:28:29.470] Commit new sealing work                  number=1131 sealhash=030d54..9afc6f uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="266.192µs"
+INFO [12-23|08:28:32.391] Submitted transaction                    hash=0x6e5233668fd2cf0c8ce080115e404791afe0135332e3e536691cbe8c2ccbb915 from=0xBFdF6A750a519a575458a4232dea08dF1465573D nonce=597 recipient=0x5968fEC6E470A4a9b1692867F833714647d244E7 value=100,000,000,000,000
+INFO [12-23|08:28:32.529] Imported new chain segment               number=1131 hash=73ad0b..fe0c3d blocks=1 txs=1  mgas=0.021 elapsed=2.289ms     mgasps=9.174  dirty=12.70KiB
+INFO [12-23|08:28:32.529] "🔗 block reached canonical chain"        number=1124 hash=58a361..8ac142
+INFO [12-23|08:28:32.529] Commit new sealing work                  number=1132 sealhash=bd4da1..2cd58c uncles=0 txs=0  gas=0       fees=0        elapsed="135.752µs"
+INFO [12-23|08:28:32.529] Commit new sealing work                  number=1132 sealhash=b8f5a3..d3dc13 uncles=0 txs=1  gas=21000   fees=2.1e-05  elapsed="494.221µs"
+INFO [12-23|08:28:40.981] Successfully sealed new block            number=1132 sealhash=b8f5a3..d3dc13 hash=2ae8d3..f7b7ba elapsed=7.782s
+INFO [12-23|08:28:40.981] "🔨 mined potential block"                number=1132 hash=2ae8d3..f7b7ba
+INFO [12-23|08:28:40.981] Commit new sealing work                  number=1133 sealhash=90dd9f..dcd5eb uncles=0 txs=0  gas=0       fees=0        elapsed="148.979µs"
+INFO [12-23|08:28:40.981] Commit new sealing work                  number=1133 sealhash=90dd9f..dcd5eb uncles=0 txs=0  gas=0       fees=0        elapsed="271.976µs"
