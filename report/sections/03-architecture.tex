@@ -67,18 +67,20 @@ The key that signs blocks must stay unlocked on the node, which is the most expo
 \caption{Keys by node. P2P: peer-to-peer identity only. The signer key signs blocks. The account key signs transactions.}
 \label{tab:keys}
 % source: README.md section 4.1
-\begin{tabular}{@{}lccc@{}}
+\begin{tabularx}{\textwidth}{@{}lccX@{}}
 \toprule
  & Node key (P2P) & Signer key (blocks) & Account key (transactions) \\
 \midrule
 University & yes & yes, unlocked on the node & yes, \texttt{ISSUER}, used by scripts only \\
-Ministry & yes & yes, unlocked on the node & yes, \texttt{ADMIN}, kept offline, used rarely \\
+Ministry & yes & yes, unlocked on the node & yes, \texttt{ADMIN}; should be kept offline in production (see below) \\
 Verifier & yes & no & no \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 A leaked signer key can then seal blocks but cannot issue a diploma or change a role. The node keys are committed in the repository, because they only identify a node to its peers and control no funded account and no role (\fpath{network/pow/nodekeys/}, \fpath{network/clique/nodekeys/}). They give stable \texttt{enode} addresses on every machine.
+
+\textbf{Prototype limit.} In this prototype, the Ministry admin key is stored in the \texttt{keys/} folder on the same machine as the nodes, like the other keys (the folder is not committed to the repository). It should be kept offline in production and used only to grant or revoke roles. We list this in the limits (\cref{sec:limits}).
 
 \subsection{RPC filter}
 

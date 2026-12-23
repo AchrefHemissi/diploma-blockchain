@@ -6,6 +6,7 @@
 \begin{itemize}
   \item \textbf{One machine.} All nodes, including both signers, ran on one computer. The assumption of independent signers does not hold in this prototype. In production, each institution would run its own node on its own infrastructure. Network delays, packet loss and clock differences between hosts were not tested.
   \item \textbf{One run per resilience test.} The consensus measurements have 10 runs per network. The resilience tests have one run per test and network, so they show what can happen, not how often or how long.
+  \item \textbf{Keys on the same machine.} In this prototype, all keys, including the Ministry admin key, are stored in \texttt{keys/} on the machine that runs the nodes. The admin key should be kept offline in production. A compromise of this machine would expose every role.
   \item \textbf{Two signers.} Clique with two signers halts when one stops (test e). It protects against one compromised party, not against the collusion of both.
   \item \textbf{No finality in Clique.} Blocks can be reorganized. The split test shows a reorganization on both networks (\cref{tab:tcd}). A verifier must wait for confirmations.
   \item \textbf{Old Geth.} Geth 1.11.6 is needed for PoW and Clique. Newer versions removed both \cite{geth112,geth114}, so this client receives no security updates.
