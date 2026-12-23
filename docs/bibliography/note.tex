@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{csquotes}
+\usepackage[hidelinks]{hyperref}
+\usepackage[style=numeric,sorting=none,backend=biber]{biblatex}
+\addbibresource{../../report/references.bib}
+\addbibresource{extra.bib}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist{itemsep=1pt,topsep=2pt}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Bibliography note: verifying diplomas with a blockchain}\\[3pt]
+INSAT, GL5, Blockchain module, 2026--2027, week 1
+\end{center}
+
+\section{The problem}
+
+A recruiter receives a diploma as a PDF and wants two answers: did the named institution really issue it, and is it unchanged? The file cannot say. The usual route is to ask the institution, which depends on its availability, and which is slow across borders. The systems below try to let anyone check a diploma without calling the issuer. We read them to place our own project, a feasibility study of such a registry.
+
+\section{Blockcerts}
+
+\textbf{How it works.} The issuer groups certificates into a batch and builds a Merkle tree over them. Only the root of the batch goes to the chain, in one transaction per batch. On Bitcoin the root sits in an \texttt{OP\_RETURN} output, on Ethereum in the transaction data \cite{blockcertsfaq,blockcertsverif}. The recipient keeps the certificate itself, which holds a proof linking it to that transaction. To verify, the software recomputes the certificate hash, checks the proof against the root found in the transaction, checks that the signing key belonged to the issuer when the transaction was made, then checks expiry and the issuer's revocation list \cite{blockcertsverif}.
+
+\textbf{What is on chain.} Only a hash of the batch root, so no personal data. Revocation is not on chain: the issuer publishes a list over HTTP \cite{blockcertsverif}.
+
+\textbf{Limits stated by the project.} The standard does not prove who the issuer is: there is no registration, so identity relies on claims that the issuer curates \cite{blockcertsfaq}. A certificate cannot be edited, so a mistake means revoke and reissue. Verifying through third-party block explorers means trusting them, and running a full node costs resources; the documentation suggests several explorers and several confirmations \cite{blockcertsverif}. Its tooling covers two chains, Bitcoin and Ethereum.
+
+\section{EBSI}
+
+\textbf{How it works.} The European Blockchain Services Infrastructure supports a diploma use case in which a student moving between countries receives verifiable credentials (student card, then degrees) from one university, and the next university checks them \cite{ebsidiploma}.
+
+\textbf{Who runs it.} EBSI is operated by an EDIC consortium, Europeum-EDIC, on behalf of participating member states. The network is described as permissioned. Nodes are hosted by independent organizations that Europeum-EDIC endorses, and organizations from countries of the European Blockchain Partnership may apply \cite{ebsiabout,ebsinodes}.
+
+\textbf{Limits.} The pages we read do not say which diploma data goes on the ledger and which stays with the student, so we make no claim on this. They show a pilot environment that is restricted to tests, and a business launch listed as upcoming for 2026 \cite{ebsiabout,ebsinodes}. The diploma use-case page itself looked unfinished (some placeholder text). Joining as a node operator needs endorsement and hosting a node; we read this as heavy for a single university.
+
+\section{Three scientific papers}
+
+\textbf{Turkanovi\'c et al.\ (EduCTX, 2018)} \cite{turkanovic2018}. \emph{Idea:} a global platform for higher-education credits based on ECTS, where tokens represent credits earned and the institutions are the peers of the network. \emph{Chain:} a prototype on the Ark platform; the abstract does not say whether the network is public or permissioned. \emph{We take:} institutions as the nodes of the network, which matches our two institutional nodes. \emph{Limit:} it targets credit transfer, not proof that a diploma is genuine. We read only the abstract and the record; the body of the paper was not readable by our tools, so we do not discuss its design or its own limits.
+
+\textbf{Zhao et al.\ (2024)} \cite{zhao2024}. We read only the abstract, so the description stays short. \emph{Idea:} the contract is deployed on public Ethereum, the data kept on chain is small, and anyone can verify a degree. \emph{Chain:} public Ethereum. \emph{We take:} keeping on-chain data small, as we do by storing only hashes. \emph{Limit:} it relies on an organization that backs the system. Our network is permissioned instead, with two institutions sharing control.
+
+\textbf{W\"ust and Gervais (2018)} \cite{wust2018}. \emph{Idea:} a method to decide whether an application needs a blockchain, and of which kind, by comparing permissionless chains, permissioned chains and a centrally managed database. The questions we retain are whether a trusted third party is available and always online, whether all writers are known, whether they trust each other, and whether public verifiability is needed. \emph{Chain:} general, not tied to one type. \emph{We take:} these questions, to justify a permissioned design and to ask honestly whether a blockchain is needed at all. \emph{Limit:} it is a general method; the paper analyzes other use cases (supply chains, interbank payments, autonomous organizations), not diplomas.
+
+\section{Comparison}
+
+\begin{table}[h]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}p{2.1cm}XXXX@{}}
+\toprule
+ & Network & On chain & Who controls writing & Status in our sources \\
+\midrule
+Blockcerts \cite{blockcertsfaq,blockcertsverif} & Bitcoin, Ethereum & Hash of a batch root & Any issuer, no registration & Open standard \\
+EBSI \cite{ebsiabout,ebsinodes} & Permissioned, nodes endorsed by a consortium & Not stated in pages read & Endorsed organizations & Pilot, launch announced for 2026 \\
+EduCTX \cite{turkanovic2018} & Ark-based, type not stated in abstract & Credit tokens & Institutions as peers & Prototype \\
+Zhao et al.\ \cite{zhao2024} & Public Ethereum & Small data (from abstract) & An organization behind the system & Academic paper \\
+Our project & Private Geth network, 3 nodes, PoW and Clique & Hash or Merkle root (planned) & University and Ministry (2 signers) & Network built; contract and apps planned \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{What this means for our choices}
+
+\begin{itemize}
+  \item \textbf{Store hashes only, batch with a Merkle root.} Blockcerts shows that one transaction can cover a class, and the proof stays with the graduate. Our contract (planned) follows this and adds roles for issuers and revocation inside the registry.
+  \item \textbf{Permissioned network with institutions as nodes.} EBSI and EduCTX run on institutional nodes. We use a small version: University and Ministry as signers, and a read-only Verifier that anyone reaches through a filter.
+  \item \textbf{Be explicit about who stands behind the registry.} Blockcerts leaves issuer identity to claims, and Zhao et al.\ rely on an organization. Our Ministry, as the contract administrator (planned) and second signer, is that party.
+  \item \textbf{Ask whether a blockchain is needed.} The questions of W\"ust and Gervais apply: with one trusted authority a database may be enough. We discuss this in the report, with a centralized option as a baseline.
+  \item \textbf{Stay modest.} All our nodes run on one machine, so we study feasibility, not a deployment.
+\end{itemize}
+
+\printbibliography[title={References}]
+
+\end{document}
