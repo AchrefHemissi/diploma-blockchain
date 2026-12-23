@@ -1,0 +1,40 @@
+\section{State of the art}
+\label{sec:sota}
+
+\subsection{Existing systems}
+
+\paragraph{Blockcerts.} Blockcerts is an open standard for issuing and verifying credentials anchored on a blockchain. According to its FAQ, a batch of certificates is hashed, the Merkle root of the batch is written to the chain in one transaction, and each recipient keeps a credential that contains the Merkle proof linking it to that transaction. The standard started on Bitcoin in 2016 and then extended to Ethereum, and it is meant to work across blockchains \cite{blockcertsfaq}. Our design uses the same principle (hash on chain, proof held by the graduate). It differs in two ways: the registry is a smart contract with roles, so that issuers are authorized and diplomas can be revoked, and the chain is a private network of institutions.
+
+\paragraph{EBSI.} The European Blockchain Services Infrastructure offers a diploma use case. A student who moves abroad receives verifiable credentials (student card, bachelor or master diploma) from the home university, and the receiving university verifies them on EBSI without paper checks \cite{ebsidiploma}. EBSI is the model for the case where several institutions of different countries must trust a common registry. Our Variant A is a small version of that situation: two institutions and one read-only verifier.
+
+\paragraph{Certificate Transparency.} Certificate Transparency (CT) is not a blockchain, but it solves a close problem. It defines public, append-only logs of TLS certificates built on Merkle trees, so that anyone can check that a certificate was logged and that the log did not rewrite its history \cite{rfc6962}. We use CT as the model for our Variant C (a central registry plus a log whose root is published outside the control of the registry operator). It shows that tamper evidence does not by itself require a blockchain.
+
+\subsection{Academic work on blockchain diplomas}
+
+Turkanovi\'c et al.\ propose EduCTX, a platform where higher-education institutions are the peers of a blockchain network and course credits (ECTS) are represented as tokens \cite{turkanovic2018}. Their work shows an institution-operated network, as in our design, but it targets credit transfer rather than diploma verification.
+
+Zhao et al.\ propose an academic degree attestation system whose smart contract runs on Ethereum \cite{zhao2024}. Their system is close to ours in its goal (attest a degree with a contract). We describe it only from its published record and do not compare implementation details.
+
+\todo{add one or two sentences comparing the findings of these two papers with our results once the contract and the gas measurements exist}
+
+\subsection{Is a blockchain needed? The Wüst and Gervais method}
+
+W\"ust and Gervais give a structured way to decide whether a blockchain is an appropriate solution \cite{wust2018}. They distinguish permissionless blockchains (Bitcoin, Ethereum) from permissioned ones and compare both with a centrally managed database. Their decision questions can be summarized in three points, which they discuss in the paper: is a trusted third party available (and is it always online), are all writers known, and is public verifiability required. We apply them to diplomas in \cref{tab:wg}.
+
+\begin{table}[H]
+\centering
+\caption{Wüst and Gervais questions applied to diploma verification.}
+\label{tab:wg}
+\begin{tabularx}{\textwidth}{@{}p{4.2cm}X@{}}
+\toprule
+Question & Answer for diplomas \\
+\midrule
+Is there a trusted third party that is always online? & In one country, often yes: the ministry. Across countries, or if the ministry is offline, not necessarily. \\
+Are all writers known? & Yes. Only accredited universities issue diplomas. This points to a permissioned system. \\
+Do the writers trust each other? & Not fully. Independent institutions would like a record that none of them can rewrite alone. \\
+Is public verifiability required? & Yes for readers: any recruiter must be able to verify. Writing stays restricted. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The answer is mixed. With one trusted authority a central database is enough. A blockchain becomes interesting when several institutions that do not fully trust each other must share one registry that none can change alone. We come back to this in \cref{sec:limits}.

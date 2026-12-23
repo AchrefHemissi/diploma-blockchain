@@ -1,0 +1,46 @@
+\section{Design and implementation}
+\label{sec:design}
+
+\subsection{The two networks}
+
+Both networks run as Docker containers on one machine, one container per node, on a Docker bridge network with static addresses. \Cref{tab:params} gives the parameters.
+
+\begin{table}[H]
+\centering
+\caption{Network parameters.}
+\label{tab:params}
+% source: README.md section 4.2; experiments/conditions.md; network/clique/genesis.json
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+Parameter & PoW & Clique \\
+\midrule
+\texttt{networkid} and \texttt{chainId} & 42 & 43 \\
+Consensus parameters & genesis difficulty \texttt{0x16e360} (1\,500\,000), adjusts on its own; one miner thread per mining node & \texttt{period} 5 s, \texttt{epoch} 30\,000, difficulty \texttt{0x1} in genesis \\
+Signers in \texttt{extradata} & not applicable & University and Ministry \\
+Gas limit & 30 M & 30 M \\
+Forks & up to London & up to London \\
+Peer discovery & \texttt{--nodiscover}, static peers & \texttt{--nodiscover}, static peers \\
+Docker subnet & 172.25.0.0/24 & 172.26.0.0/24 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{PoW difficulty.} The first PoW measurement used the default genesis difficulty \texttt{0x20000} (131\,072). The difficulty kept rising and blocks came about every second, far from equilibrium. We then set the genesis difficulty from the measured hash rate of the machine: 120 blocks in 232.3 s with a total difficulty of 26\,424\,709, about 114\,000 H/s for the two miners together (\fpath{experiments/conditions.md}). With a target of 13 s this gives about 1.48 million, rounded to 1\,500\,000. The campaign in \cref{sec:results} uses this value. Results taken before the change are labelled ``old difficulty'' in the repository and are not used in the averages.
+
+\paragraph{Clique.} Only the University and the Ministry are signers. The signer keys are mounted read-only on the two signer nodes and unlocked at start. Geth refuses to unlock an account while HTTP is enabled unless \texttt{--allow-insecure-unlock} is given. We accept this because the RPC of the signers is bound to \texttt{127.0.0.1}, the signer accounts hold no role, and the filter points only to the Verifier (\cref{sec:architecture}).
+
+\paragraph{Start and check.} Each network has scripts to initialize the data directories (\fpath{init.sh}), start the containers (\fpath{start.sh}), connect peers (\fpath{connect-peers.sh}), check agreement between the nodes (\fpath{snapshot.sh}) and stop them while keeping the chain (\fpath{stop.sh}). On a first start, PoW miners need about 40 s to build their Ethash data set (the DAG) before the first block.
+
+\subsection{RPC filter}
+
+The filter is about one file of Node.js with built-in modules only. It runs in its own container in front of the Verifier on each network (\fpath{127.0.0.1:8080} for PoW and \fpath{127.0.0.1:9080} for Clique). The rules are listed in \cref{sec:architecture}. Two implementation points matter.
+
+First, the filter forwards a rebuilt request, not the received one. Geth's JSON decoder matches keys case-insensitively. A request such as \texttt{\{"method":"eth\_call","Method":"web3\_clientVersion"\}} has an allowed method for the filter, but Geth reads the second key and runs the blocked method. We reproduced this on the live network (\cref{sec:filter-tests}). The filter now builds each upstream item with only \texttt{jsonrpc}, \texttt{id}, \texttt{method} and \texttt{params}.
+
+Second, a refused call is still an HTTP 200 response: the refusal is in the JSON-RPC error. A client must check the error code, not only the HTTP status.
+
+Prototype limits: the port is bound to \texttt{127.0.0.1}. Through Docker Desktop, all host clients reach the filter with the same source address, so the per-IP rate limit acts as one shared limit. There is no TLS and no authentication, and the rate limit is lost when the filter restarts.
+
+\subsection{Smart contract, Merkle tree and applications}
+
+\todo{Write after the contract exists: the \texttt{CertificateRegistry} contract (roles, \texttt{issue}, \texttt{issueBatch}, \texttt{revoke}, \texttt{verify}), the Merkle convention (OpenZeppelin double-hashed leaves, sorted pairs), the issuer application and the verifier application. The design is in the project README, sections 5 to 7. Nothing in this subsection is built yet at the time of writing.}

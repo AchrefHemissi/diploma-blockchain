@@ -1,0 +1,35 @@
+\section{Technical choices}
+\label{sec:choices}
+
+\subsection{Proof of Work and Clique}
+
+We built the same three-node network with two consensus protocols and measured both.
+
+\paragraph{Proof of Work (Ethash).} Miners search for a value that makes the block hash small enough. The difficulty adjusts to keep the block time near a target. Miners keep working whether or not there is anything to record.
+
+\paragraph{Clique (Proof of Authority).} A fixed list of signers produces blocks in turn, one block every \texttt{period} seconds. A signer may sign at most one block out of every $\lfloor N/2\rfloor+1$ consecutive blocks \cite{eip225}. Security comes from trusting the signers, not from computation.
+
+\paragraph{Why compare them.} The two are the consensus options that a private Geth network supports. Our argument for the final choice is not speed. A diploma registry is written to rarely, one class at a time, and a verification is a read. So the main criterion is what the network costs while it is idle. Block time is a secondary criterion, because waiting a few seconds longer for a confirmation (\cref{sec:results}) matters little when a diploma is issued once and verified later. The measurements are in \cref{sec:results}.
+
+\subsection{Two signers}
+
+Clique runs with two signers: the University and the Ministry. This gives an independent witness (\cref{sec:architecture}), but with $N=2$ the rule above means that the two must alternate. If one stops, the other signs one more block and production halts. Reads keep working. We chose this on purpose and tested it (\cref{sec:results}). A larger consortium would use more signers. With $N=3$, one signer may be down and the chain continues.
+
+\subsection{A read-only Verifier}
+
+The Verifier exists so that anyone can query and verify. It holds no key, signs nothing and has no published port. Its job is to hold a full copy of the chain and to check every block. This is why reads still work when production is halted: the Verifier, the University and the Ministry each keep the whole chain.
+
+\subsection{Geth 1.11.6}
+
+We use Geth 1.11.6 (Docker image \texttt{ethereum/client-go:v1.11.6}). It is the last line that supports both protocols: Geth 1.12 dropped proof of work \cite{geth112} and Geth 1.14 removed Clique mining \cite{geth114}. The consequence is an old client that no longer receives security updates. We accept this for a study network and list it as a limit (\cref{sec:limits}).
+
+The Solidity compiler is set to the \texttt{paris} EVM version, because the genesis files enable forks only up to London and the \texttt{PUSH0} instruction (Shanghai) is not available.
+
+\subsection{Other choices}
+
+\begin{itemize}
+  \item Both networks use a different \texttt{chainId} (42 for PoW, 43 for Clique), so they can never mix.
+  \item Peers are fixed: \texttt{--nodiscover} and static peers in \fpath{config.toml}. Geth 1.11 ignores \fpath{static-nodes.json}, so \fpath{config.toml} is what reconnects peers after a restart.
+  \item Static Docker IP addresses keep the \texttt{enode} URLs stable.
+  \item The tooling is JavaScript (Node.js, ethers v6, Hardhat), so that one language covers scripts, tests and the browser verifier, where SHA-256 runs locally and the PDF is never uploaded.
+\end{itemize}

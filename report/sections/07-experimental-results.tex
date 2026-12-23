@@ -1,0 +1,264 @@
+\section{Experimental results}
+\label{sec:results}
+
+\subsection{Conditions}
+
+All measurements ran on one machine (\cref{tab:conditions}). One network ran at a time, the other was stopped. No transactions were sent except the ten test transfers of each run. Other programs (editor, browser) ran on the machine, so the numbers include some background noise.
+
+\begin{table}[H]
+\centering
+\caption{Measurement conditions.}
+\label{tab:conditions}
+% source: experiments/conditions.md
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Item & Value \\
+\midrule
+CPU & Intel Core i5-12400F, 6 cores, 12 threads \\
+Memory & 12 GB visible to WSL2 \\
+System & Windows host, WSL2 Ubuntu 24.04.3, Docker Desktop (engine 29.1.3) \\
+Geth & 1.11.6 (\texttt{ethereum/client-go:v1.11.6}) \\
+Node.js and ethers & Node 24.11.1, ethers v6 \\
+PoW & genesis difficulty \texttt{0x16e360}, one miner thread per mining node \\
+Clique & \texttt{period} 5 s, 2 signers \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Consensus comparison}
+
+\paragraph{Protocol.} Each network ran ten times (runs 1 to 10, \fpath{experiments/consensus/campaign.sh}). A run waits for \fpath{snapshot.sh} to report agreement, waits 180 s, then measures: CPU of the three containers for 120 s with \texttt{docker stats} (100\,\% is one full core of the machine), the confirmation delay of 10 transfers (time from sending to the receipt, polled every 100 ms), and the block time from the timestamps of consecutive blocks. The tables report the mean and the sample standard deviation across the ten run means (\fpath{experiments/consensus/summarize.js}). Run 0 (trial) and the ``old difficulty'' results are excluded.
+
+\paragraph{Results.} \Cref{tab:consensus} gives the values.
+
+\begin{table}[H]
+\centering
+\caption{PoW against Clique, mean $\pm$ standard deviation across the 10 run means.}
+\label{tab:consensus}
+% source: experiments/consensus/results/summary.md and summary.json
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Metric & PoW & Clique \\
+\midrule
+CPU University (\% of one core) & $99.0 \pm 0.8$ & $0.3 \pm 0.0$ \\
+CPU Ministry (\% of one core) & $98.8 \pm 0.9$ & $0.3 \pm 0.0$ \\
+CPU Verifier (\% of one core) & $0.14 \pm 0.04$ & $0.29 \pm 0.04$ \\
+Block time, timestamp gaps (s) & $9.11 \pm 1.61$ & $5.00 \pm 0.00$ \\
+Block time, wall clock (s) & $11.94 \pm 4.92$ & $5.17 \pm 0.07$ \\
+Confirmation delay (s) & $9.44 \pm 1.45$ & $3.54 \pm 0.36$ \\
+Runs used & 10 & 10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+% source: experiments/consensus/charts/cpu-idle.svg (converted to PDF)
+\includegraphics[width=0.6\textwidth]{cpu-idle.pdf}
+\caption{CPU per node with no transactions. Bars: mean of the 10 run means. Error bars: standard deviation. Dots: individual runs.}
+\label{fig:cpu}
+\end{figure}
+
+\paragraph{Interpretation.}
+\begin{itemize}
+  \item \textbf{Idle cost is the main result.} Each PoW miner used about one full core (99.0\,\% and 98.8\,\%) for the whole run, although nobody issued a diploma. The Clique signers used 0.3\,\%, about 300 times less (\cref{fig:cpu}). A diploma registry is written to rarely, so the chain would be idle most of the time. This is the cost that counts for this use.
+  \item \textbf{Block time matters less.} Clique blocks came every 5.00 s in all 10 runs, which is the \texttt{period} (standard deviation 0.00). PoW blocks averaged 9.11 s with a 1.61 s spread across runs (7.1 s to 13.0 s), as expected for a random process whose difficulty was set to aim at 13 s (\cref{fig:blocktime}). Confirmation took 9.44 s on PoW and 3.54 s on Clique (\cref{fig:confirmation}). Diplomas are issued once and verified later, so this gap has little practical weight.
+  \item \textbf{What the measurement does not show.} It says nothing about security. Our PoW network has two miners and a small difficulty. It would not resist an attacker, and a real PoW network would cost far more than one core per node. Clique is cheap because it trusts its two signers.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+% source: experiments/consensus/charts/block-time.svg (converted to PDF)
+\includegraphics[width=0.6\textwidth]{block-time.pdf}
+\caption{Block time from timestamp gaps: PoW $9.11 \pm 1.61$ s, Clique $5.00 \pm 0.00$ s (10 runs).}
+\label{fig:blocktime}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+% source: experiments/consensus/charts/confirmation.svg (converted to PDF)
+\includegraphics[width=0.6\textwidth]{confirmation.pdf}
+\caption{Confirmation delay, send to receipt: PoW $9.44 \pm 1.45$ s, Clique $3.54 \pm 0.36$ s (10 runs).}
+\label{fig:confirmation}
+\end{figure}
+
+\paragraph{Limits of these numbers.}
+\begin{itemize}
+  \item One machine, empty blocks, a machine that was not isolated.
+  \item The wall-clock block time is a coarse estimate. A 2-minute window holds about 15 PoW blocks or 23 Clique blocks, so one block more or less moves it by about 7\,\% or 4\,\%. In PoW run 6, the window held only 5 blocks (23.84 s per block) while the timestamp gaps averaged 9.77 s. This single window explains most of the 4.92 s spread. The timestamp gaps are the better block-time figure. (\fpath{experiments/consensus/README.md})
+  \item The timers of this WSL2 setup run about 3\,\% faster than real time (\fpath{experiments/conditions.md}). A nominal 120 s window lasts about 116 s. The CPU percentages are not affected. Block times in seconds use the real-time clock.
+  \item PoW run 5 was repeated: in the first attempt the real-time clock jumped forward by about 6 minutes and caused a false timeout. The first attempt is kept in \fpath{experiments/consensus/excluded/} and is not in the averages.
+  \item PoW CPU rose slightly over the campaign (University 97.8\,\% in run 1, about 99.7\,\% in runs 8 to 10). We observed it and did not investigate it.
+\end{itemize}
+
+\subsection{Resilience tests}
+\label{sec:resilience}
+
+\paragraph{Common protocol.} Each test ran \emph{once} on PoW and \emph{once} on Clique, one network at a time (\fpath{experiments/resilience/}). Before and after each test, \fpath{snapshot.sh} must report agreement on the three nodes. Per node, a state line is recorded before, during and after the fault: block number, hash, peers, syncing state and transaction pool. \fpath{traffic.js} sends one transfer every 3 s during tests a, b and e. Node logs are saved, and the lines ``Chain reorg detected'' are extracted. Scripts: \fpath{t1-verifier-stop.sh}, \fpath{t2-verifier-disconnect.sh}, \fpath{t3-split-reconnect.sh}, \fpath{t4-ministry-stop.sh}. Run: \fpath{experiments/resilience/run-tests.sh <pow|clique>}.
+
+\paragraph{Limit of all tests.} One run per test and network. The numbers show what happened in that run, not how much it varies. For PoW, block production is random and one run says little about a typical block time.
+
+\paragraph{Repeated runs.} The first PoW runs of tests a and b lasted about 297 s instead of 120 s, and the first PoW run of test e hung. The cause was a bare \texttt{wait} in the helper \texttt{state()} of \fpath{lib.sh}, which also waited for the background traffic script. After the fix, the three tests were repeated. The first attempts are kept in folders ending in \fpath{-INVALID} with a \fpath{REASON.txt} and are not used here. Tests c and d were not affected.
+
+\subsubsection{Test a: stop the Verifier}
+
+\paragraph{Protocol and commands.} Stop the Verifier for 2 minutes with traffic running, restart it, time the catch-up until it is within one block of the University with the same hash.
+\begin{verbatim}
+docker stop  <net>-verifier        # wait 120 s
+docker start <net>-verifier
+\end{verbatim}
+
+\begin{table}[H]
+\centering
+\caption{Test a. One run per network.}
+\label{tab:ta}
+% source: experiments/resilience/results/{pow,clique}-verifier-stop/ and README.md
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+ & PoW & Clique \\
+\midrule
+Outage & 122.5 s & 120 s \\
+University and Ministry & kept going, 1 peer each & kept going, 1 peer each \\
+Catch-up after restart & 3.3 s & 11.4 s \\
+Transfers sent / confirmed & 80 / 80 & 80 / 80 \\
+\texttt{snapshot.sh} after & OK & OK \\
+``Chain reorg detected'' lines & 0 & 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Interpretation.} The Verifier returned with its two peers (static peers in \fpath{config.toml}), synced alone and agreed with the others. Nothing was lost. A verifier that goes offline needs no manual action.
+
+\paragraph{Limits.} One run. The catch-up covers only a 2-minute gap.
+
+\subsubsection{Test b: disconnect the Verifier from the network}
+
+\paragraph{Protocol and commands.} The container keeps running but loses its network for 2 minutes. It is reconnected with the same IP and the aliases that the RPC filter uses to find it.
+\begin{verbatim}
+docker network disconnect <net>-net <net>-verifier        # wait 120 s
+docker network connect --ip <ip> --alias verifier \
+    --alias <net>-verifier <net>-net <net>-verifier
+\end{verbatim}
+
+\begin{table}[H]
+\centering
+\caption{Test b. One run per network.}
+\label{tab:tb}
+% source: experiments/resilience/results/{pow,clique}-verifier-disconnect/times.txt and README.md
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+ & PoW & Clique \\
+\midrule
+Outage & 120.6 s & 120 s \\
+Verifier while disconnected & running, 0 peers, head frozen (1139 while the University went from 1148 to 1154) & 0 peers, head frozen \\
+Peers back to 2, after the reconnect & 16.0 s & 10.9 s \\
+Head equal to the University's, after that & 0.4 s more & 0.6 s more \\
+Transfers sent / confirmed & 80 / 80 & 80 / 80 \\
+Read through the filter after reconnect & answered & answered \\
+``Chain reorg detected'' lines & 1 on the Ministry (depth 1, block 1144, during the disconnect, between the two connected nodes) & 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Interpretation.} The Verifier took about 16.4 s (PoW) and 11.5 s (Clique) from the reconnect to full agreement (peers back plus catch-up). The filter worked again without a restart because the reconnect used the alias \texttt{verifier}. The single PoW reorg happened between the two nodes that stayed connected and does not involve the Verifier. We did not investigate its cause. Two miners finding a block at almost the same time is a usual reason for a one-block reorg in PoW.
+
+\paragraph{Limits.} One run. A \texttt{docker network connect} without the aliases was not tried.
+
+\subsubsection{Tests c and d: split the network and reconnect}
+
+\paragraph{Protocol and commands.} The University is cut from the network for 5 minutes. The Ministry and the Verifier stay together. Four transactions were signed offline before the split: one sent only to the University (\texttt{uniOnly}), one only to the Ministry (\texttt{minOnly}), and two with the same sender and the same nonce, one to each side (\texttt{conflictA} to the University, \texttt{conflictB} to the Ministry). After 5 minutes the University is reconnected. \Cref{fig:split} shows the setup.
+\begin{verbatim}
+docker network disconnect <net>-net <net>-university      # wait 300 s
+docker network connect --ip <ip> --alias university \
+    --alias <net>-university <net>-net <net>-university
+\end{verbatim}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  n/.style={draw,rounded corners=3pt,minimum width=2.6cm,minimum height=1cm,align=center,thick},
+  lbl/.style={font=\scriptsize,align=center}
+]
+\node[n,fill=blue!8] (u) at (0,0) {University\\\scriptsize \texttt{uniOnly}, \texttt{conflictA}};
+\node[n,fill=blue!8] (m) at (7,0.9) {Ministry\\\scriptsize \texttt{minOnly}, \texttt{conflictB}};
+\node[n,fill=green!10] (v) at (7,-0.9) {Verifier};
+\draw[<->,thick] (m) -- (v);
+\draw[<->,thick,red,dashed] (u) -- node[above,lbl,text=red]{cut for 5 min} node[below,lbl,text=red]{then reconnected} (3.5,0);
+\draw[red,thick,dashed] (3.5,-1.9) -- (3.5,1.9);
+\node[lbl] at (0,-1.5) {side 1: alone, 0 peers};
+\node[lbl] at (7,-2.2) {side 2: 1 peer each};
+\end{tikzpicture}
+\caption{Network split of tests c and d. The red line is the cut: the University is isolated from the Ministry and the Verifier.}
+\label{fig:split}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Tests c and d. One run per network.}
+\label{tab:tcd}
+% source: experiments/resilience/results/{pow,clique}-split-reconnect/analysis.json, times.txt, README.md
+\begin{tabularx}{\textwidth}{@{}p{4.3cm}XX@{}}
+\toprule
+ & PoW & Clique \\
+\midrule
+Fork point & block 1018 & block 1760 \\
+Blocks produced, University side & 17 & 2 (1761, 1762) \\
+Blocks produced, Ministry + Verifier side & 9 recorded; the reorg line says 11 dropped & 1 (1761, identical on both sides) \\
+Time to the same head on the 3 nodes after the reconnect & 29.1 s & 5.1 s \\
+Winning branch & University's (17 blocks against 9 to 11) & University's (one more block) \\
+Blocks dropped & Ministry side: all blocks after 1018 & none of those recorded \\
+``Chain reorg detected'' lines & Ministry 1, Verifier 1, University 0 & Verifier 2 (\texttt{drop=1 add=1}, then \texttt{drop=1 add=2}), others 0 \\
+\texttt{uniOnly} & mined, block 1021 & mined, block 1764 \\
+\texttt{minOnly} & mined on its side in 1019, dropped by the reorg, mined again in 1038 & mined, block 1764 \\
+\texttt{conflictA} & mined, block 1021, stays & mined, block 1764, stays \\
+\texttt{conflictB} & absent from the final chain, known to no node & absent from the final chain, known to no node \\
+\texttt{snapshot.sh} after & OK, head 1040 & OK, head 1767 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Interpretation.}
+\begin{itemize}
+  \item On PoW the split created two chains. The longer one won and the shorter side's blocks were discarded. Transactions on the discarded side survive if they do not conflict with the winning chain (\texttt{minOnly} was mined again). The conflicting transaction \texttt{conflictB} was lost: its nonce was already used on the winning chain.
+  \item On Clique, with two signers and the rule of one block out of two, each isolated side could produce almost nothing (2 blocks and 1 block against 17 and 9 on PoW). The split mostly looked like a halt on both sides, and the nodes agreed 5.1 s after the reconnect. The pending transactions waited and were mined after the reconnect.
+  \item For diplomas, the lesson is that a transaction seen on a minority side is not final. A verifier must wait for confirmations before it trusts a recent issuance. This matters most on Clique, which has no finality.
+\end{itemize}
+
+\paragraph{Limits.} One run per network. The split was a clean cut, not a partial or flapping one. Both sides held a node with mining or signing power. A split that separates the two signers on Clique is the case tested here, and a split in a larger set of signers was not tested. The transactions were few and sent by us.
+
+\subsubsection{Test e: stop the Ministry}
+
+\paragraph{Protocol and commands.} Reads (\texttt{eth\_blockNumber} and \texttt{eth\_call}) are sent through the RPC filter every 4 s, and the University head is read over its local socket in parallel. A 60 s baseline, then the Ministry is stopped for 2 minutes, then restarted.
+\begin{verbatim}
+docker stop  <net>-ministry        # wait 120 s
+docker start <net>-ministry
+\end{verbatim}
+
+\begin{table}[H]
+\centering
+\caption{Test e. One run per network.}
+\label{tab:te}
+% source: experiments/resilience/results/{pow,clique}-ministry-stop/summary.txt and README.md
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+ & PoW & Clique \\
+\midrule
+Blocks before the stop (59 s window) & 1 & 12 (4.9 s per block) \\
+Blocks during the stop (114 s) & 9 (12.6 s per block) & \textbf{0} (head stayed at 1780) \\
+Blocks after the restart & 10 in 130 s (13.0 s per block) & 22 in 118 s (5.4 s per block) \\
+Reads through the filter during the stop & 28 / 28 ok & 28 / 28 ok \\
+Transfers sent / confirmed & 100 / 100 & 100 / 100 (41 waited in the pool at the end of the stop) \\
+\texttt{snapshot.sh} after & OK & OK \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Interpretation.} On Clique, block production stopped when the Ministry stopped and restarted when it came back. The University log of this run contains 91 lines ``Block sealing failed ... signed recently, must wait for others'' (\fpath{clique-ministry-stop/log-university.txt}), which is the Clique rule for $N=2$ at work. Reads kept working all the time on both networks. On PoW the University kept mining alone. The baseline window holds a single block, so no before-and-after speed comparison is possible from this run.
+
+For diplomas, this means that a stopped signer blocks \emph{issuance and revocation} on Clique, but not \emph{verification}. The consequence of the design choice is a planned one: availability of writes is traded for a fixed block time and no idle CPU use.
+
+\paragraph{Limits.} One run. We did not test a Ministry that stays down for hours, and we did not test restarting from a different machine.
+
+\subsection{Gas cost}
+
+\todo{Gas measurements: gasUsed for 1 diploma, for 10, 50 and 100 diplomas issued one by one, and for 10, 50 and 100 as one Merkle batch (README section 10.2), with a table and a chart. The directory \fpath{experiments/gas/} is empty at the time of writing.}

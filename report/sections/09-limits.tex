@@ -1,0 +1,57 @@
+\section{Limits}
+\label{sec:limits}
+
+\subsection{Limits of the experiments}
+
+\begin{itemize}
+  \item \textbf{One machine.} All nodes, including both signers, ran on one computer. The assumption of independent signers does not hold in this prototype. In production, each institution would run its own node on its own infrastructure. Network delays, packet loss and clock differences between hosts were not tested.
+  \item \textbf{One run per resilience test.} The consensus measurements have 10 runs per network. The resilience tests have one run per test and network, so they show what can happen, not how often or how long.
+  \item \textbf{Two signers.} Clique with two signers halts when one stops (test e). It protects against one compromised party, not against the collusion of both.
+  \item \textbf{No finality in Clique.} Blocks can be reorganized. The split test shows a reorganization on both networks (\cref{tab:tcd}). A verifier must wait for confirmations.
+  \item \textbf{Old Geth.} Geth 1.11.6 is needed for PoW and Clique. Newer versions removed both \cite{geth112,geth114}, so this client receives no security updates.
+  \item \textbf{PoW on a tiny network.} The PoW result describes cost and behavior at low difficulty with two miners. It is not a security result.
+  \item \textbf{Single-host timers.} The WSL2 timers ran about 3\,\% fast, and the real-time clock jumped once during the campaign (\cref{sec:results}).
+  \item \textbf{Missing parts.} The contract, the Merkle tooling, the applications, the contract tests and the gas measurements are not in this version of the report (\cref{sec:design,sec:functional,sec:results}).
+\end{itemize}
+
+\subsection{Limits of the approach}
+
+\begin{itemize}
+  \item \textbf{The hash checks the file, not its content.} A re-saved, re-exported or scanned genuine PDF has another hash and fails.
+  \item \textbf{A valid hash does not prove identity.} Anyone who holds a genuine PDF can present it.
+  \item \textbf{Operational cost.} Every institution must run a node, manage keys and learn new tools.
+\end{itemize}
+
+\subsection{Is a blockchain needed at all?}
+
+\Cref{tab:variants} compares our three variants. Variant C is the traditional option: a ministry-run registry, signed PDFs and a transparency log in the style of Certificate Transparency \cite{rfc6962}. We did not build B or C for this report, so the table is a design comparison, not a measurement.
+
+\begin{table}[H]
+\centering
+\caption{Comparison of the three variants (design comparison, from the project README, section 14).}
+\label{tab:variants}
+% source: README.md section 14
+\begin{tabularx}{\textwidth}{@{}p{3.6cm}XXX@{}}
+\toprule
+ & A. Private blockchain & B. Public network & C. Traditional \\
+\midrule
+Who controls the data & University and Ministry & Nobody & Ministry \\
+Ministry alone can rewrite history & No & No & Yes \\
+University and Ministry together can rewrite & Yes & No & Yes \\
+Verification if the Ministry is offline & Works & Works & Stops \\
+Cost and complexity & High & Medium (fees) & Low \\
+Maintenance & Old Geth & Maintained & Mature \\
+Best when & A consortium of independent institutions & No trusted authority, or international & One trusted authority \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The answer depends on who trusts whom. We follow the questions of W\"ust and Gervais \cite{wust2018} (\cref{tab:wg}):
+
+\begin{itemize}
+  \item If one authority is trusted by every reader and is always online, a central database with signed PDFs gives comparable guarantees at a lower cost. Our own measurements support the cost side: even the cheaper Clique network needs three always-on nodes and two key holders, which a database does not.
+  \item The blockchain adds one property: no single party can rewrite the registry or take it offline for verification. In our tests, verification kept working while the Ministry was stopped (test e). This property matters when no single party is trusted, for example between institutions of several countries, which is the case that EBSI targets \cite{ebsidiploma}.
+  \item With two signers on one machine, the property is weak: both parties together can rewrite history, and a stopped signer halts issuance. A real benefit needs more independent signers or a public anchor (Variant B).
+\end{itemize}
+
+For a single university in a single country, we think a blockchain is not needed. Its value in this project is as a way to study the trade-offs, and as a model for a multi-institution setting.

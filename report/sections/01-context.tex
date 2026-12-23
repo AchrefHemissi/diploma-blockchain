@@ -1,0 +1,30 @@
+\section{Context and problem}
+\label{sec:context}
+
+\subsection{The problem}
+
+A diploma is a document that a third party must be able to trust. A recruiter or a foreign university receives a PDF and has two questions. Was this document really issued by the university? Was it changed after it was issued? A PDF alone answers neither. Anyone can edit one, and a forged copy looks like the original.
+
+Today the usual answer is to contact the university or to use a central service. This works, but it depends on one party being online, willing to answer and honest. The check is also slow when the university is in another country.
+
+\subsection{The idea}
+
+A hash function maps a file to a short fixed-size value. If one bit of the file changes, the hash changes. We publish only the SHA-256 hash of each diploma on a shared registry. A recruiter hashes the PDF they received and looks for that hash in the registry. If the hash is there, the file is the one the university issued. If it is not, the file is unknown or was modified.
+
+For a whole class, the university can publish a single value: the Merkle root of the tree built over all hashes of the class. Each graduate then receives a short proof that links their hash to that root.
+
+Two design rules follow from this idea:
+\begin{itemize}
+  \item The PDF and the personal data (name, student number) never go on the registry. Only hashes do.
+  \item Verification is a read. It needs no account, no transaction and no fee.
+\end{itemize}
+
+\subsection{Scope of the project}
+
+This project studies whether this can be built and what it costs. It is a feasibility study, not a product. We built the part of the system that carries the registry: a three-node private blockchain, in two versions that differ only by their consensus protocol (Proof of Work and Clique Proof of Authority), and a read-only access point for verifiers. We measured the two versions and tested how they behave when a node stops or the network is split.
+
+The project was planned with three variants. Variant A is the private consortium blockchain described in this report. Variant B is the same contract on a public Ethereum test network. Variant C is a traditional centralized system, discussed in the report only. This report covers Variant A in detail and discusses B and C when we compare the options (\cref{sec:limits}).
+
+\subsection{Organization of the report}
+
+\Cref{sec:sota} reviews existing systems and the question of whether a blockchain is needed. \Cref{sec:architecture,sec:choices,sec:design} present the architecture, the technical choices and the implementation. \Cref{sec:functional,sec:results} give the functional tests and the experimental results. \Cref{sec:stride} analyses the security with the STRIDE method. \Cref{sec:limits,sec:conclusion} list the limits and the perspectives. Parts that are not written yet are marked with a yellow TODO box.
