@@ -10,10 +10,5 @@
     "university": "http://127.0.0.1:9042",
     "ministry": "http://127.0.0.1:9043",
     "verifierFilter": "http://127.0.0.1:9080"
-  },
-  "testnet": {
-    "chainId": null,
-    "rpcFromEnv": "TESTNET_RPC_URL",
-    "verifierFilter": "http://127.0.0.1:7080"
   }
 }

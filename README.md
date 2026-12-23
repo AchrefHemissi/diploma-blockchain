@@ -5,13 +5,13 @@
 
 This project studies the **feasibility** of verifying digital diplomas with a blockchain. Only the **SHA-256 hash** of each diploma PDF is published, either one by one or as the **Merkle root** of a whole class. A recruiter hashes the PDF they received and checks it against the registry, without an account, a transaction or gas.
 
-We build and compare **two blockchain variants** and discuss a third, non-blockchain option in the report:
+We build **one variant**, a private blockchain, with two consensus protocols (PoW and Clique). Two other options, a public network and a non-blockchain system, are discussed in the report:
 
 | | Variant | Status |
 |---|---|---|
-| **A** | **Private consortium blockchain**: 3 Geth nodes, PoW and PoA (Clique). Main design of the project: typed nodes, consensus comparison, RPC filter. | **Built** (core) |
-| **B** | **Public network**: the same contract on a public Ethereum testnet, with issuers authorized by their keys | **Built** (extension) |
-| **C** | **Traditional centralized system**: Ministry database + signed PDFs + transparency log | **Report only** |
+| **A** | **Private consortium blockchain**: 3 Geth nodes, PoW and PoA (Clique). Main design of the project: typed nodes, consensus comparison, RPC filter. | **Networks built**; contract and apps planned |
+| **B** | **Public network**: the same contract on a public Ethereum network, with issuers authorized by their keys | **Discussed in the report only** |
+| **C** | **Traditional centralized system**: Ministry database + signed PDFs + transparency log | **Discussed in the report only** |
 
 > ⚠️ This README is both our **plan** and our **reproduction guide**. Commands marked *(planned)* are completed as the corresponding scripts are committed. Every deliverable must be reproducible from this file.
 
@@ -22,12 +22,12 @@ We build and compare **two blockchain variants** and discuss a third, non-blockc
 1. [How it works](#1-how-it-works)
 2. [Repository structure](#2-repository-structure)
 3. [Prerequisites and versions](#3-prerequisites-and-versions)
-4. [Variant A: private blockchain](#4-variant-a--private-blockchain)
-5. [Smart contract: CertificateRegistry](#5-smart-contract--certificateregistry)
+4. [Variant A: private blockchain](#4-variant-a-private-blockchain)
+5. [Smart contract: CertificateRegistry](#5-smart-contract-certificateregistry)
 6. [Merkle tree convention](#6-merkle-tree-convention)
-7. [Applications: issuance and verification](#7-applications--issuance-and-verification)
-8. [Variant B: public network (Ethereum testnet)](#8-variant-b--public-network)
-9. [Variant C: traditional system (report only)](#9-variant-c--traditional-system-report-only)
+7. [Applications: issuance and verification](#7-applications-issuance-and-verification)
+8. [Variant B: public network (report only)](#8-variant-b-public-network-report-only)
+9. [Variant C: traditional system (report only)](#9-variant-c-traditional-system-report-only)
 10. [Experiments](#10-experiments)
 11. [Security analysis (STRIDE)](#11-security-analysis-stride)
 12. [Validation scenarios](#12-validation-scenarios)
@@ -81,7 +81,7 @@ diploma.pdf ──SHA-256──► hash                   received.pdf ──SHA
 │   └── CertificateRegistry.sol
 ├── test/                       # Hardhat tests (8 required cases + extras)
 ├── scripts/
-│   ├── deploy.js               # deploys on pow / clique / testnet (Variant B)
+│   ├── deploy.js               # deploys on pow / clique
 │   ├── issue.js                # single issuance
 │   ├── issue-batch.js          # Merkle root issuance
 │   ├── revoke.js
@@ -105,7 +105,7 @@ diploma.pdf ──SHA-256──► hash                   received.pdf ──SHA
 │   └── screenshots/            # admin.peers, eth.blockNumber, hashes…
 ├── hardhat.config.js
 ├── package.json
-└── .env.example                # RPC URLs, key file paths — NEVER commit .env
+└── .env.example                # key folder and account names — NEVER commit .env
 ```
 
 ---
@@ -142,14 +142,14 @@ solidity: {
 git clone <repo-url> && cd diploma-blockchain
 npm install
 npm run accounts:create     # needs Docker; creates keys/ (gitignored) and fills config/accounts.json
-cp .env.example .env        # optional; only needed for the testnet
+cp .env.example .env        # optional; only to change the key folder or account names
 npm run compile
 npm test
 ```
 
 `scripts/create-accounts.sh` creates 5 accounts (`university-signer`, `ministry-signer`, `university-issuer`, `ministry-admin`, `outsider`) with the Geth 1.11.6 image. Each gets a random password in `keys/<name>/password.txt`. It refuses to overwrite existing accounts unless run with `--force`. **Never commit `keys/` or `.env`.** Compile, tests and the `hardhat`/`localhost` networks work without any keys.
 
-**Sharing keys (one person creates, the other receives).** Only the machine that ran `accounts:create` has `keys/`. Send the folder to your teammate as an encrypted zip or through a password manager, **never through Git**. The teammate must **not** run the script (it would create different accounts that no longer match `config/accounts.json`). Scripts should pick accounts by name with `getWallet("ministry-admin", provider)` from `config/load-keys.js`, not by position. On `pow`/`clique`/`testnet`, `getSigners()` order is admin, issuer, outsider (admin, issuer on testnet); if any key is missing the list is empty. `--network testnet` stops with an error if `TESTNET_RPC_URL` is unset.
+**Sharing keys (one person creates, the other receives).** Only the machine that ran `accounts:create` has `keys/`. Send the folder to your teammate as an encrypted zip or through a password manager, **never through Git**. The teammate must **not** run the script (it would create different accounts that no longer match `config/accounts.json`). Scripts should pick accounts by name with `getWallet("ministry-admin", provider)` from `config/load-keys.js`, not by position. On `pow`/`clique`, `getSigners()` order is admin, issuer, outsider; if any key is missing the list is empty.
 
 Shared interfaces fixed on Day 0: `contracts/ICertificateRegistry.sol`, `samples/proofs/example.json`, `deployments/example.json`, `config/networks.json`, `config/accounts.json`. `scripts/make-example-proof.js` regenerates the example proof.
 
@@ -399,38 +399,22 @@ Static HTML + ethers.js, talking **only** to the RPC filter of the Verifier node
 
 ---
 
-## 8. Variant B: public network
+## 8. Variant B: public network (report only)
 
-> Scope note: Variant B is an **extension** of the private-network design. It runs on a **public testnet** (test ETH only, no real money, no mainnet deployment) and is built **after** Variant A.
+> **Not built.** Public deployment is out of the assignment's scope (section 5, "Déploiement public"). Like Variant C, it is a **design discussion** used for comparison in the report and as a future perspective.
 
-### 8.1 Idea
+**Idea:** the same contract on a public Ethereum network instead of our own nodes.
 
-- **Nobody runs the network:** it's maintained by the public Ethereum validator set (PoS).
-- **Anyone can submit, but only known keys count:** diplomas are accepted only if they come from a key on the **trusted issuers list**.
+- **No member of the consortium runs the network:** it is maintained by the public Ethereum validator set (PoS).
+- **Anyone can submit, but only known keys count:** diplomas would be accepted only from a key on a published **trusted issuers list**.
 - **Anyone can verify** from any public node.
 
-### 8.2 Design
-
-| Element | Choice |
+| Element | Design |
 |---|---|
-| Network | Public Ethereum **testnet** (e.g. Sepolia; check that it is still the recommended application testnet) |
-| Contract | Same `CertificateRegistry` (same tests, same Merkle convention) |
-| Issuer authorization | `ISSUER_ROLE`, plus a published **trusted issuers list** (`issuers.json`: address → institution name) used by the verifier |
-| Optional extension | **Signed issuance (EIP-712):** the university signs the hash off-chain, anyone relays it, and the contract checks the signature with `ECDSA.recover` |
-| Confirmation | A diploma counts as issued only once its block is **finalized** (`provider.getBlock("finalized")`) |
+| Contract | Same `CertificateRegistry`, same Merkle convention |
+| Issuer authorization | `ISSUER_ROLE`, plus the trusted issuers list (address → institution name) used by the verifier |
+| Confirmation | A diploma would count as issued only once its block is **finalized** |
 | Batches | Strongly preferred, since every transaction costs fees |
-
-### 8.3 Run it *(planned)*
-
-```bash
-cp .env.example .env     # RPC URL + key file paths (test keys only — never a mainnet key)
-npx hardhat run scripts/deploy.js --network testnet
-npx hardhat run scripts/issue-batch.js --network testnet
-```
-
-### 8.4 What we measure
-
-gasUsed (same contract as A) · fee per diploma (single vs. batch) · time to **inclusion** and time to **finality** · comparison with Variant A.
 
 ---
 
@@ -463,7 +447,7 @@ All measurements: **≥ 10 repetitions**, reported as **mean ± standard deviati
 | N diplomas issued one by one | 10, 50, 100 |
 | N diplomas as one Merkle batch | 10, 50, 100 |
 
-Source: `gasUsed` in the receipts. Output: table + chart (gas vs. number of diplomas). Variant B adds the fee per diploma and the time to finality.
+Source: `gasUsed` in the receipts. Output: table + chart (gas vs. number of diplomas).
 
 ### 10.3 Resilience (both PoW and Clique)
 
@@ -494,7 +478,7 @@ Full table in `docs/stride.md` (category · consequences · existing protections
 | Synchronization problems | Tampering / DoS | Shared genesis, network ID, static peers; no finality in Clique → wait for confirmations |
 | Unauthorized RPC access | Information disclosure / Elevation | RPC filter (allowlist, batch and body limits, per-IP rate limit, tested in `network/rpc-filter/`), no `admin/personal` over HTTP, no keys on the Verifier. **Bypass found and fixed:** `{"method":"eth_call","Method":"web3_clientVersion"}` passed the allowlist and was forwarded unchanged, and Geth (Go's JSON decoder matches keys case-insensitively) ran the blocked method (reproduced on the live network). The filter now rebuilds every item with only `jsonrpc`, `id`, `method` and `params` (and rejects `params` that is not an array or an `id` that is not a string, number or null), so extra keys never reach Geth; unit tests and `check.sh` cover it (`docs/screenshots/rpc-filter/bypass-before.txt`, `bypass-after.txt`). Real example: on a Clique signer the `eth` API can still use the unlocked key (`eth_sendTransaction`, `eth_sign`), so any process on the host (`127.0.0.1:9042/9043`) or on `clique-net` can make the node sign. Mitigations: RPC bound to `127.0.0.1`, signer accounts that start with no ETH, hold no role and have no special rights (tips accumulate slowly), and the filter must point **only** at the Verifier |
 | Someone presents another person's genuine PDF | Spoofing | Out of the chain's reach → identity check by the recruiter |
-| University + Ministry collusion | Tampering | Not prevented with 2 signers → more independent signers, public anchoring (Variant B) |
+| University + Ministry collusion | Tampering | Not prevented with 2 signers → more independent signers, public anchoring (future work) |
 
 ---
 
@@ -502,12 +486,12 @@ Full table in `docs/stride.md` (category · consequences · existing protections
 
 | # | Scenario | Variant | Shown in |
 |---|---|---|---|
-| 1 | Diploma issued by the University node is verified from the Verifier node | A (+B) | Session A-I2, video |
-| 2 | Modified PDF is rejected | A (+B) | Session A-I2, video |
-| 3 | Revoked diploma is identified as revoked | A (+B) | Session A-I2, video |
-| 4 | Unauthorized account cannot issue | A (+B) | Session A-I2, video |
-| 5 | Batch diploma verified with its Merkle proof | A (+B) | Session A-I2, video |
-| 6 | Modified Merkle proof is rejected | A (+B) | Session A-I2, video |
+| 1 | Diploma issued by the University node is verified from the Verifier node | A | Session A-I2, video |
+| 2 | Modified PDF is rejected | A | Session A-I2, video |
+| 3 | Revoked diploma is identified as revoked | A | Session A-I2, video |
+| 4 | Unauthorized account cannot issue | A | Session A-I2, video |
+| 5 | Batch diploma verified with its Merkle proof | A | Session A-I2, video |
+| 6 | Modified Merkle proof is rejected | A | Session A-I2, video |
 | 7 | Stopped node resyncs after restart | A | Session A-I3, video |
 | 8 | Network partition + reconnection, reorgs analyzed | A | Session A-I3, video |
 
@@ -528,7 +512,7 @@ Demo video: **≤ 5 minutes**, all 8 scenarios.
 | D7 | **OpenZeppelin Merkle convention** (double-hashed leaves, sorted pairs) | Contract and app match by construction; blocks second-preimage attacks |
 | D8 | **Root always read on-chain**; JSON's `chainId`/address checked against the app config | Otherwise a forger could supply their own tree or contract |
 | D9 | **Public read-only access via an RPC filter** | "Anyone can verify" without exposing write or admin methods |
-| D10 | **Confirmation after several blocks** (A) / **after finality** (B) | Clique has no finality, so recent blocks can be reorganized |
+| D10 | **Confirmation after several blocks** | Clique has no finality, so recent blocks can be reorganized |
 | D11 | **JavaScript stack** | Same language as Hardhat; SHA-256 in the browser keeps PDFs private |
 
 ---
@@ -546,7 +530,7 @@ Discussed in depth in the report:
 - **A valid hash does not prove who is presenting it.**
 - **Operational cost:** nodes, key management, new skills for every institution.
 
-**Comparison of the three variants:**
+**Comparison of the three variants** (design comparison, not a measurement: only A is built):
 
 | | A. Private blockchain | B. Public network | C. Traditional |
 |---|---|---|---|
@@ -568,21 +552,20 @@ Work is split by **layer**, so each part has a clear owner:
 | Role | Owns |
 |---|---|
 | **M1: Infrastructure & security** | Geth networks (PoW + Clique), Docker, peers and sync, RPC filter, consensus measurements, resilience tests, STRIDE |
-| **M2: Contract & applications** | `CertificateRegistry`, Hardhat tests, deployment, Merkle tree, issuer and verifier apps, gas measurements, Variant B |
+| **M2: Contract & applications** | `CertificateRegistry`, Hardhat tests, deployment, Merkle tree, issuer and verifier apps, gas measurements |
 | **Both** | Bibliography, report, demo video, final review; each tests the other's part |
 
 **Working rules**
 - Each member works on **their own branches** and opens **pull requests**; the other reviews. Every step ends with a pull request merged into `main`.
-- **Parts in sequence:** (1) Day 0 together, where every shared interface is fixed: contract interface (§5.1, committed as `contracts/ICertificateRegistry.sol`), JSON proof format (§7.1), `config/networks.json`, `deployments/<network>.json` format. (2) Two **independent tracks**, each using only what is merged in `main`. (3) **Integration sessions**: A-I1 deploy, A-I2 demo rehearsal, A-I3 final run for Architecture A, and B3 for Architecture B (see the table below).
+- **Parts in sequence:** (1) Day 0 together, where every shared interface is fixed: contract interface (§5.1, committed as `contracts/ICertificateRegistry.sol`), JSON proof format (§7.1), `config/networks.json`, `deployments/<network>.json` format. (2) Two **independent tracks**, each using only what is merged in `main`. (3) **Integration sessions**: A-I1 deploy, A-I2 demo rehearsal, A-I3 final run (see the table below).
 - M2 develops and tests on a **local Hardhat node**; M1 generates its own test traffic (`traffic.js`). Neither track needs the other's scripts.
 
-Order: Day 0, then Architecture A, then Architecture B (only after session A-I2).
+Order: Day 0, then Variant A. Variants B and C are only discussed in the report.
 
 | | Infrastructure (M1) | Smart contract & apps (M2) | Integration (together) |
 |---|---|---|---|
 | **Day 0** | Repo, tools, accounts, `config/networks.json` | Hardhat project, `ICertificateRegistry.sol`, example JSON proof, deployments format | — |
 | **A · Private blockchain** | 1. PoW network · 2. Clique network · 3. First measurements · 4. RPC filter · 5. Measurement scripts + `traffic.js` · 6. Full consensus measurements · 7. Resilience tests | 1. Contract v1 · 2. Finish the contract · 3. Tests · 4. Deploy + CLI scripts · 5. Merkle tooling · 6. Issuer app · 7. Verifier app · 8. Demo data · 9. Gas measurements | A-I1 Deploy (after A1-4, A2-4) · A-I2 Demo rehearsal (after A1-5, A2-8) · A-I3 Final run (after A1-7, A2-9) |
-| **B · Public blockchain** | 1. Testnet + RPC access · 2. Accounts + test ETH · 3. Trusted issuers list · 4. RPC filter in front of the provider · 5. Inclusion + finality measurements | 1. Testnet config · 2. Deploy + verify source · 3. Issue a class · 4. Apps on the testnet ("Pending finality") · 5. *Optional:* EIP-712 signed issuance · 6. Fee measurements | B3 (after B1-4, B2-4): scenarios 1–6 on the testnet, comparison with A |
 | **Shared** | Bibliography (EBSI, Certificate Transparency, 2 papers) · STRIDE lead · report assembly · video 7–8 | Bibliography (Blockcerts, Wüst & Gervais) · STRIDE review · video 1–6 + editing | — |
 
 A deliverable counts only if it is **in the repo and reproducible from this README**.
