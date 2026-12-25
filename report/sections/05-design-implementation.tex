@@ -5,7 +5,7 @@
 
 Both networks run as Docker containers on one machine, one container per node, on a Docker bridge network with static addresses. \Cref{tab:params} gives the parameters.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Network parameters.}
 \label{tab:params}
@@ -43,26 +43,28 @@ Third, once the contract is deployed, \texttt{eth\_call} may only target the reg
 
 Prototype limits: the port is bound to \texttt{127.0.0.1}. Through Docker Desktop, all host clients reach the filter with the same source address, so the per-IP rate limit acts as one shared limit. There is no TLS and no authentication, and the rate limit is lost when the filter restarts.
 
-\subsection{Smart contract}
+\subsection{Smart contract (version 3)}
 \label{sec:contract}
 
 \begin{sloppypar}
-The contract (\fpath{contracts/CertificateRegistry.sol}) implements the interface of \fpath{ICertificateRegistry.sol}. It uses two OpenZeppelin~5 modules, \texttt{AccessControl\allowbreak DefaultAdminRules} for the roles and \texttt{MerkleProof} for the proofs. It is compiled with Solidity 0.8.24 for the \texttt{paris} EVM version, because our networks do not support \texttt{PUSH0}. \Cref{tab:contract} lists its functions.
+The registry (\fpath{contracts/CertificateRegistry.sol}) implements \fpath{ICertificateRegistry.sol}. It uses two OpenZeppelin~5 modules, \texttt{AccessControl\allowbreak DefaultAdminRules} for the roles and \texttt{MerkleProof} for the proofs. It is compiled with Solidity 0.8.24 for the \texttt{paris} EVM version, because our networks do not support \texttt{PUSH0}. Version~3 adds the multisig, \texttt{markIssuerCompromised} and the four reasons; the signatures of \texttt{issue}, \texttt{issueBatch}, \texttt{revoke}, \texttt{revokeFromBatch}, \texttt{verify} and \texttt{verifyBatch} and the JSON proof format did not change. \Cref{tab:contract} lists the functions.
 \end{sloppypar}
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
-\caption{Functions of \texttt{CertificateRegistry}.}
+\caption{Functions of \texttt{CertificateRegistry}, version 3.}
 \label{tab:contract}
 % source: contracts/ICertificateRegistry.sol, contracts/CertificateRegistry.sol
 \begin{tabularx}{\textwidth}{@{}p{4.6cm}p{3.0cm}X@{}}
 \toprule
 Function & Who may call & Effect \\
 \midrule
+\texttt{constructor(adminDelay, initialAdmin)} & deployment & The admin is the Ministry multisig. The deployer gets no role. \\
 \texttt{issue(hash)} & \texttt{ISSUER\_ROLE} & Records the hash for the caller with the block time. Refused if the caller already issued it. \\
 \texttt{issueBatch(root, size)} & \texttt{ISSUER\_ROLE} & Records a Merkle root under a new id (from 1). Refused for a zero root or a size of 0. \\
-\texttt{revoke(hash, reason)} & \texttt{ISSUER\_ROLE}, original issuer & Adds the hash to the caller's revocation list with the reason. \\
+\texttt{revoke(hash, reason)} & \texttt{ISSUER\_ROLE}, original issuer & Adds the hash to the caller's revocation list. The reason must be one of four codes. \\
 \texttt{revokeFromBatch(id, hash, proof, reason)} & \texttt{ISSUER\_ROLE}, issuer of the batch & Checks the proof against the stored root, then revokes that one diploma. \\
+\texttt{markIssuer\allowbreak Compromised(issuer, since)} & admin & Removes the role of the issuer and saves the date \texttt{since} (below). \\
 \texttt{verify(issuer, hash)} & anyone, free & Unknown, Valid or Revoked, with the issuer, the date and the reason. \\
 \texttt{verifyBatch(id, hash, proof)} & anyone, free & The same for a batch diploma. The root is read from the contract. \\
 \texttt{grantRole}, \texttt{revokeRole} & admin & Adds or removes a university. \\
@@ -70,13 +72,86 @@ Function & Who may call & Effect \\
 \end{tabularx}
 \end{table}
 
-\paragraph{Records per issuer.} Single diplomas, batches and revocations are all stored per issuer. In the first version of the interface, single diplomas were stored by hash only. A university that copied another one's hash, for example from its pending transaction, could then issue it first: the real issuer was refused and the registry showed the copier as issuer. In the current version, \texttt{verify} takes the issuer, which the verifier application takes from its list of known issuers. A copied hash never blocks or replaces the real record.
+\paragraph{Governance.} Single diplomas, batches and revocations are stored per issuer, and \texttt{verify} takes the issuer (from the verifier's list of known issuers), so one university can never block or replace another's record. The admin, the Ministry multisig, cannot issue or revoke, and one account can never be both admin and issuer. There is exactly one admin, and handing the role over takes two steps with a delay that the admin can cancel.
 
-\paragraph{Governance.} The deployer, the Ministry, receives the admin role only. It cannot issue and cannot revoke diplomas. There is exactly one admin. Handing the role to another account takes two steps, with a delay of two days between them that the admin can cancel. One account can never be both admin and issuer. Revocation needs both the issuer role and being the original issuer. If the University key is stolen, the Ministry removes the role, and the key can then neither issue nor revoke. Revocations cannot be undone, so this matters.
+\paragraph{The 3-day wait, and why not 2.} The delay between the two steps of an admin handover is 3 days (259\,200 s, set at deployment). Two days can pass completely during a weekend, before the Ministry can react. With 3 days, a handover started on Friday evening still leaves Monday to cancel it. A longer public holiday is still a gap.
 
-\paragraph{Merkle convention.} A class is published as the root of an OpenZeppelin \texttt{StandardMerkleTree} with leaf type \texttt{bytes32}. A leaf is $\mathrm{keccak256}(\mathrm{keccak256}(\mathrm{abi.encode}(h)))$ and inner nodes hash the sorted pair. The double hash prevents an inner node from being presented as a leaf. The contract checks proofs with \texttt{MerkleProof}, so the off-chain library and the contract match by construction. The example proof of the repository verifies on chain (\cref{sec:contract-tests}).
+\paragraph{Four reasons only.} \texttt{revoke} and \texttt{revokeFromBatch} accept only \texttt{corrected}, \texttt{fraud}, \texttt{error} and \texttt{withdrawn}. Any other text, including an empty one, reverts with \texttt{InvalidReason}. The reason is public and permanent, so the contract keeps names out.
 
-\paragraph{Deployment.} \fpath{scripts/deploy.js} deploys from the Ministry account, grants the issuer role to the University and writes \fpath{deployments/<network>.json}. Neither network has finality, so every transaction waits for three confirmations. Deployment costs 1\,678\,616 gas on the Hardhat network. The contract is deployed on both networks, at the same address \texttt{0x65f4dab8C641\allowbreak10BD5ba8B49e856561\allowbreak AD3ac0B3D9} because the deployer and its transaction number (nonce 1) are the same on both chains. On PoW (chain 42) it is in block 1176 and the deployment used 1\,678\,120 gas; on Clique (chain 43) it is in block 1840 with the same gas. Granting the issuer role to the University used 54\,097 gas (PoW block 1179, Clique block 1843). Through the RPC filter, \texttt{defaultAdmin()} is the Ministry account, the University holds \texttt{ISSUER\_ROLE} and the Ministry does not (\fpath{docs/screenshots/contract/}). No diploma has been issued yet.
+\paragraph{Merkle convention.} A class is published as the root of an OpenZeppelin \texttt{StandardMerkleTree} with leaf type \texttt{bytes32}. A leaf is $\mathrm{keccak256}(\mathrm{keccak256}(\mathrm{abi.encode}(h)))$ and inner nodes hash the sorted pair. The double hash prevents an inner node from being presented as a leaf. The contract checks proofs with \texttt{MerkleProof}, so the off-chain library and the contract match by construction.
+
+\subsection{The multisig}
+\label{sec:multisig}
+
+\fpath{contracts/MultiSig.sol} is a small 2-of-3 wallet (about 180 lines, mostly comments), deployed twice. In simple words, it is a safe with three keyholders where two must agree:
+
+\begin{itemize}
+  \item \texttt{propose(target, data)}: one owner writes a request, ``call this function on that contract''. It counts as the first yes.
+  \item \texttt{approve(id)}: a second, different owner says yes. At that moment the multisig makes the call itself, so the registry sees the multisig address as the caller. An owner cannot approve twice, and an outsider cannot do anything.
+  \item \texttt{cancelApproval(id)}: an owner takes its yes back, until the call has run.
+  \item \texttt{replaceOwner(old, new)}: swaps a lost or stolen key for a new one. Only the multisig can call it, so it needs a proposal with 2 yes. The approvals of the replaced key stop counting, and a replaced address can never return as an owner.
+\end{itemize}
+
+A proposal runs only once: it is marked as executed \emph{before} the external call. If the call fails, the transaction reverts and the original error is returned. The multisig sends no ether and emits an event for every action. Its address does not change when a key is replaced, so a university keeps its identity and its old diplomas.
+
+\subsection{``Trusted until'': a compromised issuer}
+\label{sec:trusted-until}
+
+If a University key pair is stolen, the thief issues fake diplomas that look genuine. The Ministry (2 of its 3 keys) then calls \texttt{markIssuerCompromised(issuer, since)}. In one transaction, the contract removes the issuer role and saves the date \texttt{since}. From then on, every diploma of that issuer, single or batch, issued at or after \texttt{since} is answered as Revoked with the reason \texttt{issuer-compromised}. Older diplomas do not change, and a diploma revoked normally keeps its own reason. The date cannot be zero or in the future, the admin can correct it later, and that address can never get the issuer role again: the university continues with a new address. The event \texttt{IssuerCompromised} is public.
+
+\paragraph{Deployment.} \fpath{scripts/deploy.js} first checks that the deployment file does not exist and that the six owner keys match \fpath{config/accounts.json}. It funds the four new owners, deploys the two multisigs and the registry, and grants the issuer role to the University multisig through a Ministry proposal approved by two owners, with three confirmations per transaction (no finality). Version 3 is deployed on both networks (\cref{tab:deploy}); the deployments used 1\,031\,883 gas per multisig and 1\,884\,596 for the registry (version 2: 1\,678\,120). Read through the RPC filter and the University RPC (\fpath{scripts/check-deployment.js}): the admin is the Ministry multisig, the University multisig holds \texttt{ISSUER\_ROLE}, \texttt{ministry-admin} and \texttt{university-issuer} hold no role, and both multisigs have the three expected owners (\fpath{docs/screenshots/contract/}, files ending in \texttt{-v3}). No diploma has been issued yet.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Version 3 deployment (\protect\fpath{deployments/pow.json}, \protect\fpath{deployments/clique.json}). The addresses differ because the deployer had sent a different number of transactions on each chain.}
+\label{tab:deploy}
+% source: deployments/pow.json, deployments/clique.json
+\begin{tabularx}{\textwidth}{@{}lXXX@{}}
+\toprule
+ & Ministry multisig (admin) & University multisig (issuer) & Registry \\
+\midrule
+PoW (42) & \texttt{0xBA16d1Fc86\allowbreak 0d20D192Bbe0\allowbreak 8adb3A5A3599\allowbreak 0844A4} & \texttt{0x44cCD11120\allowbreak 83F2Ea5fE43e\allowbreak bf5a70817a93\allowbreak 68300A} & \texttt{0x4fa05C979D\allowbreak 93B744976de0\allowbreak 80C308db893B\allowbreak 5eA972} \\
+Clique (43) & \texttt{0x4fa05C979D\allowbreak 93B744976de0\allowbreak 80C308db893B\allowbreak 5eA972} & \texttt{0xb5a6d48941\allowbreak 23Cdbc684709\allowbreak F675D886E5B7\allowbreak 687A8B} & \texttt{0x5E5903Bcb2\allowbreak de9Cd30AE812\allowbreak 6Ab2896288c4\allowbreak 3E2ef9} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Security review}
+\label{sec:review}
+
+Our own review of the first versions of the contract found the problems of \cref{tab:review}. Each row gives the fix, the test that proves it (\cref{sec:contract-tests}) and what stays open.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{longtable}{@{}p{2.3cm}p{4.0cm}p{4.6cm}p{4.5cm}@{}}
+\caption{Security review of the contract (version 3).}\label{tab:review}\\
+\toprule
+Problem & Solution & Proof (test) & What stays open \\
+\midrule
+\endfirsthead
+\toprule
+Problem & Solution & Proof (test) & What stays open \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+%
+Hash copied by another university & Records are stored per (issuer, hash); \texttt{verify} takes the issuer. & Two issuers with the same hash stay independent; the wrong issuer gives Unknown. & The verifier must name the issuer, from its list of known issuers. \\
+Ministry key stolen or lost & The admin is a 2-of-3 multisig: one key alone cannot grant a role, mark an issuer or replace an owner; the two others replace a lost key. & One key alone cannot add a university or replace an owner; two keys can; a replaced owner cannot return. & 2 stolen keys control the admin. 2 lost keys block the Ministry for good. \\
+University key stolen or lost & The issuer is a 2-of-3 multisig. One key cannot issue or revoke. The two others replace it; the University address does not change. & One key cannot issue or revoke. Lost key: replaced, then an old diploma is revoked. Stolen key: its approval stops counting. & Same limit: 2 stolen or 2 lost keys. \\
+2 University keys stolen & \texttt{markIssuerCompromised}: role removed, date saved, later diplomas read as Revoked \texttt{issuer-compromised}; the address never gets the role again. & Fakes (single and batch) become Revoked, older diplomas stay Valid, a normal revocation keeps its reason, the date can be corrected, a future or zero date is refused. & Fakes look genuine until the Ministry acts. Real diplomas after the date are marked too. Diplomas wrongly revoked by the thief stay revoked. The Ministry can invalidate a university's diplomas (2 people, public event). \\
+Free text as reason & Only four codes are accepted. & Four codes pass; other text, an empty text and \texttt{issuer-compromised} are refused. & A valid but wrong code can be chosen. \\
+Admin change & Two steps, a 3-day wait the admin can cancel; admin and issuer never one account. & Refused before 3 days; cancellation works; never both roles. & A holiday over 3 days. With 2 stolen keys the thief also controls the cancellation. \\
+\texttt{eth\_call} open to any contract & The RPC filter lets \texttt{eth\_call} reach only the registry, with no state overrides. & Filter unit tests (26) and \fpath{check.sh} on both networks. & No TLS or authentication on the filter. \\
+\end{longtable}
+\endgroup
+
+\paragraph{Why a multisig helps against a stolen key and a lost key.} With one key, a theft means the thief can do everything, and a loss means nobody can do anything. With a 2-of-3 multisig, a thief with one key is stopped by the other two owners, and an owner who loses a key still has two keys that can agree. In both cases the two remaining owners replace the bad key, and the old key becomes useless, including its pending approvals. The multisig address stays the same, so no diploma has to be issued again.
+
+\paragraph{Why the date must be in the contract and not only in our app.} A recruiter may use our application, another one, or read the chain directly. If the date lived only in our application, other readers would still see the fakes as Valid. In the contract, \texttt{verify} itself answers Revoked for the doubtful period, so every reader gets the same answer. The date is set by 2 Ministry keys and written with a public event, so no single person can set it.
 
 \subsection{Merkle tooling and applications}
 

@@ -5,7 +5,7 @@
 
 The network has three nodes. Each represents a different organization and has a different type (\cref{fig:architecture}).
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
   node/.style={draw,rounded corners=3pt,minimum width=3.6cm,minimum height=1.5cm,align=center,thick},
@@ -14,8 +14,8 @@ The network has three nodes. Each represents a different organization and has a 
   ext/.style={draw,rounded corners=3pt,minimum width=2.8cm,minimum height=1cm,align=center},
   lbl/.style={font=\scriptsize,align=center}
 ]
-\node[mine] (uni) at (0,3.2) {\textbf{University}\\miner (PoW) / signer (Clique)\\\scriptsize role in contract: ISSUER};
-\node[mine] (min) at (7,3.2) {\textbf{Ministry}\\miner (PoW) / signer (Clique)\\\scriptsize role in contract: ADMIN};
+\node[mine] (uni) at (0,3.2) {\textbf{University}\\miner (PoW) / signer (Clique)\\\scriptsize contract: issuer (multisig)};
+\node[mine] (min) at (7,3.2) {\textbf{Ministry}\\miner (PoW) / signer (Clique)\\\scriptsize contract: admin (multisig)};
 \node[read] (ver) at (3.5,0) {\textbf{Verifier}\\does not mine or sign\\\scriptsize no key, no unlocked account};
 \draw[<->,thick] (uni) -- node[above,lbl]{P2P} (min);
 \draw[<->,thick] (uni) -- node[left,lbl]{P2P} (ver);
@@ -34,7 +34,7 @@ The network has three nodes. Each represents a different organization and has a 
 
 We separate three levels of roles (\cref{tab:roles}): what a node does in the network, what an account may do in the contract, and who may read.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Roles by level.}
 \label{tab:roles}
@@ -45,14 +45,33 @@ Level & University & Ministry & Verifier \\
 \midrule
 Network, PoW & Miner & Miner & Non-mining node: receives and checks every block \\
 Network, Clique & Signer & Signer (independent witness) & Non-signer: reads and checks every block \\
-Contract: issue, revoke & \texttt{ISSUER\_ROLE} & --- & --- \\
-Contract: governance & --- & \texttt{DEFAULT\_ADMIN\_ROLE} (deployer, the only admin): grants and revokes \texttt{ISSUER\_ROLE}, cannot issue & --- \\
+Contract: issue, revoke & \texttt{ISSUER\_ROLE}, held by the \textbf{University multisig} (2 of 3 keys) & --- & --- \\
+Contract: governance & --- & \texttt{DEFAULT\_ADMIN\_ROLE}, held by the \textbf{Ministry multisig} (2 of 3 keys), the only admin: grants and revokes \texttt{ISSUER\_ROLE}, marks an issuer as compromised, cannot issue & --- \\
 Public access & --- & --- & Read only, through the RPC filter \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-The contract enforces these roles (\cref{sec:contract}). One account can never hold both contract roles. The contract is deployed on both networks, by the Ministry account, with the issuer role granted to the University (\cref{sec:design}).
+The contract enforces these roles (\cref{sec:contract}). One account can never hold both contract roles. Both roles belong to a \emph{multisig}, a small contract that acts only when 2 of its 3 owners agree (\cref{fig:multisig}). The deployer has no role. The contract is deployed on both networks with the issuer role granted to the University multisig (\cref{sec:design}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  k/.style={draw,rounded corners=2pt,minimum width=1.7cm,minimum height=0.6cm,align=center,font=\scriptsize,fill=blue!8},
+  b/.style={draw,rounded corners=3pt,thick,align=center,minimum height=1.4cm,minimum width=2.6cm},
+  >={Stealth[length=2mm]}
+]
+\node[k] (k1) at (0,0.9) {key 1};
+\node[k] (k2) at (0,0) {key 2};
+\node[k] (k3) at (0,-0.9) {key 3};
+\node[b,fill=green!10] (ms) at (4,0) {\textbf{MultiSig}\\2 of 3 must agree};
+\node[b,fill=yellow!15] (reg) at (9,0) {\textbf{CertificateRegistry}\\sees only the address\\of the multisig};
+\draw[->] (k1) -- (ms); \draw[->] (k2) -- (ms); \draw[->] (k3) -- (ms);
+\draw[->,thick] (ms) -- node[above,font=\scriptsize]{call} (reg);
+\end{tikzpicture}
+\caption{Three keys, one multisig, the registry. The same contract is deployed twice: the Ministry multisig holds the admin role and the University multisig holds the issuer role.}
+\label{fig:multisig}
+\end{figure}
 
 \subsection{Why the Ministry is a signer}
 
@@ -60,27 +79,27 @@ If the University were the only signer, it could write the chain alone. The Mini
 
 \subsection{Separate keys}
 
-The key that signs blocks must stay unlocked on the node, which is the most exposed place. It must therefore hold no contract power. Each institution uses three different keys (\cref{tab:keys}).
+The key that signs blocks must stay unlocked on the node, which is the most exposed place. It must therefore hold no contract power. Each institution uses different keys for the node, for the signer and for the contract (\cref{tab:keys}).
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
-\caption{Keys by node. P2P: peer-to-peer identity only. The signer key signs blocks. The account key signs transactions.}
+\caption{Keys by node. P2P: peer-to-peer identity only. The signer key signs blocks. The three owner keys are the keys of the multisig of the institution.}
 \label{tab:keys}
 % source: README.md section 4.1
 \begin{tabularx}{\textwidth}{@{}lccX@{}}
 \toprule
- & Node key (P2P) & Signer key (blocks) & Account key (transactions) \\
+ & Node key (P2P) & Signer key (blocks) & Owner keys (multisig) \\
 \midrule
-University & yes & yes, unlocked on the node & yes, \texttt{ISSUER}, used by scripts only \\
-Ministry & yes & yes, unlocked on the node & yes, \texttt{ADMIN}; should be kept offline in production (see below) \\
+University & yes & yes, unlocked on the node & 3 keys; 2 needed to issue or revoke (\texttt{university-issuer}, \texttt{university-2}, \texttt{university-3}) \\
+Ministry & yes & yes, unlocked on the node & 3 keys; 2 needed for any admin action (\texttt{ministry-admin}, \texttt{ministry-2}, \texttt{ministry-3}) \\
 Verifier & yes & no & no \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-A leaked signer key can then seal blocks but cannot issue a diploma or change a role. The node keys are committed in the repository, because they only identify a node to its peers and control no funded account and no role (\fpath{network/pow/nodekeys/}, \fpath{network/clique/nodekeys/}). They give stable \texttt{enode} addresses on every machine.
+A leaked signer key can then seal blocks but cannot issue a diploma or change a role, and a single stolen owner key can do nothing alone. The node keys are committed in the repository, because they only identify a node to its peers and control no funded account and no role (\fpath{network/pow/nodekeys/}, \fpath{network/clique/nodekeys/}). They give stable \texttt{enode} addresses on every machine.
 
-\textbf{Prototype limit.} In this prototype, the Ministry admin key is stored in the \texttt{keys/} folder on the same machine as the nodes, like the other keys (the folder is not committed to the repository). It should be kept offline in production and used only to grant or revoke roles. We list this in the limits (\cref{sec:limits}).
+\textbf{Prototype limit.} In this prototype, all six owner keys are stored in the \texttt{keys/} folder on the same machine as the nodes (the folder is not committed to the repository), so the idea of ``2 different people'' does not hold. We list this in the limits (\cref{sec:limits}).
 
 \subsection{RPC filter}
 

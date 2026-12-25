@@ -28,7 +28,7 @@
 \subsection{RPC filter tests}
 \label{sec:filter-tests}
 
-\paragraph{Unit tests.} \fpath{filter.test.js} runs against a fake upstream, without Docker. The recorded run reports 26 tests, 26 passed, 0 failed (\fpath{docs/screenshots/rpc-filter/unit-tests.txt}). They cover the oversized body (HTTP 413), invalid JSON ($-32700$), the rate limit with batch items counted, CORS preflight, other HTTP methods, an upstream that is down or too slow (generic error that does not reveal the upstream URL), logs without parameters, the stripping of extra keys, and the restriction of \texttt{eth\_call} to the registry (other target, no target, state overrides, invalid data). The live recordings below predate this last restriction. \fpath{check.sh} now also checks it once a deployment file exists; it passed on both networks after the deployment (\fpath{docs/screenshots/rpc-filter/pow-check-after-deploy.txt} and \fpath{clique-check-after-deploy.txt}).
+\paragraph{Unit tests.} \fpath{filter.test.js} runs against a fake upstream, without Docker. The recorded run reports 26 tests, 26 passed, 0 failed (\fpath{docs/screenshots/rpc-filter/unit-tests.txt}). They cover the oversized body (HTTP 413), invalid JSON ($-32700$), the rate limit with batch items counted, CORS preflight, other HTTP methods, an upstream that is down or too slow (generic error that does not reveal the upstream URL), logs without parameters, the stripping of extra keys, and the restriction of \texttt{eth\_call} to the registry (other target, no target, state overrides, invalid data). The live recordings below predate this last restriction. \fpath{check.sh} now also checks it once a deployment file exists; it passed on both networks after the deployment of version 3 (\fpath{docs/screenshots/rpc-filter/pow-check-after-deploy-v3.txt} and \fpath{clique-check-after-deploy-v3.txt}).
 
 \paragraph{Live check.} \fpath{network/rpc-filter/check.sh} runs on each live network. Both recorded runs end with ``ALL CHECKS PASSED'' (\fpath{docs/screenshots/rpc-filter/pow-check.txt}, \fpath{clique-check.txt}):
 \begin{itemize}
@@ -39,7 +39,7 @@
 
 \paragraph{Bypass found and fixed.} While testing, we sent an allowed method with an extra key that differs only by its case. The recorded evidence (\fpath{bypass-before.txt}, \fpath{bypass-after.txt}) shows the following.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption[Case-insensitive key bypass, before and after the fix]{Case-insensitive key bypass, before and after the fix. The probe is an \texttt{eth\_call} request with an extra key \texttt{Method} set to \texttt{web3\_clientVersion}.}
 \label{tab:bypass}
@@ -62,9 +62,9 @@ The cause is that Geth's JSON decoder matches keys case-insensitively, so the ex
 \subsection{Contract tests}
 \label{sec:contract-tests}
 
-\fpath{test/CertificateRegistry.test.js} runs on the Hardhat network. Merkle trees are built with \texttt{@openzeppelin/merkle-tree}. The recorded run reports 33 tests passing: 31 for the contract and 2 that check the shared interfaces. Coverage (\texttt{npx hardhat coverage}) is 100\,\% of statements, functions and lines of \fpath{CertificateRegistry.sol}, and 97.22\,\% of branches. \Cref{tab:contract-tests} lists the 8 required cases.
+The tests run on the Hardhat network, with the same two multisigs as \fpath{scripts/deploy.js}. Merkle trees are built with \texttt{@openzeppelin/merkle-tree}. The recorded run reports \textbf{62 tests passing}: 31 for the registry (\fpath{test/CertificateRegistry.test.js}), 17 for the governance with multisigs (\fpath{Governance.test.js}), 12 for the multisig (\fpath{MultiSig.test.js}) and 2 that check the shared interfaces. Coverage (\texttt{npx hardhat coverage}) is 100\,\% of statements, functions and lines of the three contracts, and 97.87\,\% of branches (97.92\,\% for the registry, 97.83\,\% for the multisig). \Cref{tab:contract-tests} lists the 8 required cases.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{The 8 required contract tests. All pass.}
 \label{tab:contract-tests}
@@ -85,6 +85,8 @@ The cause is that Geth's JSON decoder matches keys case-insensitively, so the ex
 \end{tabularx}
 \end{table}
 
-The other tests cover: revocation by another issuer refused; \texttt{revokeFromBatch} with a wrong proof or an unknown batch refused; revoking one batch diploma leaves the others valid; the admin grants and removes the issuer role, and a former issuer can then neither issue nor revoke; only the admin manages roles; events carry the right arguments; batch ids start at 1; the admin cannot issue; an empty root or an empty batch is refused; a double revocation is refused and keeps the first reason; an issuer cannot re-issue a hash it revoked; two issuers with the same hash stay independent, in batches and individually (hash squatting); a diploma checked against the wrong issuer is Unknown; there is one admin and its handover works only after the delay and can be cancelled; one account can never be admin and issuer. The example proof of the repository verifies on chain.
+\paragraph{New security cases (version 3).} (1) One key alone cannot issue, revoke, add a university or replace an owner; two keys can. (2) The same owner approving twice, an outsider, a second execution and a failed call (original error returned, proposal not marked executed) are rejected; an approval can be taken back; \texttt{replaceOwner} works only through the multisig and never back to a replaced address. (3) Lost key: the two others replace it, then revoke an \emph{old} diploma, and the University address does not change. (4) Stolen key: after the replacement its approval no longer counts. (5) Two stolen keys: the fakes (single and batch) become Revoked \texttt{issuer-compromised}, older diplomas stay Valid, a normal revocation keeps its reason, and the date can be corrected. (6) A compromised address can never get the role again; a zero or future date and a reason outside the four codes are refused. (7) The admin handover started by the Ministry multisig is refused before 3 days and can be cancelled. The other registry tests cover: revocation by another issuer, wrong proofs and unknown batches refused; roles managed only by the admin; events; the admin cannot issue; empty root and batch refused; double revocation refused; no re-issue of a revoked hash; hash squatting; one account never admin and issuer.
 
-\paragraph{Limit.} The 33 contract tests run on the Hardhat network only. The contract is deployed on PoW and Clique, but only the deployment, the role reads and the RPC filter check were run there; no diploma was issued on either network.
+\paragraph{Checks on both networks.} After the deployment of version 3 on PoW and on Clique, \fpath{snapshot.sh} reported the same block and hash on the three nodes before the deployment and \fpath{check.sh} ended with ``ALL CHECKS PASSED'' after the restart. \fpath{scripts/check-deployment.js} passed on both: the admin is the Ministry multisig, the University multisig holds the issuer role, \texttt{ministry-admin} and \texttt{university-issuer} hold no role, and the owners of both multisigs are the six expected accounts.
+
+\paragraph{Limit.} The 62 tests run on the Hardhat network only. On PoW and Clique we ran the deployment, with its one Ministry proposal (the issuer grant), the role and owner reads and the RPC filter checks. No diploma was issued on either network.

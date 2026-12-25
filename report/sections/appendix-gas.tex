@@ -1,0 +1,62 @@
+\section{Gas: secondary tables}
+\label{app:gas}
+
+All values are gas used, from the receipts, Hardhat network unless stated, mean $\pm$ standard deviation over 10 runs. Source: \fpath{experiments/gas/results/summary.md}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Revocation of one diploma (reason \texttt{withdrawn}), second batch and proof length. Direct and through the multisig (propose + approve). Proof = mean number of hashes in the proof of the first batch.}
+\label{tab:gas-revoke}
+% source: experiments/gas/results/summary.md, sections 2 and 4
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Direct} & \multicolumn{2}{c}{Multisig} & \multicolumn{2}{c}{Second batch} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+$N$ & \texttt{revoke} & \texttt{revokeFromBatch} & \texttt{revoke} & \texttt{revokeFromBatch} & Direct & Multisig & Proof \\
+\midrule
+1 & $75\,151 \pm 5$ & $78\,402 \pm 4$ & $334\,876 \pm 5$ & $392\,105 \pm 5$ & 76\,424 & 306\,869 & 0.0 \\
+10 & $75\,151 \pm 8$ & $80\,994 \pm 399$ & $334\,877 \pm 4$ & $495\,802 \pm 12\,267$ & 76\,425 & 306\,867 & 3.4 \\
+50 & $75\,151 \pm 5$ & $82\,974 \pm 7$ & $334\,877 \pm 4$ & $554\,184 \pm 13\,105$ & 76\,425 & 306\,868 & 6.0 \\
+100 & $75\,153 \pm 0$ & $83\,277 \pm 393$ & $334\,874 \pm 6$ & $582\,111 \pm 12\,266$ & 76\,424 & 306\,865 & 6.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Direct calls, version 2 against version 3 (mean). Version 2 used the reason ``diploma withdrawn'', version 3 uses \texttt{withdrawn} and checks it. Results of version 2: \protect\fpath{experiments/gas/results/v2/}.}
+\label{tab:gas-v2}
+% source: experiments/gas/results/summary.md, section 5
+\begin{tabular}{@{}rcccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{\texttt{issue}, per diploma} & \multicolumn{2}{c}{First batch} & \multicolumn{2}{c}{\texttt{revoke}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+$N$ & v2 & v3 & v2 & v3 & v2 & v3 \\
+\midrule
+1 & 48\,399.4 & 48\,400.6 & 93\,525 & 93\,526 & 74\,863 & 75\,151 \\
+10 & 48\,401.3 & 48\,401.7 & 93\,526 & 93\,525 & 74\,865 & 75\,151 \\
+50 & 48\,401.7 & 48\,401.4 & 93\,525 & 93\,524 & 74\,866 & 75\,151 \\
+100 & 48\,401.5 & 48\,401.4 & 93\,524 & 93\,525 & 74\,863 & 75\,153 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{One measurement on Clique, through a multisig, against the 10 Hardhat runs through the multisig. The Clique registry (\texttt{0x2a48CF5adA\allowbreak 5c4f9cAdaE09\allowbreak B0042D2467BF\allowbreak 2aD922}) and its University multisig (\texttt{0xa3eafe1f76\allowbreak cAd1a4c3fe91\allowbreak 05Cd28378a47\allowbreak eDA3f3}) are separate test contracts, not those of \protect\fpath{deployments/clique.json}, whose \texttt{batchCount()} stayed 0. The batch of 10 was the first batch of that registry and the batch of 100 its second.}
+\label{tab:gas-clique}
+% source: experiments/gas/results/summary.md, section 6
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Case & Propose & Approve & Total on Clique & Hardhat mean & Hardhat min to max \\
+\midrule
+\texttt{issue}, 1 diploma & 149\,283 & 104\,867 & 254\,150 & 254\,148 & 254\,138 to 254\,150 \\
+\texttt{issueBatch}, 10 diplomas (first batch) & 171\,876 & 152\,093 & 323\,969 & 323\,968 & 323\,957 to 323\,969 \\
+\texttt{issueBatch}, 100 diplomas (second batch) & 171\,876 & 134\,993 & 306\,869 & 306\,865 & 306\,857 to 306\,869 \\
+\bottomrule
+\end{tabular}
+\end{table}
