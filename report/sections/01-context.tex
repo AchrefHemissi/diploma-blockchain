@@ -32,6 +32,8 @@ A hash function maps a file to a short value that changes if one bit of the file
 
 Two rules follow. The PDF and the personal data never go on the registry, and verification is a read that needs no account, no transaction and no fee.
 
+\paragraph{Without a single point of trust.} The design aims at three things. No single server: three nodes each hold a full copy of the chain. No single institution writing the chain: two signers, the University and the Ministry. No single key: both roles belong to 2-of-3 multisigs. The limits: the Ministry is still the only institution that authorizes universities, and the prototype runs on one machine. This is the goal of the design, not a property proven in production.
+
 \subsection{Scope of the project}
 
 This is a feasibility study, not a product. We built the registry and its network: a three-node private blockchain in two versions that differ only by their consensus protocol (Proof of Work and Clique Proof of Authority), a read-only access point for verifiers, the registry contract, and the two 2-of-3 multisigs of the Ministry and the University, deployed on both networks. We measured the consensus protocols and the gas of the contract, and tested how the networks behave when a node stops or the network is split. The Merkle tooling and the two applications are not built yet.
