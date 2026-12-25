@@ -10,6 +10,16 @@ HERE="$(cd "$(dirname "$0")" && pwd)"; ROOT="$HERE/../.."
 URL="$(node -e 'console.log(require(process.argv[1])[process.argv[2]].verifierFilter)' "$ROOT/config/networks.json" "$NET")"
 CHAIN="$(node -e 'console.log(require(process.argv[1])[process.argv[2]].chainId)' "$ROOT/config/networks.json" "$NET")"
 FAIL=0
+# Once deployed, the filter only lets eth_call reach the CertificateRegistry (ALLOWED_CALL_TO, set by start.sh).
+DEPLOYMENT="$ROOT/deployments/$NET.json"
+REGISTRY=""; [[ -f "$DEPLOYMENT" ]] && REGISTRY="$(node -e 'console.log(require(process.argv[1]).address)' "$DEPLOYMENT")"
+if [[ -n "$REGISTRY" ]]; then   # batchCount() on the registry: a 32-byte answer
+  READ="{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"eth_call\",\"params\":[{\"to\":\"$REGISTRY\",\"data\":\"0x06f13056\"},\"latest\"]}"
+  READ_OK='"result":"0x[0-9a-f]{64}"'
+else                            # no contract yet: an address with no code answers 0x
+  READ='{"jsonrpc":"2.0","id":3,"method":"eth_call","params":[{"to":"0x1111111111111111111111111111111111111111","data":"0x"},"latest"]}'
+  READ_OK='"result":"0x"'
+fi
 rpc() { curl -s --max-time 15 -X POST -H 'Content-Type: application/json' --data "$1" "$URL"; }
 ok()   { echo "  PASS  $1"; }
 bad()  { echo "  FAIL  $1"; FAIL=1; }
@@ -20,8 +30,12 @@ R="$(rpc '{"jsonrpc":"2.0","id":1,"method":"eth_blockNumber","params":[]}')"; ec
 [[ "$R" == *'"result":"0x'* ]] && ok eth_blockNumber || bad eth_blockNumber
 R="$(rpc '{"jsonrpc":"2.0","id":2,"method":"eth_chainId","params":[]}')"; echo "  eth_chainId     -> $R"
 [[ "$(node -e 'console.log(parseInt(JSON.parse(process.argv[1]).result,16))' "$R")" == "$CHAIN" ]] && ok "eth_chainId = $CHAIN" || bad eth_chainId
-R="$(rpc '{"jsonrpc":"2.0","id":3,"method":"eth_call","params":[{"to":"0x1111111111111111111111111111111111111111","data":"0x"},"latest"]}')"; echo "  eth_call        -> $R"
-[[ "$R" == *'"result":"0x"'* ]] && ok "eth_call to an address with no code returns 0x" || bad eth_call
+R="$(rpc "$READ")"; echo "  eth_call        -> $R"
+[[ "$R" =~ $READ_OK ]] && ok "eth_call to ${REGISTRY:-an address with no code}" || bad eth_call
+if [[ -n "$REGISTRY" ]]; then
+  R="$(rpc '{"jsonrpc":"2.0","id":4,"method":"eth_call","params":[{"to":"0x1111111111111111111111111111111111111111","data":"0x"},"latest"]}')"; echo "  eth_call other  -> $R"
+  [[ "$R" == *'-32602'* ]] && ok "eth_call to another address rejected (-32602)" || bad "eth_call to another address NOT rejected"
+fi
 
 echo "Rejected methods (must be refused by the filter, error -32601):"
 for M in eth_sendTransaction eth_sign admin_peers personal_unlockAccount miner_stop; do
@@ -53,8 +67,8 @@ if [[ "$FLAG" == "--halt-test" ]]; then
   sleep 15; B1="$(bn)"; echo "  block 15 s after stop:           $B1  (University may sign one last block)"
   sleep 25; B2="$(bn)"; echo "  block 40 s after stop:           $B2"
   [[ "$B1" == "$B2" ]] && ok "chain halted (no new block in 25 s)" || bad "chain still advancing"
-  R="$(rpc '{"jsonrpc":"2.0","id":3,"method":"eth_call","params":[{"to":"0x1111111111111111111111111111111111111111","data":"0x"},"latest"]}')"
-  [[ "$R" == *'"result":"0x"'* ]] && ok "reads through the filter still work while halted" || bad "read failed while halted"
+  R="$(rpc "$READ")"
+  [[ "$R" =~ $READ_OK ]] && ok "reads through the filter still work while halted" || bad "read failed while halted"
   docker start clique-ministry >/dev/null
   echo "  clique-ministry restarted, waiting 30 s"; sleep 30
   echo "  block after restart: $(bn)"

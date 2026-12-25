@@ -240,3 +240,59 @@ test("null id and missing params are accepted; params defaults to []", async () 
   assert.deepStrictEqual(s.received[0], { jsonrpc: "2.0", id: null, method: "eth_chainId", params: [] });
   await s.stop();
 });
+
+// --- ALLOWED_CALL_TO: eth_call restricted to the registry (security review)
+const REG = "0x5FbDB2315678afecb367f032d93F642f64180aa3";
+const OTHER = "0x0000000000000000000000000000000000000001";
+
+test("without ALLOWED_CALL_TO, eth_call params are forwarded unchanged", async () => {
+  const s = await setup();
+  await call(s.port, { body: rpc("eth_call", 1, [{ data: "0x00" }, "latest", { [OTHER]: { code: "0x00" } }]) });
+  assert.strictEqual(s.received.length, 1);
+  assert.strictEqual(s.received[0].params.length, 3);
+  await s.stop();
+});
+
+test("ALLOWED_CALL_TO: a call to the registry is forwarded with only to and data", async () => {
+  const s = await setup({ ALLOWED_CALL_TO: REG });
+  const r = await call(s.port, { body: rpc("eth_call", 1, [{ to: REG.toLowerCase(), data: "0xabcd", from: OTHER, gas: "0x1", To: OTHER }, "latest"]) });
+  assert.strictEqual(r.json.result, "0x1");
+  assert.deepStrictEqual(s.received[0].params, [{ to: REG.toLowerCase(), data: "0xabcd" }, "latest"]);
+  const r2 = await call(s.port, { body: rpc("eth_call", 2, [{ to: REG, input: "0x12" }]) });
+  assert.strictEqual(r2.json.result, "0x1");
+  assert.deepStrictEqual(s.received[1].params, [{ to: REG, data: "0x12" }]);
+  await s.stop();
+});
+
+test("ALLOWED_CALL_TO: other targets, no target, state overrides and bad data get -32602 and are not forwarded", async () => {
+  const s = await setup({ ALLOWED_CALL_TO: REG });
+  for (const params of [
+    [{ to: OTHER, data: "0x" }],                                   // another contract
+    [{ data: "0x6000" }],                                          // no "to": arbitrary init code
+    [{ to: REG, data: "0x" }, "latest", { [REG]: { code: "0x00" } }], // state override
+    [{ to: REG, data: "not hex" }],
+    [{ to: REG, data: "0x" }, { blockNumber: "0x1" }],
+    [],
+    ["0x00"],
+  ]) {
+    const r = await call(s.port, { body: rpc("eth_call", 9, params) });
+    assert.strictEqual(r.json.error.code, -32602, JSON.stringify(params));
+    assert.strictEqual(r.json.id, 9);
+  }
+  const b = await call(s.port, { body: [rpc("eth_chainId", 1), rpc("eth_call", 2, [{ to: OTHER, data: "0x" }])] });
+  assert.ok(b.json.every((x) => x.error));
+  assert.strictEqual(s.received.length, 0);
+  await s.stop();
+});
+
+test("ALLOWED_CALL_TO: other allowed methods are not affected", async () => {
+  const s = await setup({ ALLOWED_CALL_TO: REG });
+  const r = await call(s.port, { body: rpc("eth_blockNumber") });
+  assert.strictEqual(r.json.result, "0x1");
+  await s.stop();
+});
+
+test("loadConfig rejects an ALLOWED_CALL_TO entry that is not an address", () => {
+  assert.throws(() => loadConfig({ UPSTREAM_URL: "http://x:1", ALLOWED_CALL_TO: "0x123" }), /not an address/);
+  assert.strictEqual(loadConfig({ UPSTREAM_URL: "http://x:1", ALLOWED_CALL_TO: " " }).callTo, null);
+});

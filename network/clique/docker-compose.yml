@@ -104,3 +104,5 @@ services:
       UPSTREAM_URL: http://verifier:8545
       PORT: "8080"
       RATE_LIMIT_PER_MIN: "60"
+      # CertificateRegistry address from deployments/clique.json; empty = eth_call to any target
+      ALLOWED_CALL_TO: ${REGISTRY_ADDRESS:-}

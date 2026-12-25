@@ -8,6 +8,9 @@
 //   RATE_LIMIT_PER_MIN   default 60 (JSON-RPC calls per client IP; each batch item counts)
 //   CORS_ORIGIN          default * (the data is public and read-only)
 //   UPSTREAM_TIMEOUT_MS  default 10000
+//   ALLOWED_CALL_TO      optional comma list of contract addresses (the CertificateRegistry). When set,
+//                        eth_call must target one of them, with only "to" and "data" and an optional block
+//                        tag: no call without "to" (arbitrary code) and no state overrides.
 "use strict";
 const http = require("node:http");
 
@@ -28,7 +31,31 @@ function loadConfig(env = process.env) {
     rateLimit: Number(env.RATE_LIMIT_PER_MIN || 60),
     corsOrigin: env.CORS_ORIGIN || "*",
     timeoutMs: Number(env.UPSTREAM_TIMEOUT_MS || 10_000),
+    callTo: parseAddresses(env.ALLOWED_CALL_TO),
   };
+}
+
+const ADDRESS = /^0x[0-9a-fA-F]{40}$/;
+const HEX = /^0x([0-9a-fA-F]{2})*$/;
+
+// Empty or unset means "no restriction on eth_call targets".
+function parseAddresses(list) {
+  const out = (list || "").split(",").map((s) => s.trim()).filter(Boolean);
+  for (const a of out) if (!ADDRESS.test(a)) throw new Error(`ALLOWED_CALL_TO: not an address: ${a}`);
+  return out.length ? new Set(out.map((a) => a.toLowerCase())) : null;
+}
+
+// Returns the rebuilt eth_call params, or null if the call is not allowed. Like the request itself,
+// the call object is rebuilt with known keys only (Geth decodes keys case-insensitively).
+function cleanCall(params, callTo) {
+  if (params.length < 1 || params.length > 2) return null;
+  const [c, block] = params;
+  if (!c || typeof c !== "object" || Array.isArray(c)) return null;
+  if (typeof c.to !== "string" || !callTo.has(c.to.toLowerCase())) return null;
+  const data = c.data ?? c.input ?? "0x";
+  if (typeof data !== "string" || !HEX.test(data)) return null;
+  if (block !== undefined && typeof block !== "string") return null;
+  return block === undefined ? [{ to: c.to, data }] : [{ to: c.to, data }, block];
 }
 
 const rpcError = (id, code, message) => ({ jsonrpc: "2.0", id: id ?? null, error: { code, message } });
@@ -128,6 +155,7 @@ function createFilter(cfg, log = (line) => console.log(line)) {
         if (!cfg.allowed.has(names[k])) return "forbidden";
         if (!(typeof i.id === "string" || typeof i.id === "number" || i.id === null)) return "invalid";
         if (i.params !== undefined && !Array.isArray(i.params)) return "invalid";
+        if (cfg.callTo && names[k] === "eth_call" && !cleanCall(i.params || [], cfg.callTo)) return "call";
         return "ok";
       });
       if (verdict.some((v) => v !== "ok")) {
@@ -135,11 +163,16 @@ function createFilter(cfg, log = (line) => console.log(line)) {
           const id = i && typeof i === "object" && !Array.isArray(i) && (typeof i.id === "string" || typeof i.id === "number") ? i.id : null;
           if (verdict[k] === "forbidden") return rpcError(id, -32601, "method not allowed");
           if (verdict[k] === "invalid") return rpcError(id, -32600, "invalid request");
+          if (verdict[k] === "call") return rpcError(id, -32602, "eth_call target or parameters not allowed");
           return rpcError(id, -32600, "batch rejected: it contains a forbidden or invalid item");
         });
         send(res, 200, isBatch ? out : out[0]); return line(tag, 200);
       }
-      const clean = items.map((i) => ({ jsonrpc: "2.0", id: i.id, method: i.method, params: i.params === undefined ? [] : i.params }));
+      const clean = items.map((i) => {
+        const params = i.params === undefined ? [] : i.params;
+        const callParams = cfg.callTo && i.method === "eth_call" ? cleanCall(params, cfg.callTo) : params;
+        return { jsonrpc: "2.0", id: i.id, method: i.method, params: callParams };
+      });
       payload = isBatch ? clean : clean[0];
 
       forward(payload, (err, status, text) => {
@@ -164,5 +197,5 @@ module.exports = { createFilter, loadConfig };
 if (require.main === module) {
   let cfg;
   try { cfg = loadConfig(); } catch (e) { console.error("config error:", e.message); process.exit(1); }
-  createFilter(cfg).listen(cfg.port, cfg.host, () => console.log(`rpc-filter on ${cfg.host}:${cfg.port}, allowed: ${[...cfg.allowed].join(",")}, limit ${cfg.rateLimit}/min`));
+  createFilter(cfg).listen(cfg.port, cfg.host, () => console.log(`rpc-filter on ${cfg.host}:${cfg.port}, allowed: ${[...cfg.allowed].join(",")}, limit ${cfg.rateLimit}/min, eth_call to: ${cfg.callTo ? [...cfg.callTo].join(",") : "any"}`));
 }
