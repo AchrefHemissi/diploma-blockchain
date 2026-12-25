@@ -10,7 +10,7 @@ A registry on a private Ethereum-style blockchain where universities publish the
 ![Node 22+](https://img.shields.io/badge/Node.js-22%2B-3c873a)
 ![Status: feasibility study](https://img.shields.io/badge/status-feasibility%20study-lightgrey)
 
-> **A feasibility study on one machine, not a product.** The networks and the contract are built and measured. The issuer and verifier applications and the Merkle tooling are **not built yet**. See [Status](#project-status) and [Limits](#limits).
+> **A feasibility study on one machine, not a product.** The networks and the contract are built and measured. The issuer and verifier applications and the Merkle tooling are **not built yet**. See [Limits](#limits).
 
 ## The problem and the idea
 
@@ -194,14 +194,6 @@ cd network/clique && ./scripts/init.sh --force && ./scripts/start.sh
 ```
 
 Your accounts have different addresses from ours, so `config/accounts.json`, the genesis files (the PoW one funds our addresses in its `alloc`) and the files in `deployments/` describe **our** chains. To deploy on your own chain, set aside our `deployments/<network>.json` (the script never overwrites it), then run `npx hardhat run scripts/deploy.js --network clique`. Every step, with the options and the checks, is in the [guide](docs/GUIDE.md).
-
-## Project status
-
-| | |
-|---|---|
-| **Done** | PoW and Clique networks (3 Geth nodes each, Docker) · read-only RPC filter · `CertificateRegistry` and `MultiSig` · 62 tests · both multisigs and the registry deployed on both networks (no diploma issued yet) · consensus, resilience and gas measurements · STRIDE analysis · report |
-| **In progress** | Conclusion of the report |
-| **Planned** | Merkle tree tool (`merkle/`, empty) · issuer and verifier applications (`apps/`, empty) · issuing real diplomas on the networks and the demo scenarios · a public-network deployment and an anchor on a public network (designed in the report, not built) |
 
 ## Limits
 
