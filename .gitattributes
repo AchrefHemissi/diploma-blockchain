@@ -1,0 +1,2 @@
+# A diploma PDF must keep its exact bytes, or its SHA-256 no longer matches the registry.
+*.pdf binary
