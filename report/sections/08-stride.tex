@@ -1,7 +1,7 @@
 \section{Security analysis (STRIDE)}
 \label{sec:stride}
 
-STRIDE classifies threats as Spoofing, Tampering, Repudiation, Information disclosure, Denial of service and Elevation of privilege. \Cref{tab:stride} covers the eight threats of the assignment and three that our own review of the contract found (9, 10 and 11). ``Evidence'' marks a protection that we built and tested. The contract protections are tested on the Hardhat network only (\cref{sec:contract-tests}). On PoW and Clique we checked only the deployment, the roles and the RPC filter (\cref{sec:design}).
+STRIDE classifies threats as Spoofing, Tampering, Repudiation, Information disclosure, Denial of service and Elevation of privilege. \Cref{tab:stride} covers the eight threats of the assignment and three that our own review of the contract found (9, 10 and 11). ``Evidence'' marks a protection that we built and tested. The contract protections are tested on the Hardhat network only (\cref{sec:contract-tests}). On PoW and Clique we checked the deployment, the roles and the RPC filter, and ran the validation scenarios, including issuing, verifying, revoking and the refusal of an unauthorized account (\cref{sec:design,sec:validation}).
 
 \begingroup
 \footnotesize
