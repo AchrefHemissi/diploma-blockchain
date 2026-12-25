@@ -10,6 +10,8 @@ A registry on a private Ethereum-style blockchain where universities publish the
 ![Node 22+](https://img.shields.io/badge/Node.js-22%2B-3c873a)
 ![Status: feasibility study](https://img.shields.io/badge/status-feasibility%20study-lightgrey)
 
+📄 **[Read the report (PDF, work in progress)](docs/report.pdf)**
+
 > **A feasibility study on one machine, not a product.** The networks and the contract are built and measured. The issuer and verifier applications and the Merkle tooling are **not built yet**. See [Limits](#limits).
 
 ## The problem and the idea
@@ -174,6 +176,9 @@ cd network/pow
 
 **Clique network and deployment on a network: your own keys.** The folder `keys/` is **not** in the repository (it is git-ignored, with `.env` and the password files), and nobody should ever commit it. Create your own accounts, then rebuild the genesis file from their addresses:
 
+> [!WARNING]
+> `init.sh --force` erases the existing chain. Use it only on a new clone, never on a machine that already holds a deployed chain.
+
 ```bash
 npm run accounts:create               # needs Docker and openssl: creates keys/ and fills config/accounts.json
 npm run accounts:missing              # creates the 4 other multisig owners, never touches an existing key
@@ -192,4 +197,4 @@ Your accounts have different addresses from ours, so `config/accounts.json`, the
 
 The full list is in the [guide §14](docs/GUIDE.md#14-known-limits), and the report compares a private blockchain, a public network and a central database with a recommendation by situation.
 
-**More:** [full technical guide](docs/GUIDE.md) · [report sources](report/) · [consensus results](experiments/consensus/results/summary.md) · [resilience results](experiments/resilience/README.md) · [gas results](experiments/gas/results/summary.md) · [bibliography note](docs/bibliography/note.pdf)
+**More:** [full technical guide](docs/GUIDE.md) · [Read the report (PDF, work in progress)](docs/report.pdf) · [report sources](report/) · [consensus results](experiments/consensus/results/summary.md) · [resilience results](experiments/resilience/README.md) · [gas results](experiments/gas/results/summary.md) · [bibliography note](docs/bibliography/note.pdf)
