@@ -244,7 +244,7 @@ function explainError(e) {
   }
   const code = e && e.code;
   const text = String((e && (e.shortMessage || e.message)) || e);
-  if (["NETWORK_ERROR", "TIMEOUT", "SERVER_ERROR"].includes(code) || /ECONNREFUSED|ECONNRESET|ENOTFOUND|fetch failed|failed to detect network|socket hang up/i.test(text)) {
+  if (["NETWORK_ERROR", "TIMEOUT", "SERVER_ERROR"].includes(code) || /ECONNREFUSED|ECONNRESET|ENOTFOUND|fetch failed|failed to fetch|NetworkError when attempting|Load failed|failed to detect network|socket hang up/i.test(text)) {
     return { kind: "network", message: `Cannot reach the node: ${text}` };
   }
   const rpc = e && e.info && e.info.error;

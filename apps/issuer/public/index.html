@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diploma Issuer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>Diploma issuer <span class="tag">University</span></h1>
+      <p class="lead">Runs on this computer only. The PDFs and the owners' keys never leave it: only fingerprints (SHA-256) and Merkle roots are written to the blockchain. Every action needs two of the three University owners: one proposes, another checks and approves.</p>
+    </header>
+
+    <section class="card bar">
+      <label class="field"><span class="label">Network</span><select id="network"></select></label>
+      <label class="field"><span class="label">You are</span><select id="owner"></select></label>
+      <p class="hint" id="net-info"></p>
+    </section>
+
+    <section class="card" aria-labelledby="h-issue">
+      <h2 id="h-issue">Issue</h2>
+      <div class="choice" role="radiogroup">
+        <label><input type="radio" name="mode" value="issueBatch" checked> A whole class (one Merkle root)</label>
+        <label><input type="radio" name="mode" value="issue"> One diploma</label>
+      </div>
+      <label class="field drop">
+        <span class="label" id="issue-label">Diploma PDFs of the class</span>
+        <input type="file" id="issue-files" accept="application/pdf,.pdf" multiple>
+      </label>
+      <div class="actions">
+        <button type="button" id="issue-check" class="secondary" disabled>Check files</button>
+        <button type="button" id="issue-propose" disabled>Propose</button>
+      </div>
+      <div id="issue-out"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-proposals">
+      <div class="row">
+        <h2 id="h-proposals">Proposals of the University multisig</h2>
+        <button type="button" id="refresh" class="secondary small">Refresh</button>
+      </div>
+      <p class="hint">Before you approve, select the same PDFs: the app rebuilds the fingerprints and the root, and refuses if they differ from the proposal.</p>
+      <div id="proposals"></div>
+      <div id="approve-out" aria-live="polite"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-revoke">
+      <h2 id="h-revoke">Revoke one diploma</h2>
+      <label class="field drop"><span class="label">Diploma PDF</span><input type="file" id="revoke-pdf" accept="application/pdf,.pdf"></label>
+      <label class="field drop"><span class="label">Its Merkle proof (JSON) <span class="optional">only for a diploma issued with its class</span></span><input type="file" id="revoke-proof" accept="application/json,.json"></label>
+      <label class="field"><span class="label">Reason</span>
+        <select id="revoke-reason">
+          <option value="corrected">corrected: replaced by a corrected diploma</option>
+          <option value="fraud">fraud</option>
+          <option value="error">error: issued by mistake</option>
+          <option value="withdrawn">withdrawn</option>
+        </select>
+      </label>
+      <div class="actions"><button type="button" id="revoke-propose" disabled>Propose the revocation</button></div>
+      <div id="revoke-out"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-proofs">
+      <div class="row">
+        <h2 id="h-proofs">Proofs to send to the graduates</h2>
+        <button type="button" id="refresh-proofs" class="secondary small">Refresh</button>
+      </div>
+      <div id="proofs"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

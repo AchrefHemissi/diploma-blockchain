@@ -120,3 +120,33 @@ To check that the tests detect faults, we removed, one at a time, the chain id c
 We also ran the whole flow on a local Hardhat node: a batch, a single diploma, revocations, the refusals and the verifications. We read the registry through the real RPC filter with \texttt{eth\_call} restricted to the registry. Valid, Revoked and single diplomas were read through it, and a read of the multisig was refused, as designed.
 
 \paragraph{Limit.} The issuance scripts have not been run on PoW or Clique at the time of writing. No diploma has been issued there yet, so the proofs of those networks do not exist yet.
+
+\subsection{Application tests}
+\label{sec:app-tests}
+
+\fpath{test/apps.test.js} runs 12 tests on the Hardhat network. For the verifier, they check the configuration built from the deployment files, the browser bundle, and the answers Valid, Revoked, invalid, Unknown and network error, plus a node on the wrong chain. For the issuer server, they check the whole HTTP flow: preview, a class proposed by one owner and approved by another, the refusals (proposer approving, 11 PDFs instead of 12, no PDF, wrong PDF, wrong reason, issuing again), proofs that download and verify, and the protections (another site's origin, a non-JSON request, a foreign host, an owner without key, bad file names, paths outside the proofs). The whole suite has 103 tests, all passing. Removing the origin check, the host check or the hiding of temporary paths each makes a test fail.
+
+We also drove both pages in a real browser (headless Chrome, through the DevTools protocol) on a local node. The issuer flow worked end to end, and the verifier gave the expected answer in the six cases of \cref{tab:ui-run}.
+
+\begin{table}[H]
+\centering
+\caption{The verifier page in a real browser, on a local node, after a class was issued and diploma~05 revoked with the issuer page.}
+\label{tab:ui-run}
+% source: headless Chrome run of apps/verifier (see PR of the applications)
+\begin{tabularx}{\textwidth}{@{}Xl@{}}
+\toprule
+Input & Result shown \\
+\midrule
+Diploma 03 and its proof & VALID \\
+Diploma 05 and its proof & REVOKED, reason fraud \\
+Diploma 03 with one byte changed, and its proof & UNKNOWN / INVALID \\
+Diploma 03 and the proof of diploma 04 & UNKNOWN / INVALID \\
+Diploma 03 without a proof (never issued alone) & UNKNOWN / INVALID \\
+Diploma 03 on PoW, filter not running & NETWORK ERROR \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+This browser run found two bugs that the unit tests could not see, and both are fixed. After an approval, the page reloaded the list of proposals four seconds later and wiped the file selection of the next owner. And \emph{Verify} could run before a file chosen just before had been read.
+
+\paragraph{Limit.} The applications have not been used on PoW or Clique at the time of writing.
