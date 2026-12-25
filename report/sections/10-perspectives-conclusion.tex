@@ -4,7 +4,7 @@
 \subsection{Perspectives}
 
 \begin{itemize}
-  \item \textbf{Finish the registry.} Deploy the contract on both networks, write the Merkle tooling and the two applications, and measure the gas of single and batch issuance (\cref{sec:design,sec:functional,sec:results}).
+  \item \textbf{Finish the registry.} Run the validation scenarios (issue, verify, revoke) on both networks, write the Merkle tooling and the two applications, and measure the gas of single and batch issuance (\cref{sec:design,sec:functional,sec:results}).
   \item \textbf{Harden the keys.} A multisig or hardware key for the issuer and the admin, and monitoring of issuance events.
   \item \textbf{Variant B.} We did not build it because public deployment was out of scope. A next step is to deploy the same contract on a public Ethereum test network, use a published list of trusted issuers, and measure the time to inclusion and to finality. This would remove the dependence on old Geth and give finality.
   \item \textbf{More signers on separate hosts.} Run three or more signers on different machines. This tolerates one failure and makes the independence of signers real.
