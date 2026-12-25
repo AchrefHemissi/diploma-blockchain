@@ -23,6 +23,20 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{cleveref}
 
+
+% Common style of the diagrams: readable in black and white (shape, line style and words carry the meaning).
+\tikzset{
+  bx/.style={draw,rounded corners=3pt,thick,align=center,minimum height=0.9cm,inner sep=4pt,font=\footnotesize},
+  bxa/.style={bx,fill=blue!8},
+  bxg/.style={bx,fill=green!10},
+  bxy/.style={bx,fill=yellow!15},
+  bxr/.style={bx,fill=red!10,dashed},
+  bxw/.style={bx,fill=white},
+  ar/.style={-{Stealth[length=2mm]},thick},
+  arx/.style={-{Stealth[length=2mm]},thick,dashed},
+  lbl/.style={font=\footnotesize,align=center},
+  grp/.style={draw=gray,dotted,rounded corners=6pt,inner sep=7pt}
+}
 \addbibresource{references.bib}
 \graphicspath{{figures/}}
 \setlist{itemsep=2pt,topsep=4pt}
@@ -74,6 +88,7 @@
 \input{sections/06-functional-tests}
 \input{sections/07-experimental-results}
 \input{sections/08-stride}
+\input{sections/09-alternatives}
 \input{sections/09-limits}
 \input{sections/10-perspectives-conclusion}
 
@@ -83,5 +98,6 @@
 \appendix
 \input{sections/appendix-states}
 \input{sections/appendix-gas}
+\input{sections/appendix-notes}
 
 \end{document}

@@ -3,28 +3,37 @@
 
 \subsection{The problem}
 
-A diploma is a document that a third party must be able to trust. A recruiter or a foreign university receives a PDF and has two questions. Was this document really issued by the university? Was it changed after it was issued? A PDF alone answers neither. Anyone can edit one, and a forged copy looks like the original.
-
-Today the usual answer is to contact the university or to use a central service. This works, but it depends on one party being online, willing to answer and honest. The check is also slow when the university is in another country.
+A recruiter or a foreign university receives a diploma as a PDF and has two questions: did the university issue it, and was it changed afterwards? The file alone answers neither, because anyone can edit a PDF. The usual answer is to ask the university or a central service. This depends on one party being online, willing to answer and honest, and it is slow across borders.
 
 \subsection{The idea}
 
-A hash function maps a file to a short fixed-size value. If one bit of the file changes, the hash changes. We publish only the SHA-256 hash of each diploma on a shared registry. A recruiter hashes the PDF they received and looks for that hash in the registry. If the hash is there, the file is the one the university issued. If it is not, the file is unknown or was modified.
+A hash function maps a file to a short value that changes if one bit of the file changes. We publish only the SHA-256 hash of each diploma in a shared registry. The recruiter hashes the PDF and looks for the hash (\cref{fig:journey}). For a whole class, the university publishes one value, the Merkle root of the tree built over all the hashes of the class, and each graduate keeps a short proof that links their hash to that root.
 
-For a whole class, the university can publish a single value: the Merkle root of the tree built over all hashes of the class. Each graduate then receives a short proof that links their hash to that root.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=3mm]
+\node[bxa,minimum width=2.2cm] (p1) at (0,1.3) {Diploma\\PDF};
+\node[bxw,minimum width=2.2cm] (h1) at (3.1,1.3) {SHA-256\\hash};
+\node[bxw,minimum width=2.4cm] (i1) at (6.3,1.3) {\texttt{issue(hash)}\\or \texttt{issueBatch(root)}};
+\node[bxy,minimum width=2.6cm,minimum height=1.4cm] (bc) at (10,0) {\textbf{Registry}\\on the blockchain\\hashes and roots only};
+\node[bxa,minimum width=2.2cm] (p2) at (0,-1.3) {PDF received\\by the recruiter};
+\node[bxw,minimum width=2.2cm] (h2) at (3.1,-1.3) {SHA-256\\hash};
+\node[bxw,minimum width=2.4cm] (v2) at (6.3,-1.3) {\texttt{verify(...)}\\free read};
+\node[bxg,minimum width=2.4cm] (res) at (13.4,-1.3) {Valid, Revoked\\or Unknown};
+\draw[ar] (p1) -- (h1); \draw[ar] (h1) -- (i1); \draw[ar] (i1) -- (bc);
+\draw[ar] (p2) -- (h2); \draw[ar] (h2) -- (v2); \draw[ar] (v2) -- (bc);
+\draw[ar] (bc) -- (res);
+\node[lbl,anchor=south west] at (-1.1,2) {University (writes, paid, 2 of 3 keys)};
+\node[lbl,anchor=north west] at (-1.1,-2) {Recruiter (reads, free, no account)};
+\end{tikzpicture}
+\caption{The journey of a diploma. The PDF and the personal data never leave the computers; only a hash or a root is written.}
+\label{fig:journey}
+\end{figure}
 
-Two design rules follow from this idea:
-\begin{itemize}
-  \item The PDF and the personal data (name, student number) never go on the registry. Only hashes do.
-  \item Verification is a read. It needs no account, no transaction and no fee.
-\end{itemize}
+Two rules follow. The PDF and the personal data never go on the registry, and verification is a read that needs no account, no transaction and no fee.
 
 \subsection{Scope of the project}
 
-This project studies whether this can be built and what it costs. It is a feasibility study, not a product. We built the part of the system that carries the registry: a three-node private blockchain, in two versions that differ only by their consensus protocol (Proof of Work and Clique Proof of Authority), a read-only access point for verifiers, the registry contract and the two 2-of-3 multisigs of the Ministry and the University, deployed on both networks. We measured the two versions, measured the gas of the contract, and tested how the networks behave when a node stops or the network is split. The Merkle tooling and the two applications are not built yet.
+This is a feasibility study, not a product. We built the registry and its network: a three-node private blockchain in two versions that differ only by their consensus protocol (Proof of Work and Clique Proof of Authority), a read-only access point for verifiers, the registry contract, and the two 2-of-3 multisigs of the Ministry and the University, deployed on both networks. We measured the consensus protocols and the gas of the contract, and tested how the networks behave when a node stops or the network is split. The Merkle tooling and the two applications are not built yet.
 
-We considered three variants. Variant A is the private consortium blockchain described in this report, and the only one we build. Variant B is the same contract on a public Ethereum network. We did not build it, because public deployment is outside the scope of the assignment. Variant C is a traditional centralized system, which we did not build either. This report covers Variant A in detail and discusses B and C when we compare the options (\cref{sec:limits}).
-
-\subsection{Organization of the report}
-
-\Cref{sec:sota} reviews existing systems and the question of whether a blockchain is needed. \Cref{sec:architecture,sec:choices,sec:design} present the architecture, the technical choices and the implementation. \Cref{sec:functional,sec:results} give the functional tests and the experimental results. \Cref{sec:stride} analyses the security with the STRIDE method. \Cref{sec:limits,sec:conclusion} list the limits and the perspectives. Parts that are not written yet are marked with a yellow TODO box.
+We considered three variants: A, the private consortium blockchain of this report; B, the same contract on a public Ethereum network, which we designed but did not build (\cref{sec:public}); and C, a traditional central system. \Cref{sec:alternatives} compares them and gives a recommendation. \Cref{sec:sota} reviews existing systems, \cref{sec:architecture,sec:choices,sec:design} present the system, \cref{sec:functional,sec:results,sec:stride} test, measure and analyse it, and \cref{sec:limits,sec:conclusion} give the limits and the perspectives. Yellow TODO boxes mark parts not written yet.

@@ -82,14 +82,7 @@ Runs used & 10 & 10 \\
 \label{fig:confirmation}
 \end{figure}
 
-\paragraph{Limits of these numbers.}
-\begin{itemize}
-  \item One machine, empty blocks, a machine that was not isolated.
-  \item The wall-clock block time is a coarse estimate. A 2-minute window holds about 15 PoW blocks or 23 Clique blocks, so one block more or less moves it by about 7\,\% or 4\,\%. In PoW run 6, the window held only 5 blocks (23.84 s per block) while the timestamp gaps averaged 9.77 s. This single window explains most of the 4.92 s spread. The timestamp gaps are the better block-time figure. (\fpath{experiments/consensus/README.md})
-  \item The timers of this WSL2 setup run about 3\,\% faster than real time (\fpath{experiments/conditions.md}). A nominal 120 s window lasts about 116 s. The CPU percentages are not affected. Block times in seconds use the real-time clock.
-  \item PoW run 5 was repeated: in the first attempt the real-time clock jumped forward by about 6 minutes and caused a false timeout. The first attempt is kept in \fpath{experiments/consensus/excluded/} and is not in the averages.
-  \item PoW CPU rose slightly over the campaign (University 97.8\,\% in run 1, about 99.7\,\% in runs 8 to 10). We observed it and did not investigate it.
-\end{itemize}
+\paragraph{Limits of these numbers.} One machine, empty blocks, and a machine that was not isolated. The wall-clock block time is a coarse estimate, because a 2-minute window holds only about 15 PoW or 23 Clique blocks; the gaps between block timestamps are the better figure. The timer and clock problems are in \cref{app:notes}.
 
 \subsection{Resilience tests}
 \label{sec:resilience}
@@ -98,7 +91,7 @@ Runs used & 10 & 10 \\
 
 \paragraph{Limit of all tests.} One run per test and network. The numbers show what happened in that run, not how much it varies. For PoW, block production is random and one run says little about a typical block time.
 
-\paragraph{Repeated runs.} The first PoW runs of tests a and b lasted about 297 s instead of 120 s, and the first PoW run of test e hung. The cause was a bare \texttt{wait} in the helper \texttt{state()} of \fpath{lib.sh}, which also waited for the background traffic script. After the fix, the three tests were repeated. The first attempts are kept in folders ending in \fpath{-INVALID} with a \fpath{REASON.txt} and are not used here. Tests c and d were not affected.
+\paragraph{Repeated runs.} Three PoW tests were repeated after a script fault; the first attempts are not used (\cref{app:notes}).
 
 \subsubsection{Test a: stop the Verifier}
 
@@ -266,7 +259,7 @@ For diplomas, this means that a stopped signer blocks \emph{issuance and revocat
 
 \Cref{sec:onoff} explains why most of the work is kept off the chain. \paragraph{Protocol.} We measure \texttt{gasUsed} in the receipts of real transactions (\fpath{experiments/gas/measure.js}); no number is computed or estimated. On the Hardhat network, for $N \in \{1, 10, 50, 100\}$, we issue $N$ diplomas (a) one by one with \texttt{issue()} and (b) as one Merkle batch with \texttt{issueBatch()}. Each case is repeated 10 times on new contracts with new random 32-byte hashes, in two ways: \textbf{direct}, where the issuer calls the registry itself, and \textbf{through the University multisig}, where every call is a proposal of two transactions, \texttt{propose} (owner 1) and \texttt{approve} (owner 2, which runs the call). One by one through the multisig means one proposal per diploma. We use the first batch of a contract (the worst case, \texttt{batchCount} goes from 0 to 1) in the main table. The first proposal of a multisig costs about 17\,000 gas more (it starts the proposal counter), so each multisig first runs one warm-up proposal that is not counted. The revocation reason is \texttt{withdrawn}. A short check repeats three cases on Clique with separate test contracts.
 
-\paragraph{Results.} \Cref{tab:gas} gives the cost of issuance in both ways and \cref{fig:gas} shows it. The numbers of the revocations, the second batch, the proof length, the comparison with version 2 and the Clique check are in \cref{app:gas}.
+\paragraph{Results.} \Cref{tab:gas} gives the cost of issuance in both ways and \cref{fig:gas} shows it. The numbers of the revocations, the second batch, the proof length and the Clique check are in \cref{app:gas}.
 
 \begin{table}[H]
 \centering
@@ -300,7 +293,7 @@ $N$ & Direct & Multisig & Direct & Multisig & Direct & Multisig \\
 
 \paragraph{Interpretation.}
 \begin{itemize}
-  \item \textbf{Issuing with direct calls did not change from version 2.} Each \texttt{issue()} still used about 48\,401 gas and a first batch about 93\,525 gas, whatever $N$ (a revocation costs about 288 gas more, because of the check of the reason).
+  \item \textbf{A direct \texttt{issue()} costs about 48\,401 gas and a first batch about 93\,525 gas, whatever $N$.} A revocation costs about 75\,150 gas.
   \item \textbf{The multisig costs 5.25 times more gas for each single issue.} One diploma issued through the multisig used 254\,148 gas, against 48\,401 directly: 149\,281 for \texttt{propose}, which stores the call, and 104\,867 for \texttt{approve}, which also runs the call. One by one, 100 diplomas cost 25\,414\,731 gas.
   \item \textbf{A batch needs only 2 transactions for the whole class, so it becomes more useful.} A batch is one proposal, whatever its size: 323\,968 gas for the first batch (171\,875 + 152\,093), about 230\,000 gas more than directly. At $N=100$ the batch is 78.4 times cheaper than one by one through the multisig, against 51.8 times directly. Among the sizes we tested, the batch is cheaper from $N=10$ in both ways; a batch of one diploma costs more than a single issue. The $N$ hashes never reach the chain.
   \item \textbf{In return,} each student must keep a JSON proof (about 6.4 hashes at $N=100$), and revoking a batch diploma costs more than revoking a single one; through the multisig the proof is part of the stored call, so the extra grows with its length (\cref{tab:gas-revoke}).

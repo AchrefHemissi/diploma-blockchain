@@ -3,69 +3,93 @@
 
 \subsection{Proof of Work and Clique}
 
-We built the same three-node network with two consensus protocols and measured both.
+We built the same three-node network with the two consensus protocols that a private Geth network supports, and measured both.
 
 \paragraph{Proof of Work (Ethash).} Miners search for a value that makes the block hash small enough. The difficulty adjusts to keep the block time near a target. Miners keep working whether or not there is anything to record.
 
 \paragraph{Clique (Proof of Authority).} A fixed list of signers produces blocks in turn, one block every \texttt{period} seconds. A signer may sign at most one block out of every $\lfloor N/2\rfloor+1$ consecutive blocks \cite{eip225}. Security comes from trusting the signers, not from computation.
 
-\paragraph{Why compare them.} The two are the consensus options that a private Geth network supports. Our argument for the final choice is not speed. A diploma registry is written to rarely, one class at a time, and a verification is a read. So the main criterion is what the network costs while it is idle. Block time is a secondary criterion, because waiting a few seconds longer for a confirmation (\cref{sec:results}) matters little when a diploma is issued once and verified later. The measurements are in \cref{sec:results}.
+\paragraph{Decision criterion.} A diploma registry is written rarely, one class at a time, and a verification is a read. The main criterion is therefore what the network costs while it is idle (\cref{sec:results}). Block time is secondary: waiting a few seconds longer for a confirmation matters little when a diploma is issued once and verified later.
 
-\subsection{Two signers}
+\paragraph{No finality.} Neither protocol gives finality here: a recent block can be replaced by a reorganization, and our split test shows it on both networks (\cref{tab:tcd}). A client must wait for several confirmations before it trusts a transaction; our scripts wait for three.
 
-Clique runs with two signers: the University and the Ministry. This gives an independent witness (\cref{sec:architecture}), but with $N=2$ the rule above means that the two must alternate. If one stops, the other signs one more block and production halts. Reads keep working. We chose this on purpose and tested it (\cref{sec:results}). A larger consortium would use more signers. With $N=3$, one signer may be down and the chain continues.
+\subsection{Two signers, and what a hacked signer can do}
+
+Clique runs with two signers, the University and the Ministry, so that neither institution can write the chain alone (\cref{sec:architecture}). With $N=2$ the rule above means that the two must alternate (\cref{fig:clique}). If one stops, the other signs one more block and production halts, while reads keep working; we tested this (test e). A larger consortium would use more signers: with $N=3$, one can be down.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\tikzset{blk/.style={draw,thick,minimum width=0.75cm,minimum height=0.75cm,font=\small,inner sep=1pt,fill=blue!8},
+  bad/.style={blk,dashed,fill=red!10},
+  nxt/.style={blk,dashed,fill=white},
+  row/.style={font=\footnotesize\bfseries,anchor=east},
+  say/.style={font=\footnotesize,text width=6.3cm,anchor=west}}
+\def\dx{1.05}
+% (a)
+\node[row] at (-0.55,5.1) {(a) Normal};
+\foreach \i/\n in {0/U,1/M,2/U,3/M,4/U}{\node[blk] (a\i) at (\i*\dx,5.1) {\n};}
+\foreach \i/\j in {0/1,1/2,2/3,3/4}{\draw[ar] (a\i) -- (a\j);}
+\node[say] at (5.2,5.1) {The two signers alternate. Each signs one block out of two.};
+% (b)
+\node[row] at (-0.55,3.4) {(b) Ministry stopped};
+\foreach \i/\n in {0/U,1/M,2/U}{\node[blk] (b\i) at (\i*\dx,3.4) {\n};}
+\node[nxt] (b3) at (3*\dx,3.4) {?};
+\draw[ar] (b0) -- (b1); \draw[ar] (b1) -- (b2); \draw[arx] (b2) -- (b3);
+\node[say] at (5.2,3.4) {The University may not sign twice in a row. The chain halts. Reads still work.};
+% (c)
+\node[row] at (-0.55,1.7) {(c) One signer hacked};
+\node[blk] (c0) at (0,1.7) {U}; \node[blk] (c1) at (\dx,1.7) {M}; \node[bad] (c2) at (2*\dx,1.7) {U!};
+\node[nxt] (c3) at (3*\dx,1.7) {?};
+\draw[ar] (c0) -- (c1); \draw[ar] (c1) -- (c2); \draw[arx] (c2) -- (c3);
+\node[say] at (5.2,1.7) {\textbf{Can:} sign every other block, or stop signing. \textbf{Cannot:} extend or rewrite the chain alone. Its signer key has no role in the contract.};
+% (d)
+\node[row] at (-0.55,0) {(d) Both hacked};
+\node[bad] (d0) at (0,0) {U!}; \node[bad] (d1) at (\dx,0) {M!}; \node[bad] (d2) at (2*\dx,0) {U!}; \node[bad] (d3) at (3*\dx,0) {M!};
+\draw[ar] (d0) -- (d1); \draw[ar] (d1) -- (d2); \draw[ar] (d2) -- (d3);
+\node[say] at (5.2,0) {Together they alternate on a new chain and rewrite history. This is the collusion limit of two signers.};
+\end{tikzpicture}
+\caption{Clique with two signers. U: University, M: Ministry, ?: no block can follow; !: hacked.}
+\label{fig:clique}
+\end{figure}
+
+A signer key is only a node key: it seals blocks but holds no contract role (\cref{tab:keys}). A hacked institution therefore loses its own signing, not the registry.
 
 \subsection{A read-only Verifier}
 
-The Verifier exists so that anyone can query and verify. It holds no key, signs nothing and has no published port. Its job is to hold a full copy of the chain and to check every block. This is why reads still work when production is halted: the Verifier, the University and the Ministry each keep the whole chain.
+The Verifier holds no key, signs nothing and has no published port. It keeps a full copy of the chain and checks every block, which is why reads still work when production is halted.
 
 \subsection{Geth 1.11.6}
 
-We use Geth 1.11.6 (Docker image \texttt{ethereum/client-go:v1.11.6}). It is the last line that supports both protocols: Geth 1.12 dropped proof of work \cite{geth112} and Geth 1.14 removed Clique mining \cite{geth114}. The consequence is an old client that no longer receives security updates. We accept this for a study network and list it as a limit (\cref{sec:limits}).
-
-The Solidity compiler is set to the \texttt{paris} EVM version, because the genesis files enable forks only up to London and the \texttt{PUSH0} instruction (Shanghai) is not available.
+We use Geth 1.11.6 (\texttt{ethereum/client-go:v1.11.6}), the last line that supports both protocols: Geth 1.12 dropped proof of work \cite{geth112} and Geth 1.14 removed Clique mining \cite{geth114}. The price is a client that no longer receives security updates (\cref{sec:limits}). The Solidity compiler targets the \texttt{paris} EVM version, because the genesis files enable forks only up to London and \texttt{PUSH0} (Shanghai) is not available.
 
 \subsection{What runs on-chain and what runs off-chain}
 \label{sec:onoff}
 
-The registry does very little on the chain. Most of the work is done on a normal computer, and the chain receives only the result. \Cref{tab:onoff} lists the steps (the batch format is in \cref{sec:contract}).
+Most of the work runs on a normal computer, and the chain receives only the result (\cref{fig:onoff}).
 
-\begin{table}[H]
+\begin{figure}[htbp]
 \centering
-\footnotesize
-\caption{Where each step runs.}
-\label{tab:onoff}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.8cm}X@{}}
-\toprule
-Step & Where & Why \\
-\midrule
-Hash the PDF & Off-chain & The contract cannot open a file; the PDF must stay private \\
-Build the Merkle tree and the root & Off-chain & The same root can be computed for free on any computer \\
-Create the proofs & Off-chain & A proof needs the other hashes, which the chain does not keep \\
-Store the root, or a single hash & On-chain & This is the public, permanent record that the issuer vouches for \\
-Check a proof & On-chain code, read for free with \texttt{eth\_call} & Anyone gets the same answer from the chain, and no transaction is needed \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\begin{tikzpicture}
+\node[bxa,text width=5.4cm,minimum height=3.0cm,align=left,anchor=north west] (off) at (0,0) {\textbf{Off-chain}\\ any computer: free, private\\[3pt]
+$\bullet$ hash the PDF\\ $\bullet$ build the Merkle tree and the root\\ $\bullet$ create the proofs\\ $\bullet$ keep the tree or the PDFs};
+\node[bxy,text width=5.4cm,minimum height=3.0cm,align=left,anchor=north west] (on) at (8.6,0) {\textbf{On-chain}\\ public, permanent, paid\\[3pt]
+$\bullet$ store one hash or one root\\ $\bullet$ check a proof (free read)\\ $\bullet$ roles, revocations, dates};
+\draw[ar] (off.east |- 0,-1.0) -- node[above,lbl]{one hash or one root} (on.west |- 0,-1.0);
+\draw[ar] (on.west |- 0,-2.2) -- node[above,lbl]{answer} (off.east |- 0,-2.2);
+\end{tikzpicture}
+\caption{Who does what. The contract cannot open a file, cannot rebuild a tree and does not keep the individual hashes of a batch.}
+\label{fig:onoff}
+\end{figure}
 
-\paragraph{Why not do everything in the contract.} Each of the three off-chain steps would be a bad idea on the chain.
-\begin{itemize}
-  \item \textbf{Hashing the PDF.} A contract cannot open a file. To hash a PDF on the chain, the whole file would have to be sent in a transaction. It would then be public and permanent, with the names and the grades in it. Our assignment forbids personal data in clear on the chain. It would also be expensive: sending 100\,KB of data costs about 1.6 million gas, at 16 gas per non-zero byte \cite{eip2028}.
-  \item \textbf{Building the tree.} It is possible, but every node would repeat the work and the issuer would pay for it, whereas a computer computes the same root for free.
-  \item \textbf{Creating the proofs.} A proof needs the hashes of the other diplomas of the batch, and a root cannot be reversed to get them back. The contract would have to keep all $N$ hashes. Storing a new value in an empty storage slot costs 20\,000 gas \cite{eip2200} plus 2\,100 gas for the first access to that slot \cite{eip2929}, so 22\,100 gas. For $N=100$ this is about 2.2 million gas. And a contract that holds all the hashes could simply look each one up, so the tree would be useless.
-\end{itemize}
+Each off-chain step would be a bad idea on the chain. Hashing a PDF there means sending the whole file, public and permanent, with names and grades in it, which our assignment forbids; 100\,KB would also cost about 1.6 million gas at 16 gas per non-zero byte \cite{eip2028}. Storing the $N=100$ hashes of a class would cost about 2.2 million gas, at 22\,100 gas for a new storage slot \cite{eip2200,eip2929}, and a contract that holds every hash could look each up, so the tree would be useless. These two figures are \emph{calculated}, not measured. The measured first batch costs about 93\,500 gas whatever its size (\cref{sec:gas}), 17 and 24 times less.
 
-These two figures (1.6 and 2.2 million gas) are \emph{calculated} from the gas rules, not measured. They are only the cost of the data or of the storage, without the other costs of a transaction. For comparison, the batch that we measured costs about 93\,500 gas whatever its size (\cref{sec:gas}). The two calculated figures are about 17 and 24 times larger.
-
-\paragraph{Why this is safe.} The contract does not trust the script that builds the batch. A changed PDF gives another hash. A changed proof does not lead to the stored root, so \texttt{verifyBatch} answers ``unknown''. Only an account with \texttt{ISSUER\_ROLE} can store a root. To check a diploma, the contract needs only the root, the hash of the diploma and the proof. The limit is that the contract cannot know whether the issuer put a false diploma in the batch. It takes the root as given, and it does not even check the number of diplomas. This is the case of an authorized issuer who acts in bad faith (threat 4 in \cref{tab:stride}).
-
-\paragraph{In short.} The heavy work is done off the chain, and only the root and the verification are on the chain, because work on the chain is public, permanent and paid for.
+The contract does not trust the script that builds a batch: a changed PDF gives another hash, a changed proof does not lead to the stored root, and only \texttt{ISSUER\_ROLE} can store a root. The limit is that the contract cannot know whether an authorized issuer put a false diploma in the batch (threat 4 in \cref{tab:stride}).
 
 \subsection{Other choices}
 
 \begin{itemize}
-  \item Both networks use a different \texttt{chainId} (42 for PoW, 43 for Clique), so they can never mix.
-  \item Peers are fixed: \texttt{--nodiscover} and static peers in \fpath{config.toml}. Geth 1.11 ignores \fpath{static-nodes.json}, so \fpath{config.toml} is what reconnects peers after a restart.
-  \item Static Docker IP addresses keep the \texttt{enode} URLs stable.
-  \item The tooling is JavaScript (Node.js, ethers v6, Hardhat), so that one language covers scripts, tests and the browser verifier, where SHA-256 runs locally and the PDF is never uploaded.
+  \item Different \texttt{chainId}s (42 for PoW, 43 for Clique) so that the networks can never mix.
+  \item Fixed peers: \texttt{--nodiscover} and static peers in \fpath{config.toml} (Geth 1.11 ignores \fpath{static-nodes.json}). Static Docker IP addresses keep the \texttt{enode} URLs stable.
+  \item JavaScript (Node.js, ethers v6, Hardhat) for scripts, tests and the browser verifier, where SHA-256 runs locally and the PDF is never uploaded.
 \end{itemize}

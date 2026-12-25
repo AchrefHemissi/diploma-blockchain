@@ -56,20 +56,19 @@ The contract enforces these roles (\cref{sec:contract}). One account can never h
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[
-  k/.style={draw,rounded corners=2pt,minimum width=1.7cm,minimum height=0.6cm,align=center,font=\scriptsize,fill=blue!8},
-  b/.style={draw,rounded corners=3pt,thick,align=center,minimum height=1.4cm,minimum width=2.6cm},
-  >={Stealth[length=2mm]}
-]
-\node[k] (k1) at (0,0.9) {key 1};
-\node[k] (k2) at (0,0) {key 2};
-\node[k] (k3) at (0,-0.9) {key 3};
-\node[b,fill=green!10] (ms) at (4,0) {\textbf{MultiSig}\\2 of 3 must agree};
-\node[b,fill=yellow!15] (reg) at (9,0) {\textbf{CertificateRegistry}\\sees only the address\\of the multisig};
-\draw[->] (k1) -- (ms); \draw[->] (k2) -- (ms); \draw[->] (k3) -- (ms);
-\draw[->,thick] (ms) -- node[above,font=\scriptsize]{call} (reg);
+\begin{tikzpicture}
+\node[bxa,minimum width=1.6cm] (k1) at (0,0.9) {key 1};
+\node[bxa,minimum width=1.6cm] (k2) at (0,-0.1) {key 2};
+\node[bxw,minimum width=1.6cm,dashed] (k3) at (0,-1.1) {key 3\\ \scriptsize not used};
+\node[bxg,minimum width=2.8cm,minimum height=1.6cm] (ms) at (5.2,0) {\textbf{MultiSig}\\2 of 3 must agree};
+\node[bxy,minimum width=3.2cm,minimum height=1.6cm] (reg) at (10.6,0) {\textbf{CertificateRegistry}\\sees only the address\\of the multisig};
+\draw[ar] (k1.east) -- node[above,lbl,sloped]{1. propose} (ms.150);
+\draw[ar] (k2.east) -- node[below,lbl,sloped]{2. approve} (ms.210);
+\draw[ar] (ms) -- node[above,lbl]{3. call} (reg);
+\node[bxr,text width=6.2cm,align=left,anchor=north west] at (-0.8,-2.2) {\textbf{One key stolen:} the thief can propose, but a second owner must approve, so nothing runs. The two others replace the key.};
+\node[bxr,text width=6.2cm,align=left,anchor=north west] at (6.1,-2.2) {\textbf{One key lost:} the two other owners still agree, and replace the lost key with \texttt{replaceOwner}. The address does not change.};
 \end{tikzpicture}
-\caption{Three keys, one multisig, the registry. The same contract is deployed twice: the Ministry multisig holds the admin role and the University multisig holds the issuer role.}
+\caption{The multisig: propose, approve, call, and what a stolen or a lost key changes. The same contract is deployed twice: the Ministry multisig holds the admin role and the University multisig the issuer role.}
 \label{fig:multisig}
 \end{figure}
 
