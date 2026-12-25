@@ -10,10 +10,13 @@ const Status = { Unknown: 0n, Valid: 1n, Revoked: 2n };
 const h = (s) => ethers.sha256(ethers.toUtf8Bytes(s));
 const tree = (hashes) => StandardMerkleTree.of(hashes.map((x) => [x]), ["bytes32"]);
 
+// Delay of an admin handover (same value as scripts/deploy.js)
+const ADMIN_DELAY = 2 * 24 * 3600;
+
 describe("CertificateRegistry", () => {
   async function deploy() {
     const [admin, issuer, outsider, issuer2] = await ethers.getSigners();
-    const registry = await ethers.deployContract("CertificateRegistry", admin);
+    const registry = await ethers.deployContract("CertificateRegistry", [ADMIN_DELAY], admin);
     const ISSUER_ROLE = await registry.ISSUER_ROLE();
     await registry.grantRole(ISSUER_ROLE, issuer.address);
     await registry.grantRole(ISSUER_ROLE, issuer2.address);
@@ -37,9 +40,7 @@ describe("CertificateRegistry", () => {
     await expect(registry.connect(issuer).issue(cert))
       .to.emit(registry, "CertificateIssued")
       .withArgs(cert, issuer.address);
-    const stored = await registry.certificates(cert);
-    expect(stored.issuer).to.equal(issuer.address);
-    expect(stored.issuedAt).to.equal(await time.latest());
+    expect(await registry.certificates(issuer.address, cert)).to.equal(await time.latest());
   });
 
   it("2. rejects double issuance", async () => {
@@ -65,13 +66,13 @@ describe("CertificateRegistry", () => {
     await registry.connect(issuer).issue(cert);
     const issuedAt = await time.latest();
 
-    const [status, who, at, reason] = await registry.verify(cert);
+    const [status, who, at, reason] = await registry.verify(issuer.address, cert);
     expect(status).to.equal(Status.Valid);
     expect(who).to.equal(issuer.address);
     expect(at).to.equal(issuedAt);
     expect(reason).to.equal("");
 
-    const unknown = await registry.verify(h("diploma-1 (modified)"));
+    const unknown = await registry.verify(issuer.address, h("diploma-1 (modified)"));
     expect([...unknown]).to.deep.equal([Status.Unknown, ethers.ZeroAddress, 0n, ""]);
   });
 
@@ -93,7 +94,7 @@ describe("CertificateRegistry", () => {
     await registry.connect(issuer).issue(cert);
     const issuedAt = await time.latest();
     await registry.connect(issuer).revoke(cert, "corrected");
-    const [status, who, at, reason] = await registry.verify(cert);
+    const [status, who, at, reason] = await registry.verify(issuer.address, cert);
     expect(status).to.equal(Status.Revoked);
     expect(who).to.equal(issuer.address);
     expect(at).to.equal(issuedAt);
@@ -133,9 +134,10 @@ describe("CertificateRegistry", () => {
       const { registry, issuer, issuer2, admin, hashes, t } = await loadFixture(deployWithBatch);
       const cert = h("diploma-1");
       await registry.connect(issuer).issue(cert);
+      // records are per issuer: issuer2 never issued `cert`, so for issuer2 it is unknown
       await expect(registry.connect(issuer2).revoke(cert, "x")).to.be.revertedWithCustomError(
         registry,
-        "NotOriginalIssuer"
+        "UnknownCertificate"
       );
       await expect(
         registry.connect(issuer2).revokeFromBatch(1, hashes[0], t.getProof([hashes[0]]), "x")
@@ -145,7 +147,7 @@ describe("CertificateRegistry", () => {
         registry,
         "AccessControlUnauthorizedAccount"
       );
-      expect((await registry.verify(cert)).status).to.equal(Status.Valid);
+      expect((await registry.verify(issuer.address, cert)).status).to.equal(Status.Valid);
     });
 
     it("revokes one diploma of a batch; the others stay valid", async () => {
@@ -206,7 +208,7 @@ describe("CertificateRegistry", () => {
         "AccessControlUnauthorizedAccount"
       );
       // diplomas issued before the role was removed stay valid
-      expect((await registry.verify(h("diploma-1"))).status).to.equal(Status.Valid);
+      expect((await registry.verify(outsider.address, h("diploma-1"))).status).to.equal(Status.Valid);
     });
 
     it("lets only the admin manage roles", async () => {
@@ -250,7 +252,7 @@ describe("CertificateRegistry", () => {
       await expect(registry.connect(issuer).revoke(cert, ""))
         .to.emit(registry, "CertificateRevoked")
         .withArgs(cert, issuer.address, "");
-      expect((await registry.verify(cert)).status).to.equal(Status.Revoked);
+      expect((await registry.verify(issuer.address, cert)).status).to.equal(Status.Revoked);
     });
   });
 
@@ -287,7 +289,7 @@ describe("CertificateRegistry", () => {
         registry,
         "AlreadyRevoked"
       );
-      expect((await registry.verify(cert)).reason).to.equal("first");
+      expect((await registry.verify(issuer.address, cert)).reason).to.equal("first");
 
       const proof = t.getProof([hashes[2]]);
       await registry.connect(issuer).revokeFromBatch(1, hashes[2], proof, "first");
@@ -297,14 +299,22 @@ describe("CertificateRegistry", () => {
       );
     });
 
-    it("never re-issues a revoked hash individually", async () => {
-      const { registry, issuer, issuer2 } = await loadFixture(deploy);
+    it("never lets an issuer re-issue a hash it revoked", async () => {
+      const { registry, issuer } = await loadFixture(deploy);
       const cert = h("diploma-1");
       await registry.connect(issuer).issue(cert);
       await registry.connect(issuer).revoke(cert, "corrected");
       await expect(registry.connect(issuer).issue(cert)).to.be.revertedWithCustomError(registry, "AlreadyIssued");
-      await expect(registry.connect(issuer2).issue(cert)).to.be.revertedWithCustomError(registry, "AlreadyIssued");
-      expect((await registry.verify(cert)).status).to.equal(Status.Revoked);
+      expect((await registry.verify(issuer.address, cert)).status).to.equal(Status.Revoked);
+    });
+
+    it("rejects an empty batch (size 0)", async () => {
+      const { registry, issuer } = await loadFixture(deploy);
+      await expect(registry.connect(issuer).issueBatch(h("root"), 0)).to.be.revertedWithCustomError(
+        registry,
+        "EmptyBatch"
+      );
+      expect(await registry.batchCount()).to.equal(0n);
     });
 
     it("keeps two issuers independent when the same hash is in both of their batches", async () => {
@@ -336,6 +346,99 @@ describe("CertificateRegistry", () => {
       await registry.connect(issuer).issueBatch(example.merkleRoot, 4);
       expect((await registry.verifyBatch(example.batchId, example.certHash, example.proof)).status).to.equal(
         Status.Valid
+      );
+    });
+  });
+
+  // ------------------------------------------------------- Security review
+
+  describe("hash squatting between issuers", () => {
+    it("lets an issuer issue its hash even if another issuer published it first", async () => {
+      const { registry, issuer, issuer2 } = await loadFixture(deploy);
+      const cert = h("diploma of university A");
+      // issuer2 copies issuer's hash (e.g. seen in a pending transaction) and sends it first
+      await registry.connect(issuer2).issue(cert);
+      await expect(registry.connect(issuer).issue(cert))
+        .to.emit(registry, "CertificateIssued")
+        .withArgs(cert, issuer.address);
+
+      const a = await registry.verify(issuer.address, cert);
+      expect(a.status).to.equal(Status.Valid);
+      expect(a.issuer_).to.equal(issuer.address);
+    });
+
+    it("answers Unknown when the diploma is checked against the wrong issuer", async () => {
+      const { registry, issuer, issuer2 } = await loadFixture(deploy);
+      const cert = h("diploma-1");
+      await registry.connect(issuer).issue(cert);
+      expect([...(await registry.verify(issuer2.address, cert))]).to.deep.equal([
+        Status.Unknown,
+        ethers.ZeroAddress,
+        0n,
+        "",
+      ]);
+    });
+
+    it("keeps revocations of a shared hash separate per issuer", async () => {
+      const { registry, issuer, issuer2 } = await loadFixture(deploy);
+      const cert = h("shared");
+      await registry.connect(issuer).issue(cert);
+      await registry.connect(issuer2).issue(cert);
+      await registry.connect(issuer2).revoke(cert, "fraud");
+      expect((await registry.verify(issuer2.address, cert)).status).to.equal(Status.Revoked);
+      expect((await registry.verify(issuer.address, cert)).status).to.equal(Status.Valid);
+    });
+  });
+
+  describe("admin safety", () => {
+    it("has exactly one admin, with the handover delay set at deployment", async () => {
+      const { registry, admin, outsider } = await loadFixture(deploy);
+      expect(await registry.defaultAdmin()).to.equal(admin.address);
+      expect(await registry.defaultAdminDelay()).to.equal(BigInt(ADMIN_DELAY));
+      // a second admin cannot be added with grantRole
+      await expect(
+        registry.connect(admin).grantRole(await registry.DEFAULT_ADMIN_ROLE(), outsider.address)
+      ).to.be.revertedWithCustomError(registry, "AccessControlEnforcedDefaultAdminRules");
+    });
+
+    it("hands the admin role over in two steps, only after the delay", async () => {
+      const { registry, admin, outsider } = await loadFixture(deploy);
+      const ADMIN = await registry.DEFAULT_ADMIN_ROLE();
+      await registry.connect(admin).beginDefaultAdminTransfer(outsider.address);
+      await expect(registry.connect(outsider).acceptDefaultAdminTransfer()).to.be.revertedWithCustomError(
+        registry,
+        "AccessControlEnforcedDefaultAdminDelay"
+      );
+      await time.increase(ADMIN_DELAY + 1);
+      await registry.connect(outsider).acceptDefaultAdminTransfer();
+      expect(await registry.defaultAdmin()).to.equal(outsider.address);
+      expect(await registry.hasRole(ADMIN, admin.address)).to.equal(false);
+    });
+
+    it("lets the admin cancel a pending handover", async () => {
+      const { registry, admin, outsider } = await loadFixture(deploy);
+      await registry.connect(admin).beginDefaultAdminTransfer(outsider.address);
+      await registry.connect(admin).cancelDefaultAdminTransfer();
+      await time.increase(ADMIN_DELAY + 1);
+      await expect(registry.connect(outsider).acceptDefaultAdminTransfer()).to.be.revertedWithCustomError(
+        registry,
+        "AccessControlInvalidDefaultAdmin"
+      );
+      expect(await registry.defaultAdmin()).to.equal(admin.address);
+    });
+
+    it("never lets one account be admin and issuer", async () => {
+      const { registry, admin, issuer, ISSUER_ROLE } = await loadFixture(deploy);
+      await expect(registry.connect(admin).grantRole(ISSUER_ROLE, admin.address)).to.be.revertedWithCustomError(
+        registry,
+        "AdminCannotBeIssuer"
+      );
+      // an issuer cannot become the admin either
+      await registry.connect(admin).beginDefaultAdminTransfer(issuer.address);
+      await time.increase(ADMIN_DELAY + 1);
+      await expect(registry.connect(issuer).acceptDefaultAdminTransfer()).to.be.revertedWithCustomError(
+        registry,
+        "AdminCannotBeIssuer"
       );
     });
   });
