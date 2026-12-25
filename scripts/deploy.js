@@ -1,6 +1,7 @@
 // Deploys the Ministry MultiSig, the University MultiSig and the CertificateRegistry (version 3), then
 // grants ISSUER_ROLE to the University MultiSig through a Ministry proposal approved by 2 owners.
 //   npx hardhat run scripts/deploy.js --network pow|clique   -> writes deployments/<network>.json
+//   npx hardhat run scripts/deploy.js --network localhost    -> test signers, writes deployments/localhost.json (gitignored)
 //   npx hardhat run scripts/deploy.js                        -> hardhat network, test signers, no file
 // Owners (picked by name from KEYS_DIR on pow/clique, nothing is read by position):
 //   Ministry:   ministry-admin, ministry-2, ministry-3
@@ -120,6 +121,11 @@ async function main() {
   if (live) {
     fs.writeFileSync(file, JSON.stringify(deployment, null, 2) + "\n", { flag: "wx" }); // wx: fail if it exists
     console.log(`saved ${path.relative(process.cwd(), file)}`);
+  } else if (network.name === "localhost") {
+    // For the issuance scripts. A new `npx hardhat node` starts from an empty chain, so the old file is
+    // always stale and is replaced on purpose. The file is gitignored.
+    fs.writeFileSync(file, JSON.stringify(deployment, null, 2) + "\n");
+    console.log(`saved ${path.relative(process.cwd(), file)} (local node only, not committed)`);
   } else {
     console.log(`not saved (${network.name} is not a live network):`);
     console.log(JSON.stringify(deployment, null, 2));
