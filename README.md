@@ -12,7 +12,7 @@ A registry on a private Ethereum-style blockchain where universities publish the
 
 📄 **[Read the report (PDF, work in progress)](docs/report.pdf)**
 
-> **A feasibility study on one machine, not a product.** The networks and the contract are built and measured. The Merkle tooling, the issuance scripts and the two applications (issuer and verifier) are built and tested on a local node; no diploma has been issued on PoW or Clique yet. See [Limits](#limits).
+> **A feasibility study on one machine, not a product.** The networks and the contract are built and measured. The Merkle tooling, the issuance scripts and the two applications (issuer and verifier) are built, and diplomas were issued and verified on both PoW and Clique: all 8 validation scenarios are shown in the [demo video](docs/demo/demo.mp4). See [Limits](#limits).
 
 ## The problem and the idea
 
@@ -54,6 +54,7 @@ All numbers come from this repository. Click the source to see the full table.
 |---|---|---|
 | Idle cost of consensus | A PoW miner uses **99 %** of one CPU core with nobody issuing, a Clique signer **0.3 %** (mean of 10 runs) | [consensus summary](experiments/consensus/results/summary.md) |
 | Cost of a class | One batch of 100 diplomas costs **323,967 gas**, 100 single issues through the multisig cost 25,414,731: **78 times less** | [gas summary](experiments/gas/results/summary.md) |
+| Validation scenarios | **8 of 8** on the real networks: a class of 12 as one Merkle root, a late graduate and a revocation on PoW and Clique, each approved by 2 of 3 owners; modified PDFs and proofs rejected | [guide §12](docs/GUIDE.md#12-validation-scenarios), [video](docs/demo/demo.mp4) |
 | Reads while a signer is stopped | **28 of 28** reads worked through the filter while the Ministry signer was stopped for 2 minutes (PoW and Clique). Clique stopped producing blocks, as expected with 2 signers | [test e](experiments/resilience/README.md#e-stop-the-ministry-for-2-minutes) |
 | Tests | **103** tests pass: 62 contract (31 registry, 17 governance, 12 multisig, 2 interface), 29 Merkle, issuance and verification with the 12 sample diplomas, 12 applications | [`test/`](test/) |
 
@@ -218,4 +219,4 @@ Your accounts have different addresses from ours, so `config/accounts.json`, the
 
 The full list is in the [guide §14](docs/GUIDE.md#14-known-limits), and the report compares a private blockchain, a public network and a central database with a recommendation by situation.
 
-**More:** [full technical guide](docs/GUIDE.md) · [Read the report (PDF, work in progress)](docs/report.pdf) · [report sources](report/) · [consensus results](experiments/consensus/results/summary.md) · [resilience results](experiments/resilience/README.md) · [gas results](experiments/gas/results/summary.md) · [bibliography note](docs/bibliography/note.pdf)
+**More:** [demo video (2 min 28 s)](docs/demo/demo.mp4) · [full technical guide](docs/GUIDE.md) · [Read the report (PDF, work in progress)](docs/report.pdf) · [report sources](report/) · [consensus results](experiments/consensus/results/summary.md) · [resilience results](experiments/resilience/README.md) · [gas results](experiments/gas/results/summary.md) · [bibliography note](docs/bibliography/note.pdf)
