@@ -1,7 +1,6 @@
-# Diploma Integrity & Authenticity on Blockchain
+# Diploma Integrity and Authenticity without a Single Point of Trust: A Private Blockchain Approach
 
 **Module:** Blockchain — GL5, INSAT (AY 2026–2027)
-**Duration:** 4 weeks
 
 This project studies the **feasibility** of verifying digital diplomas with a blockchain. Only the **SHA-256 hash** of each diploma PDF is published, either one by one or as the **Merkle root** of a whole class. A recruiter hashes the PDF they received and checks it against the registry, without an account, a transaction or gas.
 

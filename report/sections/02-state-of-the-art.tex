@@ -15,7 +15,7 @@ Turkanovi\'c et al.\ propose EduCTX, a platform where higher-education instituti
 
 Zhao et al.\ deploy their contract on public Ethereum, keep the on-chain degree data small and let anyone verify a degree. They still assume an organization that stands behind the system \cite{zhao2024}. We work on a permissioned network instead, where two institutions share control.
 
-\todo{add one or two sentences comparing the findings of these two papers with our results once the contract and the gas measurements exist}
+Compared with our results: like Zhao et al., we keep the on-chain data small (a hash, or one Merkle root for a whole class, and no personal data), and we measured what this costs, about 48\,401 gas for one diploma and about 93\,525 gas for any batch (\cref{sec:gas}). Like EduCTX, the institutions run the network, but control is split further in our design: the Ministry and the University are each a 2-of-3 multisig, so no single key can issue, revoke or change a role (\cref{sec:multisig}). We read only the abstracts of both papers, so we do not claim anything about their batching, their key management or their costs.
 
 \subsection{Is a blockchain needed? The Wüst and Gervais method}
 
@@ -37,4 +37,4 @@ Is public verifiability required? & Yes for readers: any recruiter must be able 
 \end{tabularx}
 \end{table}
 
-The answer is mixed. With one trusted authority a central database is enough. A blockchain becomes interesting when several institutions that do not fully trust each other must share one registry that none can change alone. We come back to this in \cref{sec:limits}.
+The answer is mixed. With one trusted authority a central database is enough. A blockchain becomes interesting when several institutions that do not fully trust each other must share one registry that none can change alone. We come back to this in \cref{sec:alternatives}.

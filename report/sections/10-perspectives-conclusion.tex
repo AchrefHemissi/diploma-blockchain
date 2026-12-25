@@ -5,12 +5,12 @@
 
 \begin{itemize}
   \item \textbf{Finish the registry.} Run the validation scenarios (issue, verify, revoke) on both networks, and write the Merkle tooling and the two applications (\cref{sec:design,sec:functional}). The gas of single and batch issuance is measured (\cref{sec:results}).
-  \item \textbf{Harden the keys.} A multisig or hardware key for the issuer and the admin, and monitoring of issuance events.
-  \item \textbf{Variant B.} We did not build it because public deployment was out of scope. A next step is to deploy the same contract on a public Ethereum test network, use a published list of trusted issuers, and measure the time to inclusion and to finality. This would remove the dependence on old Geth and give finality.
+  \item \textbf{Public network.} The design of \cref{sec:public} is not built. A next step is to deploy the same contracts on a public Ethereum test network, publish the list of trusted issuers, and measure the fee of a batch, the time to inclusion and the time to finality.
   \item \textbf{More signers on separate hosts.} Run three or more signers on different machines. This tolerates one failure and makes the independence of signers real.
   \item \textbf{Repeat the resilience tests.} Several runs per test, including partial and flapping splits, and a split in a larger signer set, so that results can be given as means and deviations.
   \item \textbf{Harden the filter.} TLS, authentication, and the client address taken from a trusted reverse proxy.
-  \item \textbf{Longer anchoring.} Publish the hash of the Clique chain head on a public network at intervals, to reduce the risk of collusion between the two signers.
+  \item \textbf{Keys in production.} Each owner key on a hardware wallet held by a different person, and monitoring of the issuance events.
+  \item \textbf{Anchoring.} Build the middle solution of \cref{sec:public}: publish the hash of the Clique chain head on a public network at intervals, to make a collusion of the two signers detectable.
 \end{itemize}
 
 \subsection{Conclusion}

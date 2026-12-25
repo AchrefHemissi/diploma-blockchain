@@ -54,7 +54,7 @@ Runs used & 10 & 10 \\
 \begin{figure}[H]
 \centering
 % source: experiments/consensus/charts/cpu-idle.svg (converted to PDF)
-\includegraphics[width=0.6\textwidth]{cpu-idle.pdf}
+\includegraphics[width=0.75\textwidth]{cpu-idle.pdf}
 \caption{CPU per node with no transactions. Bars: mean of the 10 run means. Error bars: standard deviation. Dots: individual runs.}
 \label{fig:cpu}
 \end{figure}
@@ -69,7 +69,7 @@ Runs used & 10 & 10 \\
 \begin{figure}[H]
 \centering
 % source: experiments/consensus/charts/block-time.svg (converted to PDF)
-\includegraphics[width=0.6\textwidth]{block-time.pdf}
+\includegraphics[width=0.75\textwidth]{block-time.pdf}
 \caption{Block time from timestamp gaps: PoW $9.11 \pm 1.61$ s, Clique $5.00 \pm 0.00$ s (10 runs).}
 \label{fig:blocktime}
 \end{figure}
@@ -77,19 +77,12 @@ Runs used & 10 & 10 \\
 \begin{figure}[H]
 \centering
 % source: experiments/consensus/charts/confirmation.svg (converted to PDF)
-\includegraphics[width=0.6\textwidth]{confirmation.pdf}
+\includegraphics[width=0.75\textwidth]{confirmation.pdf}
 \caption{Confirmation delay, send to receipt: PoW $9.44 \pm 1.45$ s, Clique $3.54 \pm 0.36$ s (10 runs).}
 \label{fig:confirmation}
 \end{figure}
 
-\paragraph{Limits of these numbers.}
-\begin{itemize}
-  \item One machine, empty blocks, a machine that was not isolated.
-  \item The wall-clock block time is a coarse estimate. A 2-minute window holds about 15 PoW blocks or 23 Clique blocks, so one block more or less moves it by about 7\,\% or 4\,\%. In PoW run 6, the window held only 5 blocks (23.84 s per block) while the timestamp gaps averaged 9.77 s. This single window explains most of the 4.92 s spread. The timestamp gaps are the better block-time figure. (\fpath{experiments/consensus/README.md})
-  \item The timers of this WSL2 setup run about 3\,\% faster than real time (\fpath{experiments/conditions.md}). A nominal 120 s window lasts about 116 s. The CPU percentages are not affected. Block times in seconds use the real-time clock.
-  \item PoW run 5 was repeated: in the first attempt the real-time clock jumped forward by about 6 minutes and caused a false timeout. The first attempt is kept in \fpath{experiments/consensus/excluded/} and is not in the averages.
-  \item PoW CPU rose slightly over the campaign (University 97.8\,\% in run 1, about 99.7\,\% in runs 8 to 10). We observed it and did not investigate it.
-\end{itemize}
+\paragraph{Limits of these numbers.} One machine, empty blocks, and a machine that was not isolated. The wall-clock block time is a coarse estimate, because a 2-minute window holds only about 15 PoW or 23 Clique blocks; the gaps between block timestamps are the better figure. The timer and clock problems are in \cref{app:notes}.
 
 \subsection{Resilience tests}
 \label{sec:resilience}
@@ -98,7 +91,7 @@ Runs used & 10 & 10 \\
 
 \paragraph{Limit of all tests.} One run per test and network. The numbers show what happened in that run, not how much it varies. For PoW, block production is random and one run says little about a typical block time.
 
-\paragraph{Repeated runs.} The first PoW runs of tests a and b lasted about 297 s instead of 120 s, and the first PoW run of test e hung. The cause was a bare \texttt{wait} in the helper \texttt{state()} of \fpath{lib.sh}, which also waited for the background traffic script. After the fix, the three tests were repeated. The first attempts are kept in folders ending in \fpath{-INVALID} with a \fpath{REASON.txt} and are not used here. Tests c and d were not affected.
+\paragraph{Repeated runs.} Three PoW tests were repeated after a script fault; the first attempts are not used (\cref{app:notes}).
 
 \subsubsection{Test a: stop the Verifier}
 
@@ -185,8 +178,8 @@ docker network connect --ip <ip> --alias university \
 \node[n,fill=blue!8] (m) at (7,0.9) {Ministry\\\scriptsize \texttt{minOnly}, \texttt{conflictB}};
 \node[n,fill=green!10] (v) at (7,-0.9) {Verifier};
 \draw[<->,thick] (m) -- (v);
-\draw[<->,thick,red,dashed] (u) -- node[above,lbl,text=red]{cut for 5 min} node[below,lbl,text=red]{then reconnected} (3.5,0);
 \draw[red,thick,dashed] (3.5,-1.9) -- (3.5,1.9);
+\node[lbl,font=\footnotesize,text=red,text width=7cm] at (3.5,2.7) {The University is cut for 5 min, then reconnected};
 \node[lbl] at (0,-1.5) {side 1: alone, 0 peers};
 \node[lbl] at (7,-2.2) {side 2: 1 peer each};
 \end{tikzpicture}
@@ -264,99 +257,55 @@ For diplomas, this means that a stopped signer blocks \emph{issuance and revocat
 \subsection{Gas cost}
 \label{sec:gas}
 
-\Cref{sec:onoff} explains why most of the work is kept off the chain. \paragraph{Protocol.} We measure \texttt{gasUsed} in the receipts of real transactions (\fpath{experiments/gas/measure.js}); no number is computed or estimated. On the Hardhat network, for $N \in \{1, 10, 50, 100\}$, we issue $N$ diplomas (a) one by one with \texttt{issue()} and (b) as one Merkle batch with \texttt{issueBatch()}. Each case is repeated 10 times, each time on a new contract with new random 32-byte hashes. The trees are built with \texttt{@openzeppelin/merkle-tree}, type \texttt{["bytes32"]}. The first batch of a contract costs more than the next ones, because \texttt{batchCount} goes from 0 to 1, so we record the first and the second batch and use the first (the worst case) in the main table. For each batch we check one proof with \texttt{verifyBatch} and record the number of hashes in the proof. For one diploma at each $N$ we also measure \texttt{revoke()} and \texttt{revokeFromBatch()} with the same reason (``diploma withdrawn''). A short check then repeats a few cases on Clique (below).
+\Cref{sec:onoff} explains why most of the work is kept off the chain. \paragraph{Protocol.} We measure \texttt{gasUsed} in the receipts of real transactions (\fpath{experiments/gas/measure.js}); no number is computed or estimated. On the Hardhat network, for $N \in \{1, 10, 50, 100\}$, we issue $N$ diplomas (a) one by one with \texttt{issue()} and (b) as one Merkle batch with \texttt{issueBatch()}. Each case is repeated 10 times on new contracts with new random 32-byte hashes, in two ways: \textbf{direct}, where the issuer calls the registry itself, and \textbf{through the University multisig}, where every call is a proposal of two transactions, \texttt{propose} (owner 1) and \texttt{approve} (owner 2, which runs the call). One by one through the multisig means one proposal per diploma. We use the first batch of a contract (the worst case, \texttt{batchCount} goes from 0 to 1) in the main table. The first proposal of a multisig costs about 17\,000 gas more (it starts the proposal counter), so each multisig first runs one warm-up proposal that is not counted. The revocation reason is \texttt{withdrawn}. A short check repeats three cases on Clique with separate test contracts.
 
-\paragraph{Results.} \Cref{tab:gas} gives the cost of issuance, \cref{fig:gas-total,fig:gas-per} show it, and \cref{tab:gas-more} gives the second batch, the proof length and the revocation.
+\paragraph{Results.} \Cref{tab:gas} gives the cost of issuance in both ways and \cref{fig:gas} shows it. The numbers of the revocations, the second batch, the proof length and the Clique check are in \cref{app:gas}.
 
 \begin{table}[H]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{4pt}
-\caption{Gas used to issue $N$ diplomas, Hardhat network, mean $\pm$ standard deviation over 10 runs. Batch = first batch of a new contract.}
+\setlength{\tabcolsep}{3pt}
+\caption{Gas used to issue $N$ diplomas, Hardhat network, mean $\pm$ standard deviation over 10 runs. Batch = first batch of a new contract. Ratio = one by one divided by batch.}
 \label{tab:gas}
 % source: experiments/gas/results/summary.md and summary.json
-\begin{tabular}{@{}rccccc@{}}
+\begin{tabular}{@{}rcccccc@{}}
 \toprule
-$N$ & One by one: total & One by one: per diploma & Batch: total & Batch: per diploma & Ratio one by one / batch \\
+ & \multicolumn{2}{c}{One by one: total} & \multicolumn{2}{c}{Batch: total} & \multicolumn{2}{c}{Ratio} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+$N$ & Direct & Multisig & Direct & Multisig & Direct & Multisig \\
 \midrule
-1 & $48\,399 \pm 6$ & $48\,399.4 \pm 5.8$ & $93\,525 \pm 4$ & $93\,524.8 \pm 3.8$ & 0.52 \\
-10 & $484\,013 \pm 13$ & $48\,401.3 \pm 1.3$ & $93\,526 \pm 0$ & $9\,352.6 \pm 0.0$ & 5.18 \\
-50 & $2\,420\,083 \pm 30$ & $48\,401.7 \pm 0.6$ & $93\,525 \pm 4$ & $1\,870.5 \pm 0.1$ & 25.88 \\
-100 & $4\,840\,146 \pm 51$ & $48\,401.5 \pm 0.5$ & $93\,524 \pm 5$ & $935.2 \pm 0.1$ & 51.75 \\
+1 & $48\,401 \pm 5$ & $254\,148 \pm 5$ & $93\,526 \pm 0$ & $323\,968 \pm 4$ & 0.52 & 0.78 \\
+10 & $484\,017 \pm 12$ & $2\,541\,475 \pm 36$ & $93\,525 \pm 4$ & $323\,968 \pm 4$ & 5.18 & 7.84 \\
+50 & $2\,420\,072 \pm 30$ & $12\,707\,420 \pm 24$ & $93\,524 \pm 5$ & $323\,967 \pm 5$ & 25.88 & 39.22 \\
+100 & $4\,840\,142 \pm 43$ & $25\,414\,731 \pm 396$ & $93\,525 \pm 4$ & $323\,967 \pm 5$ & 51.75 & 78.45 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
-% source: experiments/gas/charts/gas-total.svg (converted to PDF)
-\includegraphics[width=0.75\textwidth]{gas-total.pdf}
-\caption{Total gas to issue $N$ diplomas (mean of 10 runs, logarithmic vertical axis).}
-\label{fig:gas-total}
+% source: experiments/gas/charts/gas-total.svg and gas-per-diploma.svg (converted to PDF)
+\includegraphics[width=0.88\textwidth]{gas-total.pdf}\\[4pt]
+\includegraphics[width=0.88\textwidth]{gas-per-diploma.pdf}
+\caption{Total gas to issue $N$ diplomas (top) and gas per diploma (bottom), mean of 10 runs, logarithmic vertical axis. Solid: direct. Dashed: through the multisig.}
+\label{fig:gas}
 \end{figure}
-
-\begin{figure}[H]
-\centering
-% source: experiments/gas/charts/gas-per-diploma.svg (converted to PDF)
-\includegraphics[width=0.75\textwidth]{gas-per-diploma.pdf}
-\caption{Gas per diploma (mean of 10 runs, logarithmic vertical axis).}
-\label{fig:gas-per}
-\end{figure}
-
-\begin{table}[H]
-\centering
-\footnotesize
-\caption{Second batch, proof length and revocation of one diploma, Hardhat network, mean $\pm$ standard deviation over 10 runs.}
-\label{tab:gas-more}
-% source: experiments/gas/results/summary.md and summary.json
-\begin{tabular}{@{}rccccc@{}}
-\toprule
-$N$ & Second batch: total & Proof (hashes) & \texttt{revoke()} & \texttt{revokeFromBatch()} & Difference \\
-\midrule
-1 & $76\,425 \pm 4$ & 0.0 & $74\,863 \pm 6$ & $78\,183 \pm 4$ & +3\,319 \\
-10 & $76\,426 \pm 0$ & 3.5 & $74\,865 \pm 5$ & $80\,853 \pm 404$ & +5\,988 \\
-50 & $76\,426 \pm 0$ & 5.7 & $74\,866 \pm 4$ & $82\,527 \pm 368$ & +7\,661 \\
-100 & $76\,425 \pm 4$ & 6.6 & $74\,863 \pm 6$ & $83\,204 \pm 394$ & +8\,340 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{Clique check.} On Clique we deployed a separate test registry (\texttt{0x3cC24974665d\allowbreak 2eC40fb784Cc21\allowbreak FD14E0970De585}, not the contract of \fpath{deployments/clique.json}, which still has \texttt{batchCount()} equal to 0) and measured each case once, through the University RPC. \Cref{tab:gas-clique} compares these values with the 10 Hardhat runs. The batch of 10 was the first batch of that registry and the batch of 100 its second.
-
-\begin{table}[H]
-\centering
-\footnotesize
-\caption{One measurement on Clique against the Hardhat runs (gas used).}
-\label{tab:gas-clique}
-% source: experiments/gas/results/summary.md
-\begin{tabular}{@{}lccc@{}}
-\toprule
-Case & Clique & Hardhat mean & Hardhat min to max \\
-\midrule
-issue, 1 diploma & 48\,403 & 48\,399 & 48\,391 to 48\,403 \\
-issue one by one, 10 diplomas (total) & 484\,018 & 484\,013 & 483\,994 to 484\,030 \\
-issueBatch, 10 diplomas (first batch) & 93\,526 & 93\,526 & 93\,526 to 93\,526 \\
-issueBatch, 100 diplomas (second batch) & 76\,426 & 76\,425 & 76\,414 to 76\,426 \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 \paragraph{Interpretation.}
 \begin{itemize}
-  \item \textbf{Issuing one by one costs the same per diploma.} Each \texttt{issue()} used about 48\,401 gas whatever $N$, so the total grows in proportion to $N$ (4\,840\,146 gas for 100 diplomas).
-  \item \textbf{A batch costs the same whatever its size.} The first batch used about 93\,524 gas for $N=1$ as for $N=100$ (the spread is a few gas units). The contract stores only the Merkle root, the issuer, the date and the size (\cref{sec:contract}); the $N$ hashes never reach the chain, since the tree is built off chain. The cost per diploma therefore falls as $1/N$: 935 gas at $N=100$, 51.8 times less than one by one. A batch of one diploma is more expensive than a single issuance (93\,525 against 48\,399 gas). Among the sizes we tested, the batch is cheaper from $N=10$; we did not measure the sizes between 1 and 10. A second batch costs less (about 76\,425 gas) because \texttt{batchCount} is already non-zero.
-  \item \textbf{What a batch costs in return.} Each student must keep a JSON proof (6.6 hashes on average at $N=100$, one more level each time the batch doubles), because the chain does not hold the individual hash. Losing it makes the diploma unverifiable until the issuer rebuilds it from the tree. Revoking a batch diploma also costs more: \texttt{revokeFromBatch()} used 78\,183 gas at $N=1$ and 83\,204 at $N=100$, against about 74\,863 for \texttt{revoke()}. The difference grows with $N$, which is consistent with a longer proof (more calldata and more hashing); we did not separate the two. For that reason the gas of \texttt{revokeFromBatch()} varies from run to run, because the proof length depends on where the diploma sits in the tree.
-  \item \textbf{Verification costs the recruiter nothing.} \texttt{verify} and \texttt{verifyBatch} are read calls (\texttt{eth\_call}) executed by the Verifier node. They are not transactions, so they use no gas that anyone pays. Only the issuer and the Ministry pay gas, and only when they write.
-  \item \textbf{Gas does not depend on the consensus protocol.} Gas comes from the execution of the contract, not from how blocks are produced. The official deployment used the same gas on both networks: 1\,678\,120 for the contract and 54\,097 for the role grant (\cref{sec:design}). The Clique check of issuance also falls within the Hardhat range (48\,403 against 48\,399 gas for one issuance). Diploma issuance itself was measured on Hardhat and Clique only, not on PoW.
+  \item \textbf{A direct \texttt{issue()} costs about 48\,401 gas and a first batch about 93\,525 gas, whatever $N$.} A revocation costs about 75\,150 gas.
+  \item \textbf{The multisig costs 5.25 times more gas for each single issue.} One diploma issued through the multisig used 254\,148 gas, against 48\,401 directly: 149\,281 for \texttt{propose}, which stores the call, and 104\,867 for \texttt{approve}, which also runs the call. One by one, 100 diplomas cost 25\,414\,731 gas.
+  \item \textbf{A batch needs only 2 transactions for the whole class, so it becomes more useful.} A batch is one proposal, whatever its size: 323\,968 gas for the first batch (171\,875 + 152\,093), about 230\,000 gas more than directly. At $N=100$ the batch is 78.4 times cheaper than one by one through the multisig, against 51.8 times directly. Among the sizes we tested, the batch is cheaper from $N=10$ in both ways; a batch of one diploma costs more than a single issue. The $N$ hashes never reach the chain.
+  \item \textbf{In return,} each student must keep a JSON proof (about 6.4 hashes at $N=100$), and revoking a batch diploma costs more than revoking a single one; through the multisig the proof is part of the stored call, so the extra grows with its length (\cref{tab:gas-revoke}).
+  \item \textbf{Gas depends mainly on storage.} A direct \texttt{issue()} writes one new storage slot (the issue time). The first batch writes three: the root, one slot that packs the issuer, the date and the size, and \texttt{batchCount}. A later batch writes \texttt{batchCount} again, which is cheaper (about 76\,400 gas). The University must keep the tree, or the original PDFs, to rebuild a lost JSON proof.
+  \item \textbf{Verification costs the recruiter nothing} (read calls, \texttt{eth\_call}), with or without the multisig.
+  \item \textbf{Gas does not depend on the consensus.} The deployments used the same gas on both networks, and the Clique measurements are inside the Hardhat range (\cref{tab:gas-clique}). Issuance was not measured on PoW.
 \end{itemize}
 
-\paragraph{What this cost means on a private network.} On a public network, independent validators are paid, so gas has a market price. On our network the institutions run the nodes because they need the service, and the ether has no market value, so gas is not a financial cost. The real cost is one node per institution: machine, electricity, maintenance and key management. We did not measure it in money. The consensus changes this cost: an idle PoW miner used about 99\,\% of a core and a Clique signer 0.3\,\% (\cref{tab:consensus}), while gas does not change with the consensus. Gas is still useful. It limits the work per block (30 million gas in our genesis files; the 100 single issues used 4\,840\,146) and it reflects the data that every node must store. So the batch is still better, with one transaction instead of 100, but here its advantage is less work and less storage for every node, not money. On a public network it would also be money.
+\paragraph{What this cost means on a private network.} On a public network, independent validators are paid, so gas has a market price. On our network the institutions run the nodes because they need the service, and the ether has no market value, so gas is not a financial cost. The real cost is one node per institution: machine, electricity, maintenance and key management. We did not measure it in money. The consensus changes this cost: an idle PoW miner used about 99\,\% of a core and a Clique signer 0.3\,\% (\cref{tab:consensus}), while gas does not. Gas still limits the work per block (30 million gas in our genesis files; the 100 single issues used 4\,840\,142 directly and 25\,414\,731 through the multisig, spread over 200 transactions) and it reflects the data that every node must store. So the batch is still better, with two transactions instead of 200, but here its advantage is less work and less storage for every node, not money. On a public network it would also be money. The extra gas of the multisig is the price of the protection against one stolen or lost key (\cref{sec:review}).
 
 \paragraph{Limits.}
 \begin{itemize}
-  \item The Hardhat runs use an in-process network with its own hard fork setting, and Clique runs Geth 1.11.6. Their agreement in the Clique check supports the comparison, but it is one run per case.
-  \item The small variations (a few gas units) come from the random hashes: each zero byte in the calldata costs less than a non-zero byte.
-  \item One reason string (``diploma withdrawn'', 17 bytes) was used. A longer reason costs more, since it is stored on chain.
-  \item Revocation was measured for one diploma per $N$, for the diploma in the middle of the input list (the tree sorts its leaves, so its depth in the tree is not fixed). We did not measure the building of the tree, the size of the JSON proof file, a batch larger than 100, nor the price of gas in any currency: our networks have no real market for it.
-  \item Only issuance and revocation were measured, not the administration functions (\texttt{grantRole}, handover).
+  \item Hardhat is an in-process network; Clique has one run per case and PoW none. The multisig numbers are for a usual proposal with 2 approvals (not the very first proposal, a third approval or a cancelled one). A few gas units of variation come from the random hashes.
+  \item One short reason was used, and revocation was measured for one diploma per $N$. Not measured: building the tree, the JSON proof size, batches above 100, the administration functions (\texttt{markIssuerCompromised}, \texttt{replaceOwner}) and the price of gas in any currency.
 \end{itemize}

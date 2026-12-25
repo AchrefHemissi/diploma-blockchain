@@ -1,0 +1,73 @@
+\section{Alternatives and recommendation}
+\label{sec:alternatives}
+
+\subsection{Why a blockchain, and what it costs}
+
+The question is who can change the history and who can stop the service. In a central database, its administrator can change or delete a record without a trace, and verification stops when its server is down. On our Clique network, a record cannot be changed or removed unless both signers cooperate, and verification kept working while the Ministry node was stopped (test e); every node holds a full copy of the chain.
+
+The price is real. Each institution runs an always-on node and keeps keys safe (\cref{tab:keys}), the team needs new skills (Geth, Solidity, multisig operations), and our Geth version no longer receives security updates (\cref{sec:limits}). With one authority that every reader trusts, a database with signed PDFs gives comparable guarantees at a lower cost, which agrees with the questions of W\"ust and Gervais \cite{wust2018} (\cref{tab:wg}). The blockchain pays off when no single party is trusted, for example between institutions of several countries, the case that EBSI targets \cite{ebsidiploma}.
+
+With two signers on one machine, the property is weak: both parties together can rewrite history (\cref{fig:clique}). A real benefit needs more independent signers, or a public anchor.
+
+\subsection{Public network: proposed solution}
+\label{sec:public}
+
+\textbf{Designed, not built.} We did not deploy, test or measure anything on a public network. This subsection is a design.
+
+\paragraph{Design.} The same \texttt{CertificateRegistry} and the same two multisigs are deployed on public Ethereum. Anyone can read. Only an address that holds \texttt{ISSUER\_ROLE} can write a record that counts, and the Ministry multisig, the admin, decides who holds it. The verifier must know the official address of the registry, because anyone can deploy a contract that looks the same.
+
+\paragraph{What improves.}
+\begin{itemize}
+  \item Nobody in our group runs the network, so the collusion limit of our two signers disappears.
+  \item Finality. To revert a finalized block of the public network, an attacker would lose at least one third of the total staked ether \cite{ethpos}. Neither of our networks has finality; we wait for confirmations.
+  \item No old Geth: the issuers and the verifiers use maintained clients or a node provider.
+\end{itemize}
+
+\paragraph{What it costs.}
+\begin{itemize}
+  \item Each transaction pays a gas fee, whether it succeeds or fails \cite{ethgas}. Our measured gas does not change, but it is no longer free: 48\,401 gas for each single issue, 93\,525 gas for a first batch whatever its size, and 323\,968 gas through the multisig (\cref{tab:gas}). Batches are therefore needed: a class needs one batch, which is two transactions through the multisig (propose and approve), and at $N=100$ it uses 78 times less gas than 100 single issues. We did not look up any price; the fee is the gas multiplied by the gas price at the moment of the transaction.
+  \item The metadata is public: the issuer, the date and the size of each batch. The hashes alone do not reveal names, but the activity of a university is visible.
+  \item Dependence on the network: its fees, its upgrades and the node provider that a verifier reads from. Two stolen keys of a multisig are still a limit (\cref{sec:limits}).
+\end{itemize}
+
+\paragraph{Middle solution: anchoring.} We keep our Clique network and publish the hash of its latest block on a public network at regular intervals, with one transaction each time. If the two signers later rewrite older blocks, the hash on the public network no longer matches the chain, so the rewrite can be detected. The limits: it detects and does not prevent, the blocks after the last anchor are not protected, and each anchor costs a fee.
+
+\subsection{Choosing between the three options}
+
+\Cref{fig:options} summarizes the three options. Option A is built and measured; B and the anchor are designs; C is the usual solution.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\tikzset{col/.style={draw,rounded corners=3pt,thick,minimum width=4.8cm,minimum height=5.5cm,anchor=north west},
+  tx/.style={text width=4.3cm,align=left,font=\footnotesize,anchor=north west}}
+\node[col,fill=blue!8] at (0,0) {};
+\node[tx] at (0.1,-0.1) {\textbf{A. Private consortium}\\\scriptsize\textit{built and measured}\\[3pt]
+\textbf{Rewrite history:} University and Ministry signers together\\[2pt]
+\textbf{Stop verification:} no; any node answers. Writing stops if a signer stops\\[2pt]
+\textbf{Cost:} 3 always-on nodes, old Geth, no fees\\[2pt]
+\textbf{Choose when:} independent institutions that accept to run nodes and want private metadata};
+\node[col,fill=yellow!15,dashed] at (5.5,0) {};
+\node[tx] at (5.6,-0.1) {\textbf{B. Public network}\\\scriptsize\textit{designed, not built}\\[3pt]
+\textbf{Rewrite history:} nobody in our group; finality\\[2pt]
+\textbf{Stop verification:} depends on the network and on the node provider\\[2pt]
+\textbf{Cost:} a fee per transaction, so batches; public metadata\\[2pt]
+\textbf{Choose when:} no trusted authority, or institutions in several countries};
+\node[col,fill=green!10] at (11.0,0) {};
+\node[tx] at (11.1,-0.1) {\textbf{C. Central database}\\\scriptsize\textit{usual solution}\\[3pt]
+\textbf{Rewrite history:} the Ministry alone\\[2pt]
+\textbf{Stop verification:} yes, when its server is down\\[2pt]
+\textbf{Cost:} low, mature tools\\[2pt]
+\textbf{Choose when:} one authority is trusted by every reader};
+\end{tikzpicture}
+\caption{The three options side by side. Dashed frame: not built.}
+\label{fig:options}
+\end{figure}
+
+\paragraph{Recommendation.} It depends on the situation:
+\begin{itemize}
+  \item \textbf{One authority trusted by everyone:} a central database with signed PDFs. It is the cheapest and it is enough.
+  \item \textbf{Several institutions of one country that accept to run nodes:} a private Clique network with at least three signers on separate machines, and an anchor on a public network.
+  \item \textbf{Several countries, or nobody wants to run nodes:} the public network with Merkle batches. The fee of a class is that of one batch (two transactions through the multisig), and it removes the nodes, the old client and the collusion of two signers.
+\end{itemize}
+Our prototype, with two signers on one machine, is a platform for study, not for production.

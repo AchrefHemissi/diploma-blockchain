@@ -1,0 +1,40 @@
+\clearpage
+\section{Measurement notes}
+\label{app:notes}
+
+These notes record the faults, the repeated runs and the earlier results of the experiments. They do not change any result of the report.
+
+\paragraph{PoW difficulty.} The first PoW measurement used a genesis difficulty of \texttt{0x20000} (131\,072). The difficulty kept rising and blocks came about every second, far from equilibrium. We then set the genesis difficulty from the measured hash rate of the machine: 120 blocks in 232.3 s with a total difficulty of 26\,424\,709, about 114\,000 H/s for the two miners together (\fpath{experiments/conditions.md}). With a target of 13 s this gives about 1.48 million, rounded to 1\,500\,000. The campaign uses this value. The earlier results are labelled ``old difficulty'' in the repository and are not used in any average.
+
+\paragraph{Block time by wall clock.} A 2-minute window holds about 15 PoW or 23 Clique blocks, so one block more or less moves the estimate by about 7\,\% or 4\,\%. In PoW run 6, the window held only 5 blocks (23.84 s per block) while the timestamp gaps averaged 9.77 s. This one window explains most of the 4.92 s spread. The timestamp gaps are the better figure (\fpath{experiments/consensus/README.md}).
+
+\paragraph{Timers and clock.} The timers of this WSL2 setup run about 3\,\% faster than real time, so a nominal 120 s window lasts about 116 s. The CPU percentages are not affected, and block times in seconds use the real-time clock. In PoW run 5, the real-time clock jumped forward by about 6 minutes and caused a false timeout. The run was repeated; the first attempt is in \fpath{experiments/consensus/excluded/} and is not in the averages.
+
+\paragraph{CPU drift.} PoW CPU rose slightly over the campaign (University 97.8\,\% in run 1, about 99.7\,\% in runs 8 to 10). We observed it and did not investigate it.
+
+\paragraph{Repeated resilience runs.} The first PoW runs of tests a and b lasted about 297 s instead of 120 s, and the first PoW run of test e hung. The cause was a bare \texttt{wait} in the helper \texttt{state()} of \fpath{lib.sh}, which also waited for the background traffic script. After the fix, the three tests were repeated. The first attempts are kept in folders ending in \fpath{-INVALID} with a \fpath{REASON.txt} and are not used. Tests c and d were not affected.
+
+\paragraph{First multisig proposal.} The first proposal of a multisig costs about 17\,000 gas more, because it starts the proposal counter. The gas campaign therefore runs one warm-up proposal per multisig that is not counted. Without it the first measurement was biased.
+
+\paragraph{Gas of the previous contract.} The first contract (version 2, without multisig and with a free-text reason) was measured the same way. Direct calls cost the same (\cref{tab:gas-v2}); a revocation costs about 288 gas more now, because of the check of the reason. The deployment of that contract used 1\,678\,120 gas, against 1\,884\,596 for the present registry. Its results are in \fpath{experiments/gas/results/v2/}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption[Direct calls, version 2 against version 3 (mean)]{Direct calls, version 2 against version 3 (mean). Version 2 used the reason ``diploma withdrawn'', version 3 uses \texttt{withdrawn} and checks it. Results of version 2: \protect\fpath{experiments/gas/results/v2/}.}
+\label{tab:gas-v2}
+% source: experiments/gas/results/summary.md, section 5
+\begin{tabular}{@{}rcccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{\texttt{issue}, per diploma} & \multicolumn{2}{c}{First batch} & \multicolumn{2}{c}{\texttt{revoke}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+$N$ & v2 & v3 & v2 & v3 & v2 & v3 \\
+\midrule
+1 & 48\,399.4 & 48\,400.6 & 93\,525 & 93\,526 & 74\,863 & 75\,151 \\
+10 & 48\,401.3 & 48\,401.7 & 93\,526 & 93\,525 & 74\,865 & 75\,151 \\
+50 & 48\,401.7 & 48\,401.4 & 93\,525 & 93\,524 & 74\,866 & 75\,151 \\
+100 & 48\,401.5 & 48\,401.4 & 93\,524 & 93\,525 & 74\,863 & 75\,153 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
