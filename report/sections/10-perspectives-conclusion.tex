@@ -9,6 +9,7 @@
   \item \textbf{More signers on separate hosts.} Run three or more signers on different machines. This tolerates one failure and makes the independence of signers real.
   \item \textbf{Repeat the resilience tests.} Several runs per test, including partial and flapping splits, and a split in a larger signer set, so that results can be given as means and deviations.
   \item \textbf{Harden the filter.} TLS, authentication, and the client address taken from a trusted reverse proxy.
+  \item \textbf{Keys in production.} Each owner key on a hardware wallet held by a different person, and monitoring of the issuance events.
   \item \textbf{Longer anchoring.} Publish the hash of the Clique chain head on a public network at intervals, to reduce the risk of collusion between the two signers.
 \end{itemize}
 

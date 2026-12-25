@@ -4,7 +4,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[english]{babel}
-\usepackage[margin=2.1cm]{geometry}
+\usepackage[margin=2.3cm]{geometry}
 \usepackage{microtype}
 \usepackage{booktabs}
 \usepackage{tabularx}
@@ -19,11 +19,11 @@
 \usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,calc,backgrounds}
 \usepackage[style=numeric,sorting=none,backend=biber]{biblatex}
 \usepackage{csquotes}
+\usepackage{multicol}
 \usepackage[hidelinks]{hyperref}
 \usepackage{cleveref}
 
 \addbibresource{references.bib}
-\renewcommand*{\bibfont}{\footnotesize}
 \graphicspath{{figures/}}
 \setlist{itemsep=2pt,topsep=4pt}
 \captionsetup{font=small,labelfont=bf}
@@ -59,7 +59,11 @@
   {\large December 2026\par}
 \end{titlepage}
 
+\begingroup\footnotesize
+\begin{multicols}{2}
 \tableofcontents
+\end{multicols}
+\endgroup
 \clearpage
 \listoffigures
 \listoftables

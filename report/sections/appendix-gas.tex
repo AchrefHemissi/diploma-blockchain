@@ -27,7 +27,7 @@ $N$ & \texttt{revoke} & \texttt{revokeFromBatch} & \texttt{revoke} & \texttt{rev
 \begin{table}[htbp]
 \centering
 \footnotesize
-\caption{Direct calls, version 2 against version 3 (mean). Version 2 used the reason ``diploma withdrawn'', version 3 uses \texttt{withdrawn} and checks it. Results of version 2: \protect\fpath{experiments/gas/results/v2/}.}
+\caption[Direct calls, version 2 against version 3 (mean)]{Direct calls, version 2 against version 3 (mean). Version 2 used the reason ``diploma withdrawn'', version 3 uses \texttt{withdrawn} and checks it. Results of version 2: \protect\fpath{experiments/gas/results/v2/}.}
 \label{tab:gas-v2}
 % source: experiments/gas/results/summary.md, section 5
 \begin{tabular}{@{}rcccccc@{}}
@@ -47,16 +47,17 @@ $N$ & v2 & v3 & v2 & v3 & v2 & v3 \\
 \begin{table}[htbp]
 \centering
 \footnotesize
-\caption{One measurement on Clique, through a multisig, against the 10 Hardhat runs through the multisig. The Clique registry (\texttt{0x2a48CF5adA\allowbreak 5c4f9cAdaE09\allowbreak B0042D2467BF\allowbreak 2aD922}) and its University multisig (\texttt{0xa3eafe1f76\allowbreak cAd1a4c3fe91\allowbreak 05Cd28378a47\allowbreak eDA3f3}) are separate test contracts, not those of \protect\fpath{deployments/clique.json}, whose \texttt{batchCount()} stayed 0. The batch of 10 was the first batch of that registry and the batch of 100 its second.}
+\caption[One measurement on Clique through a multisig, against Hardhat]{One measurement on Clique, through a multisig, against the 10 Hardhat runs through the multisig. The Clique registry (\texttt{0x2a48CF5adA\allowbreak 5c4f9cAdaE09\allowbreak B0042D2467BF\allowbreak 2aD922}) and its University multisig (\texttt{0xa3eafe1f76\allowbreak cAd1a4c3fe91\allowbreak 05Cd28378a47\allowbreak eDA3f3}) are separate test contracts, not those of \protect\fpath{deployments/clique.json}, whose \texttt{batchCount()} stayed 0. The batch of 10 was the first batch of that registry and the batch of 100 its second.}
 \label{tab:gas-clique}
 % source: experiments/gas/results/summary.md, section 6
-\begin{tabular}{@{}lccccc@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}Xccccc@{}}
 \toprule
-Case & Propose & Approve & Total on Clique & Hardhat mean & Hardhat min to max \\
+Case & Propose & Approve & Clique total & Hardhat mean & Hardhat range \\
 \midrule
 \texttt{issue}, 1 diploma & 149\,283 & 104\,867 & 254\,150 & 254\,148 & 254\,138 to 254\,150 \\
 \texttt{issueBatch}, 10 diplomas (first batch) & 171\,876 & 152\,093 & 323\,969 & 323\,968 & 323\,957 to 323\,969 \\
 \texttt{issueBatch}, 100 diplomas (second batch) & 171\,876 & 134\,993 & 306\,869 & 306\,865 & 306\,857 to 306\,869 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
