@@ -278,9 +278,9 @@ Evidence (text outputs): `docs/screenshots/rpc-filter/` (`unit-tests.txt`, `pow-
 
 ## 5. Smart contract: CertificateRegistry
 
-Solidity, OpenZeppelin `AccessControl` + `MerkleProof`. Deployed **from the Ministry's account**, which therefore receives `DEFAULT_ADMIN_ROLE`. The Ministry then grants `ISSUER_ROLE` to the University.
+`contracts/CertificateRegistry.sol` implements the frozen interface `contracts/ICertificateRegistry.sol` with OpenZeppelin 5 `AccessControl` + `MerkleProof` (Solidity 0.8.24, `evmVersion: paris`). It is deployed **from the Ministry's account** (`ministry-admin`), which receives `DEFAULT_ADMIN_ROLE` **only**. The deploy script then grants `ISSUER_ROLE` to the University (`university-issuer`). The Ministry can therefore manage issuers but **cannot issue** itself.
 
-### 5.1 Interface (draft)
+### 5.1 Interface
 
 ```solidity
 enum Status { Unknown, Valid, Revoked }
@@ -290,9 +290,9 @@ bytes32 public constant ISSUER_ROLE = keccak256("ISSUER_ROLE");
 // --- Issuance (ISSUER_ROLE) ---
 function issue(bytes32 certHash) external;                        // reverts if already issued
 function issueBatch(bytes32 merkleRoot, uint32 size)
-    external returns (uint256 batchId);
+    external returns (uint256 batchId);                           // ids start at 1
 
-// --- Revocation: only the ORIGINAL issuer ---
+// --- Revocation: ISSUER_ROLE and the ORIGINAL issuer ---
 function revoke(bytes32 certHash, string calldata reason) external;
 function revokeFromBatch(uint256 batchId, bytes32 certHash,
                          bytes32[] calldata proof, string calldata reason) external;
@@ -310,17 +310,42 @@ event BatchIssued(uint256 indexed batchId, bytes32 merkleRoot, uint32 size, addr
 event CertificateRevoked(bytes32 indexed certHash, address indexed revokedBy, string reason);
 ```
 
+Public storage, readable with a plain `eth_call`:
+
+| Getter | Content |
+|---|---|
+| `certificates(certHash)` | `issuer`, `issuedAt` of a diploma issued individually (zero if never issued) |
+| `batches(batchId)` | `merkleRoot`, `issuer`, `issuedAt`, `size` (zero root = unknown id) |
+| `batchCount()` | number of batches, i.e. the id of the last one |
+| `revocations(issuer, certHash)` | `revoked`, `reason`, in **that issuer's** revocation list |
+
+Custom errors: `AlreadyIssued`, `EmptyRoot`, `UnknownCertificate`, `AlreadyRevoked`, `NotOriginalIssuer`, `InvalidProof`, plus OpenZeppelin's `AccessControlUnauthorizedAccount(account, role)` for a missing role.
+
 ### 5.2 Rules
 
-- **No double issuance:** a hash that's already issued individually cannot be issued again (custom error `AlreadyIssued`).
-- **Batches are immutable:** a root is never replaced. Late graduates are issued **individually** or in a **new batch**.
-- **Revocation targets one diploma**, never a whole batch. For a batch diploma, `revokeFromBatch` checks the Merkle proof and that `msg.sender` is the batch's issuer.
-- **Only the original issuer can revoke.** Even a stolen ADMIN key cannot revoke another institution's diplomas.
-- **The reason** is both emitted in the event (traceability) and stored, so the verifier can read it with a plain `eth_call`.
+- **Roles:** the deployer gets `DEFAULT_ADMIN_ROLE` only. `issue`, `issueBatch`, `revoke` and `revokeFromBatch` need `ISSUER_ROLE`. Only the admin grants or removes `ISSUER_ROLE`.
+- **No double issuance:** a hash issued individually can **never** be issued individually again, even after it is revoked and by any issuer (`AlreadyIssued`). A corrected diploma is a new PDF, so it has a new hash.
+- **Batches are immutable:** a root is never replaced. A zero root is rejected (`EmptyRoot`). Batch ids start at **1**. Late graduates are issued **individually** or in a **new batch**. `size` is stored and emitted, but not checked against the tree.
+- **Revocation targets one diploma**, never a whole batch. For a batch diploma, `revokeFromBatch` checks the Merkle proof against the root **stored on-chain**.
+- **Only the original issuer can revoke.** The caller must be the issuer of the diploma (or of the batch) **and** still hold `ISSUER_ROLE`. Even a stolen ADMIN key cannot revoke another institution's diplomas. If an issuer key is stolen, the admin removes its role and the thief can neither issue nor revoke. Diplomas already issued stay valid.
+- **Revocations are stored per (issuer, certHash).** One institution can never affect another institution's diploma, even when the same hash appears in both of their batches. For the **same** issuer, a hash revoked once is revoked everywhere that issuer published it (individually and in all of its batches).
+- **The reason** is both emitted in the event (traceability) and stored, so the verifier reads it with a plain `eth_call`. A second revocation is rejected (`AlreadyRevoked`) and the first reason is kept.
 - **Corrections** = revoke the old hash (reason: "corrected") + issue the new PDF.
-- `verify` / `verifyBatch` return `Revoked` whenever the hash is in the revocation list.
+- **Order of checks:**
+  - `revoke`: role, then `UnknownCertificate`, then `NotOriginalIssuer`, then `AlreadyRevoked`.
+  - `revokeFromBatch`: role, then `UnknownCertificate` (unknown batch id), then `NotOriginalIssuer`, then `InvalidProof`, then `AlreadyRevoked`.
+- **Verification never reverts:**
+
+| Call | Unknown | Valid | Revoked |
+|---|---|---|---|
+| `verify(h)` | `h` never issued individually | issued, not in the issuer's revocation list | in the issuer's revocation list (+ reason) |
+| `verifyBatch(id, h, proof)` | unknown `id` **or** wrong proof | proof matches the stored root, not revoked | proof matches, in the batch issuer's list (+ reason) |
+
+For `Unknown`, `issuer`, `issuedAt` and `reason` are all zero or empty.
 
 ### 5.3 Tests (Hardhat network)
+
+`test/CertificateRegistry.test.js`. Trees are built with `@openzeppelin/merkle-tree` (`StandardMerkleTree`, type `["bytes32"]`).
 
 | # | Required case |
 |---|---|
@@ -333,16 +358,31 @@ event CertificateRevoked(bytes32 indexed certHash, address indexed revokedBy, st
 | 7 | Valid Merkle proof accepted |
 | 8 | Incorrect Merkle proof rejected |
 
-Extra cases: revocation by a non-original issuer rejected · `revokeFromBatch` with a wrong proof rejected · ADMIN grants/revokes `ISSUER_ROLE` · events emitted with the right arguments.
+Extra cases: revocation by a non-original issuer rejected · `revokeFromBatch` with a wrong proof or an unknown batch rejected · revoking one batch diploma leaves the others valid · ADMIN grants/revokes `ISSUER_ROLE` · only the admin manages roles · events emitted with the right arguments · batch ids start at 1.
+
+Additional cases: the admin cannot issue · an empty root is rejected · a double revocation is rejected · a revoked hash is never re-issued individually · two issuers with the same hash in their batches stay independent · `samples/proofs/example.json` verifies on-chain.
 
 ```bash
-npx hardhat test                       # (planned)
+npx hardhat test
 REPORT_GAS=true npx hardhat test       # hardhat-gas-reporter
-npx hardhat run scripts/deploy.js --network pow
+```
+
+### 5.4 Deployment
+
+```bash
+npx hardhat run scripts/deploy.js                     # hardhat network: test signers, nothing saved
+npx hardhat run scripts/deploy.js --network pow       # needs keys/ (see Getting started)
 npx hardhat run scripts/deploy.js --network clique
 ```
 
-Deployed addresses are recorded in `deployments/{pow,clique}.json`.
+On `pow`/`clique`, the script deploys with `getWallet("ministry-admin", provider)` (and checks it matches `config/accounts.json`), then grants `ISSUER_ROLE` to `university-issuer` from `config/accounts.json`. The result is written to `deployments/<network>.json`, in the format of `deployments/example.json`:
+
+```json
+{ "network": "clique", "chainId": 43, "address": "0x…", "deployBlock": 12,
+  "deployer": "0x…", "deployedAt": "2026-01-15T10:30:00.000Z" }
+```
+
+On the `hardhat` and `localhost` networks it uses the test signers (`[0]` admin, `[1]` issuer) and only prints the result: no file is written.
 
 ---
 
