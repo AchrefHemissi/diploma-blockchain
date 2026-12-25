@@ -1,0 +1,33 @@
+demo on clique, 2026-12-25T23:33:29.220Z
+[slide] Diploma integrity on a private blockchain — demo
+[caption] Issuer app (University) — runs on 127.0.0.1, keys stay on this machine | Network: Clique (Proof of Authority, chainId 43). Every action needs 2 of the 3 University owners.
+[caption] Scenario 5 — a class of 10 diplomas (group B) issued as ONE Merkle root | The files are picked in the explorer and dropped on the app.
+[caption] Propose as university-issuer: 1 approval of 2 | Waiting for 3 confirmations (shortened in the video).
+propose: Proposal 4 created by university-issuer: issueBatch(root 0xeab363c97651e5c3ca241464f56bc68cce9b1284b20609c5929e27bbd41a1704, 10 diplomas)
+[caption] Scenario 4 (part) — one approval alone issues nothing | The proposer cannot approve its own proposal: a second owner must.
+[caption] Second owner: university-2 drops the same 10 PDFs | The server rebuilds the root and refuses if it differs from the proposal.
+approve: Proposal 4 approved by university-2. | checked: the 10 PDFs in the selected PDFs give exactly the proposed root | Executed in block 2266 (gas 134993). | Batch 2 issued: 10 diplomas, root 0xeab363c97651e5c3ca241464f56bc68cce9b1284b20609c5929e27bbd41a1704.
+[caption] Batch 2 issued: one transaction for the whole class | One JSON proof per graduate, to send with the PDF.
+[caption] Scenario 1 — a late graduate (September session) issued individually
+[caption] university-3 approves: the server checks the PDF's fingerprint first
+single: Proposal 5 approved by university-3. | checked: diploma-24.pdf has the proposed hash | Executed in block 2278 (gas 104867). | Diploma issued: 0x707ca58c9d8785d827e98181a4e7098231849e4f56569d1d2f01304237b890fd.
+[caption] Scenario 3 — revoke ONE diploma of the class (diploma 18, reason: fraud) | revokeFromBatch: only this diploma; the 9 others stay valid. Reasons are codes only.
+[caption] university-2 approves the revocation
+revoke: Proposal 6 approved by university-2. | checked: diploma-18.pdf has the proposed hash | Executed in block 2290 (gas 154213). | Diploma revoked (fraud): 0x1b0ff0f0620c2a71124f8537238f38a5a5bc654ebb2a6b3f90cecec58ce59780.
+[caption] Verifier app (recruiter) — no account, no fee; reads only through the RPC filter of the Verifier node
+[caption] Scenario 1 — the late graduate's PDF, no proof (issued individually)
+verify verifier-1-single-valid: VALID
+[caption] Scenario 5 — a diploma of the class, with its Merkle proof
+verify verifier-2-batch-valid: VALID
+[caption] Scenario 2 — the same PDF with ONE byte changed
+verify verifier-3-modified-pdf: UNKNOWN / INVALID
+[caption] Scenario 6 — a Merkle proof with one hash changed
+verify verifier-4-modified-proof: UNKNOWN / INVALID
+[caption] Scenario 6 — the proof of ANOTHER student (diploma 17)
+verify verifier-5-other-proof: UNKNOWN / INVALID
+[caption] Scenario 3 — the revoked diploma 18, with its proof
+verify verifier-6-revoked: REVOKED | fraud
+[slide] Scenario 4 — an unauthorized account cannot issue
+[slide] Scenario 7 — a stopped node finds the chain again after restart
+[slide] Scenario 8 — network partition, then reconnection
+[slide] Done — all 8 validation scenarios
