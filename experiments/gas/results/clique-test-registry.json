@@ -1,0 +1,12 @@
+{
+  "network": "clique",
+  "chainId": 43,
+  "address": "0x3cC24974665d2eC40fb784Cc21FD14E0970De585",
+  "deployer": "0x2881cFa845743be83b15A5D91e730B3559462F59",
+  "deployBlock": 1864,
+  "deployGas": "1678120",
+  "grantIssuerBlock": 1865,
+  "grantIssuerGas": "54097",
+  "measuredAt": "2026-12-25T14:52:27.094Z",
+  "note": "Separate test registry for the gas check. Not the official contract of deployments/clique.json."
+}
