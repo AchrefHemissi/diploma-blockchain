@@ -9,7 +9,7 @@ We build **one variant**, a private blockchain, with two consensus protocols (Po
 
 | | Variant | Status |
 |---|---|---|
-| **A** | **Private consortium blockchain**: 3 Geth nodes, PoW and PoA (Clique). Main design of the project: typed nodes, consensus comparison, RPC filter. | **Networks built**; contract and apps planned |
+| **A** | **Private consortium blockchain**: 3 Geth nodes, PoW and PoA (Clique). Main design of the project: typed nodes, consensus comparison, RPC filter. | **Networks and contract built**; apps planned |
 | **B** | **Public network**: the same contract on a public Ethereum network, with issuers authorized by their keys | **Discussed in the report only** |
 | **C** | **Traditional centralized system**: Ministry database + signed PDFs + transparency log | **Discussed in the report only** |
 
@@ -151,7 +151,7 @@ npm test
 
 **Sharing keys (one person creates, the other receives).** Only the machine that ran `accounts:create` has `keys/`. Send the folder to your teammate as an encrypted zip or through a password manager, **never through Git**. The teammate must **not** run the script (it would create different accounts that no longer match `config/accounts.json`). Scripts should pick accounts by name with `getWallet("ministry-admin", provider)` from `config/load-keys.js`, not by position. On `pow`/`clique`, `getSigners()` order is admin, issuer, outsider; if any key is missing the list is empty.
 
-Shared interfaces fixed on Day 0: `contracts/ICertificateRegistry.sol`, `samples/proofs/example.json`, `deployments/example.json`, `config/networks.json`, `config/accounts.json`. `scripts/make-example-proof.js` regenerates the example proof.
+Shared interfaces fixed on Day 0: `contracts/ICertificateRegistry.sol` (version 2 since the security review: `verify` takes the issuer, see §5), `samples/proofs/example.json`, `deployments/example.json`, `config/networks.json`, `config/accounts.json`. `scripts/make-example-proof.js` regenerates the example proof.
 
 ---
 
@@ -262,6 +262,7 @@ Geth can only enable whole namespaces. `eth` contains both `eth_call` (safe) and
 - **Batches** (ethers v6 sends them): at most 20 items, each item counts towards the rate limit, and one forbidden method rejects the whole batch.
 - **Requests are rebuilt, never forwarded as received:** each item is sent upstream with only `jsonrpc`, `id`, `method` and `params` (Geth's JSON decoder is case-insensitive, so an extra `Method` key could otherwise override the checked `method`). `params` must be an array (a missing one becomes `[]`), `id` must be a string, number or null (a missing `id` is rejected), both with `-32600`.
 - **Limits:** only `POST` and `OPTIONS` (CORS preflight); body at most 64 KB (HTTP 413); invalid JSON gives `-32700`; **60 calls per minute per client IP** (`RATE_LIMIT_PER_MIN`, HTTP 429), kept in memory; upstream timeout 10 s with a generic error that does not reveal the upstream URL. CORS origin from `CORS_ORIGIN` (default `*`: the data is public and read-only).
+- **`eth_call` only to the registry** (env `ALLOWED_CALL_TO`, comma list of addresses): once set, `eth_call` must target the CertificateRegistry, with only `to` and `data` and an optional block tag. A call without `to` (which would run arbitrary code on the Verifier), a call to another address, or one with state overrides gets `-32602` and is not forwarded. The call object is rebuilt with known keys only, like the request. `start.sh` sets it from `deployments/<net>.json` (`REGISTRY_ADDRESS` in the compose file). Before the contract is deployed it is empty, so the restriction is off. `check.sh` then also checks that a call to another address is refused.
 - **Logs:** time, client IP, HTTP method, JSON-RPC method names and status; never the parameters. A rejected JSON-RPC call is still HTTP 200 (the refusal is in the JSON-RPC error), so check the error code, not only the status.
 - The Verifier's Geth port is **not published**, and the filter must only ever point to the Verifier, never to a signer or miner node (a signer's `eth` API can still use its unlocked key, see Clique notes). Both Verifiers set `--rpc.gascap 25000000 --rpc.evmtimeout 5s` explicitly to bound `eth_call`.
 - **Prototype limits:** the filter port is bound to `127.0.0.1`, not to the public internet. Through Docker Desktop all host clients appear to the filter with the same address (the Docker gateway, e.g. `172.25.0.1`), so the per-IP limit is effectively one shared limit there; behind a real reverse proxy the client address would need to come from that proxy. No TLS, no authentication, and the limit is lost when the filter restarts.
@@ -278,7 +279,9 @@ Evidence (text outputs): `docs/screenshots/rpc-filter/` (`unit-tests.txt`, `pow-
 
 ## 5. Smart contract: CertificateRegistry
 
-`contracts/CertificateRegistry.sol` implements the frozen interface `contracts/ICertificateRegistry.sol` with OpenZeppelin 5 `AccessControl` + `MerkleProof` (Solidity 0.8.24, `evmVersion: paris`). It is deployed **from the Ministry's account** (`ministry-admin`), which receives `DEFAULT_ADMIN_ROLE` **only**. The deploy script then grants `ISSUER_ROLE` to the University (`university-issuer`). The Ministry can therefore manage issuers but **cannot issue** itself.
+`contracts/CertificateRegistry.sol` implements `contracts/ICertificateRegistry.sol` with OpenZeppelin 5 `AccessControlDefaultAdminRules` + `MerkleProof` (Solidity 0.8.24, `evmVersion: paris`). It is deployed **from the Ministry's account** (`ministry-admin`), which receives `DEFAULT_ADMIN_ROLE` **only**. The deploy script then grants `ISSUER_ROLE` to the University (`university-issuer`). The Ministry can therefore manage issuers but **cannot issue** itself.
+
+> **Interface v2 (security review).** The Day 0 interface stored single diplomas by hash only, so one issuer could "squat" another issuer's hash (see 5.2). Version 2 stores them per **(issuer, hash)**, so `verify(certHash)` became **`verify(issuer, certHash)`**, and adds the error `EmptyBatch`. `verifyBatch`, the events and the JSON proof format are unchanged.
 
 ### 5.1 Interface
 
@@ -288,7 +291,7 @@ enum Status { Unknown, Valid, Revoked }
 bytes32 public constant ISSUER_ROLE = keccak256("ISSUER_ROLE");
 
 // --- Issuance (ISSUER_ROLE) ---
-function issue(bytes32 certHash) external;                        // reverts if already issued
+function issue(bytes32 certHash) external;                        // reverts if the caller already issued it
 function issueBatch(bytes32 merkleRoot, uint32 size)
     external returns (uint256 batchId);                           // ids start at 1
 
@@ -298,8 +301,8 @@ function revokeFromBatch(uint256 batchId, bytes32 certHash,
                          bytes32[] calldata proof, string calldata reason) external;
 
 // --- Verification (view: no transaction, no gas) ---
-function verify(bytes32 certHash) external view
-    returns (Status status, address issuer, uint64 issuedAt, string memory reason);
+function verify(address issuer, bytes32 certHash) external view
+    returns (Status status, address issuer_, uint64 issuedAt, string memory reason);
 function verifyBatch(uint256 batchId, bytes32 certHash, bytes32[] calldata proof)
     external view
     returns (Status status, address issuer, uint64 issuedAt, string memory reason);
@@ -308,37 +311,45 @@ function verifyBatch(uint256 batchId, bytes32 certHash, bytes32[] calldata proof
 event CertificateIssued(bytes32 indexed certHash, address indexed issuer);
 event BatchIssued(uint256 indexed batchId, bytes32 merkleRoot, uint32 size, address indexed issuer);
 event CertificateRevoked(bytes32 indexed certHash, address indexed revokedBy, string reason);
+
+// --- Deployment ---
+constructor(uint48 adminDelay);   // seconds an admin handover must wait (deploy.js: 2 days)
 ```
 
 Public storage, readable with a plain `eth_call`:
 
 | Getter | Content |
 |---|---|
-| `certificates(certHash)` | `issuer`, `issuedAt` of a diploma issued individually (zero if never issued) |
+| `certificates(issuer, certHash)` | block timestamp at which `issuer` issued `certHash` individually (zero if never) |
 | `batches(batchId)` | `merkleRoot`, `issuer`, `issuedAt`, `size` (zero root = unknown id) |
 | `batchCount()` | number of batches, i.e. the id of the last one |
 | `revocations(issuer, certHash)` | `revoked`, `reason`, in **that issuer's** revocation list |
+| `defaultAdmin()`, `defaultAdminDelay()`, `pendingDefaultAdmin()` | the one admin, the handover delay, a pending handover |
 
-Custom errors: `AlreadyIssued`, `EmptyRoot`, `UnknownCertificate`, `AlreadyRevoked`, `NotOriginalIssuer`, `InvalidProof`, plus OpenZeppelin's `AccessControlUnauthorizedAccount(account, role)` for a missing role.
+Custom errors: `AlreadyIssued`, `EmptyRoot`, `EmptyBatch`, `UnknownCertificate`, `AlreadyRevoked`, `NotOriginalIssuer`, `InvalidProof`, `AdminCannotBeIssuer`, plus OpenZeppelin's `AccessControlUnauthorizedAccount(account, role)` for a missing role and `AccessControlEnforcedDefaultAdminRules` / `AccessControlEnforcedDefaultAdminDelay` for the admin rules.
 
 ### 5.2 Rules
 
-- **Roles:** the deployer gets `DEFAULT_ADMIN_ROLE` only. `issue`, `issueBatch`, `revoke` and `revokeFromBatch` need `ISSUER_ROLE`. Only the admin grants or removes `ISSUER_ROLE`.
-- **No double issuance:** a hash issued individually can **never** be issued individually again, even after it is revoked and by any issuer (`AlreadyIssued`). A corrected diploma is a new PDF, so it has a new hash.
-- **Batches are immutable:** a root is never replaced. A zero root is rejected (`EmptyRoot`). Batch ids start at **1**. Late graduates are issued **individually** or in a **new batch**. `size` is stored and emitted, but not checked against the tree.
+- **Roles:** the deployer gets `DEFAULT_ADMIN_ROLE` only. `issue`, `issueBatch`, `revoke` and `revokeFromBatch` need `ISSUER_ROLE`. Only the admin grants or removes `ISSUER_ROLE`. **An account can never hold both roles** (`AdminCannotBeIssuer`).
+- **One admin, slow handover:** there is exactly one admin; `grantRole(DEFAULT_ADMIN_ROLE, …)` is refused. Handing the role over takes two steps, `beginDefaultAdminTransfer(new)` then `acceptDefaultAdminTransfer()` by the new account, and the second step only works after the delay (2 days). The current admin can `cancelDefaultAdminTransfer()` meanwhile.
+- **Every record is per issuer:** single diplomas, batches and revocations. One institution can never take over, block or revoke another institution's diploma.
+  - **Hash squatting is impossible:** if university B copies university A's hash (for example from A's pending transaction) and issues it first, A can still issue it, and `verify(A, hash)` only ever shows A's record.
+  - The verifier must therefore say **which issuer** it checks. The verifier app takes it from its list of known issuers or from the JSON proof (§7.2). Checked against the wrong issuer, a diploma is `Unknown`.
+- **No double issuance by the same issuer:** an issuer can never issue the same hash individually again, even after revoking it (`AlreadyIssued`). A corrected diploma is a new PDF, so it has a new hash.
+- **Batches are immutable:** a root is never replaced. A zero root (`EmptyRoot`) and a size of 0 (`EmptyBatch`) are rejected. Batch ids start at **1**. Late graduates are issued **individually** or in a **new batch**. `size` is not checked against the tree.
 - **Revocation targets one diploma**, never a whole batch. For a batch diploma, `revokeFromBatch` checks the Merkle proof against the root **stored on-chain**.
-- **Only the original issuer can revoke.** The caller must be the issuer of the diploma (or of the batch) **and** still hold `ISSUER_ROLE`. Even a stolen ADMIN key cannot revoke another institution's diplomas. If an issuer key is stolen, the admin removes its role and the thief can neither issue nor revoke. Diplomas already issued stay valid.
-- **Revocations are stored per (issuer, certHash).** One institution can never affect another institution's diploma, even when the same hash appears in both of their batches. For the **same** issuer, a hash revoked once is revoked everywhere that issuer published it (individually and in all of its batches).
-- **The reason** is both emitted in the event (traceability) and stored, so the verifier reads it with a plain `eth_call`. A second revocation is rejected (`AlreadyRevoked`) and the first reason is kept.
-- **Corrections** = revoke the old hash (reason: "corrected") + issue the new PDF.
+- **Only the original issuer can revoke**, and it must still hold `ISSUER_ROLE`. Even a stolen ADMIN key cannot revoke another institution's diplomas. If an issuer key is stolen, the admin removes its role and the thief can neither issue nor revoke. Diplomas already issued stay valid.
+- **Within one issuer**, a hash revoked once is revoked everywhere that issuer published it (individually and in all of its batches).
+- **The reason** is both emitted in the event (traceability) and stored, so the verifier reads it with a plain `eth_call`. A second revocation is rejected (`AlreadyRevoked`) and the first reason is kept. **Policy: the reason is a short code (`corrected`, `fraud`, `error`, `withdrawn`), never a name or other personal data**, because it is public and permanent. The contract does not enforce this (§14).
+- **Corrections** = revoke the old hash (reason: `corrected`) + issue the new PDF.
 - **Order of checks:**
-  - `revoke`: role, then `UnknownCertificate`, then `NotOriginalIssuer`, then `AlreadyRevoked`.
+  - `revoke`: role, then `UnknownCertificate` (the caller never issued it), then `AlreadyRevoked`.
   - `revokeFromBatch`: role, then `UnknownCertificate` (unknown batch id), then `NotOriginalIssuer`, then `InvalidProof`, then `AlreadyRevoked`.
 - **Verification never reverts:**
 
 | Call | Unknown | Valid | Revoked |
 |---|---|---|---|
-| `verify(h)` | `h` never issued individually | issued, not in the issuer's revocation list | in the issuer's revocation list (+ reason) |
+| `verify(issuer, h)` | `issuer` never issued `h` individually | issued, not in the issuer's revocation list | in the issuer's revocation list (+ reason) |
 | `verifyBatch(id, h, proof)` | unknown `id` **or** wrong proof | proof matches the stored root, not revoked | proof matches, in the batch issuer's list (+ reason) |
 
 For `Unknown`, `issuer`, `issuedAt` and `reason` are all zero or empty.
@@ -360,11 +371,14 @@ For `Unknown`, `issuer`, `issuedAt` and `reason` are all zero or empty.
 
 Extra cases: revocation by a non-original issuer rejected · `revokeFromBatch` with a wrong proof or an unknown batch rejected · revoking one batch diploma leaves the others valid · ADMIN grants/revokes `ISSUER_ROLE` · only the admin manages roles · events emitted with the right arguments · batch ids start at 1.
 
-Additional cases: the admin cannot issue · an empty root is rejected · a double revocation is rejected · a revoked hash is never re-issued individually · two issuers with the same hash in their batches stay independent · `samples/proofs/example.json` verifies on-chain.
+Additional cases: the admin cannot issue · an empty root and an empty batch are rejected · a double revocation is rejected · a revoked hash is never re-issued by its issuer · two issuers with the same hash in their batches stay independent · `samples/proofs/example.json` verifies on-chain.
+
+Security review: hash squatting (an issuer can still issue a hash another issuer published first; checking against the wrong issuer gives `Unknown`; revocations of a shared hash stay separate) · admin safety (exactly one admin and the delay; two-step handover only after the delay; a pending handover can be cancelled; one account can never be admin and issuer).
 
 ```bash
-npx hardhat test
+npx hardhat test                       # 33 tests (31 contract + 2 shared-interface checks)
 REPORT_GAS=true npx hardhat test       # hardhat-gas-reporter
+npx hardhat coverage                   # solidity-coverage
 ```
 
 ### 5.4 Deployment
@@ -375,14 +389,16 @@ npx hardhat run scripts/deploy.js --network pow       # needs keys/ (see Getting
 npx hardhat run scripts/deploy.js --network clique
 ```
 
-On `pow`/`clique`, the script deploys with `getWallet("ministry-admin", provider)` (and checks it matches `config/accounts.json`), then grants `ISSUER_ROLE` to `university-issuer` from `config/accounts.json`. The result is written to `deployments/<network>.json`, in the format of `deployments/example.json`:
+On `pow`/`clique`, the script deploys with `getWallet("ministry-admin", provider)` (and checks it matches `config/accounts.json`), with an admin handover delay of 2 days. It then grants `ISSUER_ROLE` to `university-issuer` from `config/accounts.json`. Each transaction waits for **3 confirmations**, because neither network has finality (D10). The result is written to `deployments/<network>.json`, in the format of `deployments/example.json`:
 
 ```json
 { "network": "clique", "chainId": 43, "address": "0x…", "deployBlock": 12,
   "deployer": "0x…", "deployedAt": "2026-01-15T10:30:00.000Z" }
 ```
 
-On the `hardhat` and `localhost` networks it uses the test signers (`[0]` admin, `[1]` issuer) and only prints the result: no file is written.
+On the `hardhat` and `localhost` networks it uses the test signers (`[0]` admin, `[1]` issuer), waits for 1 confirmation and only prints the result: no file is written.
+
+**After deploying**, restart the network (`network/<net>/scripts/stop.sh` then `start.sh`): `start.sh` reads the address from `deployments/<net>.json` and the RPC filter then only lets `eth_call` reach the registry (§4.5). Then run `network/rpc-filter/check.sh <net>`.
 
 ---
 
@@ -434,7 +450,8 @@ Static HTML + ethers.js, talking **only** to the RPC filter of the Verifier node
 1. Select the PDF, hashed **in the browser** (the file is never uploaded).
 2. Optionally load the JSON proof (batch diplomas).
 3. Check that `chainId` and `contractAddress` in the JSON **match the app's own configuration**.
-4. Call `verify` or `verifyBatch`. The **root is always read on-chain**, never taken from the JSON.
+4. Call `verify(issuer, hash)` or `verifyBatch`. For `verify`, the recruiter picks the university from the app's **list of known issuers** (or the `issuer` of the JSON proof, which must be in that list). The **root is always read on-chain**, never taken from the JSON.
+   - **Do not trust one node:** ask the filters in front of two nodes (for example the Verifier and a second read-only node run by the other institution) and show a warning if the answers differ.
 5. Show the result: ✅ **Valid** · ⚠️ **Revoked** (+ reason) · ❌ **Unknown / invalid**. Also show the **issuer address** and check it against the list of known issuers.
 
 ---
@@ -509,14 +526,16 @@ Full table in `docs/stride.md` (category · consequences · existing protections
 
 | Threat | Main STRIDE category | Our protections / proposals |
 |---|---|---|
-| Forged diploma | Spoofing | Hash not on-chain → invalid; only `ISSUER` can write |
+| Forged diploma | Spoofing | Hash not on-chain → invalid; only `ISSUER` can write; tested (§5.3) |
+| Hash squatting by another issuer | Spoofing / Denial of service | Records are per (issuer, hash) and `verify` takes the issuer (interface v2): a copied hash never blocks or replaces the real issuer's record; tested (§5.3) |
 | Modified PDF | Tampering | Different SHA-256 → invalid |
-| Issuer private key theft | Spoofing / Elevation | Separate signer vs. ISSUER keys; ADMIN revokes the role; all fake issuances are visible on-chain |
+| Issuer private key theft | Spoofing / Elevation | Separate signer vs. ISSUER keys; ADMIN revokes the role, after which the key can neither issue nor revoke (tested); all fake issuances are visible on-chain. Remaining: until the role is removed, fakes look genuine (§14) |
+| Admin private key theft | Elevation of privilege | One admin only, two-step handover after a 2-day delay that the admin can cancel; the admin can never hold `ISSUER_ROLE` and cannot revoke diplomas (tested). Remaining: it can still grant `ISSUER_ROLE` to another account (§14) |
 | Fraudulent issuance | Elevation of privilege | AccessControl; verifier shows the issuer address; proposals: multisig, timelock |
-| Unauthorized revocation | Tampering | Only the **original issuer** can revoke |
+| Unauthorized revocation | Tampering | Only the **original issuer**, still holding `ISSUER_ROLE`, can revoke; revocations stored per (issuer, hash); tested (§5.3) |
 | Node unavailability | Denial of service | Each node has a full copy; reads keep working even if the chain halts |
 | Synchronization problems | Tampering / DoS | Shared genesis, network ID, static peers; no finality in Clique → wait for confirmations |
-| Unauthorized RPC access | Information disclosure / Elevation | RPC filter (allowlist, batch and body limits, per-IP rate limit, tested in `network/rpc-filter/`), no `admin/personal` over HTTP, no keys on the Verifier. **Bypass found and fixed:** `{"method":"eth_call","Method":"web3_clientVersion"}` passed the allowlist and was forwarded unchanged, and Geth (Go's JSON decoder matches keys case-insensitively) ran the blocked method (reproduced on the live network). The filter now rebuilds every item with only `jsonrpc`, `id`, `method` and `params` (and rejects `params` that is not an array or an `id` that is not a string, number or null), so extra keys never reach Geth; unit tests and `check.sh` cover it (`docs/screenshots/rpc-filter/bypass-before.txt`, `bypass-after.txt`). Real example: on a Clique signer the `eth` API can still use the unlocked key (`eth_sendTransaction`, `eth_sign`), so any process on the host (`127.0.0.1:9042/9043`) or on `clique-net` can make the node sign. Mitigations: RPC bound to `127.0.0.1`, signer accounts that start with no ETH, hold no role and have no special rights (tips accumulate slowly), and the filter must point **only** at the Verifier |
+| Unauthorized RPC access | Information disclosure / Elevation | RPC filter (allowlist, batch and body limits, per-IP rate limit, tested in `network/rpc-filter/`), no `admin/personal` over HTTP, no keys on the Verifier. **Bypass found and fixed:** `{"method":"eth_call","Method":"web3_clientVersion"}` passed the allowlist and was forwarded unchanged, and Geth (Go's JSON decoder matches keys case-insensitively) ran the blocked method (reproduced on the live network). The filter now rebuilds every item with only `jsonrpc`, `id`, `method` and `params` (and rejects `params` that is not an array or an `id` that is not a string, number or null), so extra keys never reach Geth; unit tests and `check.sh` cover it (`docs/screenshots/rpc-filter/bypass-before.txt`, `bypass-after.txt`). Real example: on a Clique signer the `eth` API can still use the unlocked key (`eth_sendTransaction`, `eth_sign`), so any process on the host (`127.0.0.1:9042/9043`) or on `clique-net` can make the node sign. Mitigations: RPC bound to `127.0.0.1`, signer accounts that start with no ETH, hold no role and have no special rights (tips accumulate slowly), and the filter must point **only** at the Verifier. Once the contract is deployed, `eth_call` can only target the registry (`ALLOWED_CALL_TO`, no arbitrary code, no state overrides) |
 | Someone presents another person's genuine PDF | Spoofing | Out of the chain's reach → identity check by the recruiter |
 | University + Ministry collusion | Tampering | Not prevented with 2 signers → more independent signers, public anchoring (future work) |
 
@@ -554,6 +573,10 @@ Demo video: **≤ 5 minutes**, all 8 scenarios.
 | D9 | **Public read-only access via an RPC filter** | "Anyone can verify" without exposing write or admin methods |
 | D10 | **Confirmation after several blocks** | Clique has no finality, so recent blocks can be reorganized |
 | D11 | **JavaScript stack** | Same language as Hardhat; SHA-256 in the browser keeps PDFs private |
+| D12 | **Every record per issuer** (interface v2: `verify(issuer, hash)`) | One issuer can never squat, block or revoke another issuer's hash. Cost: the verifier must name the issuer |
+| D13 | **One admin, two-step handover with a 2-day delay; admin and issuer never on one account** (`AccessControlDefaultAdminRules`) | A stolen or mistaken handover can be cancelled; the Ministry can never issue. Cost: about +560k gas at deployment |
+| D14 | **Revocation needs `ISSUER_ROLE` as well as being the original issuer** | Removing the role stops a stolen issuer key from mass revocation, which cannot be undone |
+| D15 | **RPC filter: `eth_call` only to the registry** | The public endpoint cannot run arbitrary code or state overrides on the Verifier |
 
 ---
 
@@ -568,6 +591,12 @@ Discussed in depth in the report:
 - **Obsolete stack:** Geth 1.11 is required because newer versions removed PoW and Clique, so it receives no security updates.
 - **The hash checks the file, not its content:** a re-saved or scanned genuine PDF fails verification.
 - **A valid hash does not prove who is presenting it.**
+- **A stolen issuer key forges convincingly.** Until the admin removes the role, it issues diplomas that verify as genuine under the real university's address, and revokes real ones. Revocations cannot be undone. Production needs a hardware key or a multisig for the issuer, and monitoring of `CertificateIssued` events.
+- **A stolen admin key** can still grant `ISSUER_ROLE` to an account it controls (fakes then show that account, so the verifier's list of known issuers matters), or remove the University's role. The handover delay only protects the admin role itself, and only if the real Ministry notices and cancels in time. Production needs a multisig admin.
+- **Revocation reasons are public and permanent.** The contract does not stop an issuer from writing a name in the reason; the rule "codes only" (§5.2) is a policy.
+- **No pause, no upgrade.** A bug means deploying a new contract at a new address. `issuedAt` is the block timestamp, which a signer can shift by a few seconds.
+- **The verifier trusts the node that answers.** A compromised node can return any status. Asking two independent nodes (§7.2) reduces this; a light client would remove it.
+- **Dependencies.** `npm audit` (December 2026): 49 findings, all in development tools except 4 moderate ones in `@openzeppelin/merkle-tree` → `uuid` (a buffer check in uuid v3/v5/v6 when `buf` is passed, which the tree library does not do). Every fix needs `npm audit fix --force`, which would downgrade packages, so none is applied.
 - **Operational cost:** nodes, key management, new skills for every institution.
 
 **Comparison of the three variants** (design comparison, not a measurement: only A is built):
