@@ -145,18 +145,6 @@ flowchart TD
 
 Fakes look genuine until the Ministry acts, and two stolen or two lost keys of one institution are a real limit. See [guide §5.5](docs/GUIDE.md#55-the-multisig) and [§14](docs/GUIDE.md#14-known-limits).
 
-## Security problems we found and fixed
-
-Our own review and tests found three problems. Each has a test or a recorded run.
-
-| Problem | Fix | Evidence |
-|---|---|---|
-| **RPC filter bypass.** Geth reads JSON keys without caring about case, so `{"method":"eth_call","Method":"web3_clientVersion"}` passed the filter but ran a blocked method | The filter now rebuilds every request with only the four standard fields | [before](docs/screenshots/rpc-filter/bypass-before.txt), [after](docs/screenshots/rpc-filter/bypass-after.txt), [26 filter tests](network/rpc-filter/filter.test.js) |
-| **Copied hash.** With one global list, a university could register another one's hash first and block it | Records are kept per (issuer, hash) and `verify` takes the issuer. Two universities can hold the same hash, and revoking one does not touch the other | [`test/CertificateRegistry.test.js`](test/CertificateRegistry.test.js) |
-| **Single admin key.** One stolen or lost key meant full control, or none | The admin and the issuer are 2-of-3 multisigs, handover takes two steps with a 3-day delay, and `markIssuerCompromised` limits the damage of a stolen issuer | [`test/Governance.test.js`](test/Governance.test.js), [`test/MultiSig.test.js`](test/MultiSig.test.js) |
-
-The full STRIDE table is in the [guide §11](docs/GUIDE.md#11-security-analysis-stride) and the [report](report/).
-
 ## Quick start
 
 **Prerequisites:** Node.js 22 or newer (developed on 24.11.1; the Hardhat engine needs 22) with npm 10; Docker Engine 24+ for the networks (the image `ethereum/client-go:v1.11.6` is pulled automatically); `openssl` only to create accounts. Geth 1.11.6 is the last version with both Proof of Work and Clique.
