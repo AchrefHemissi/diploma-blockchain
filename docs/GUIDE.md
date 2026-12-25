@@ -12,7 +12,7 @@ We build **one variant**, a private blockchain, with two consensus protocols (Po
 
 | | Variant | Status |
 |---|---|---|
-| **A** | **Private consortium blockchain**: 3 Geth nodes, PoW and PoA (Clique). Main design of the project: typed nodes, consensus comparison, RPC filter. | **Networks, contract, Merkle tooling and scripts built**; apps planned |
+| **A** | **Private consortium blockchain**: 3 Geth nodes, PoW and PoA (Clique). Main design of the project: typed nodes, consensus comparison, RPC filter. | **Networks, contract, Merkle tooling, scripts and the two applications built** |
 | **B** | **Public network**: the same contract on a public Ethereum network, with issuers authorized by their keys | **Discussed in the report only** |
 | **C** | **Traditional centralized system**: Ministry database + signed PDFs + transparency log | **Discussed in the report only** |
 
@@ -93,6 +93,7 @@ diploma.pdf ──SHA-256──► hash                   received.pdf ──SHA
 │   ├── revoke.js               # propose a revocation (single or batch diploma)
 │   ├── approve.js              # second owner: show, check, approve, run
 │   ├── make-diplomas.js        # generates the 12 fictitious PDFs of samples/diplomas/
+│   ├── build-apps.js           # builds the verifier page (esbuild) and its config
 │   └── lib/                    # multisig.js (propose, approve), issuance.js, cli.js
 ├── merkle/
 │   ├── lib.js                  # hashes, tree, proofs, checks, verification (shared with the apps)
@@ -100,8 +101,8 @@ diploma.pdf ──SHA-256──► hash                   received.pdf ──SHA
 │   ├── build-tree.js           # offline: each file, its hash, the root
 │   └── verify-proof.js         # recruiter check, read only through the RPC filter
 ├── apps/
-│   ├── issuer/                 # University app: pick PDFs, hash, issue, export proofs
-│   └── verifier/               # Recruiter app: static HTML + ethers.js
+│   ├── issuer/                 # University app: local server (server.js) + page (public/)
+│   └── verifier/               # Recruiter app: static page (index.html, main.js, core.js), built into dist/
 ├── samples/
 │   ├── diplomas/               # 12 fictitious diploma PDFs (FICTITIOUS - SPECIMEN)
 │   └── proofs/                 # example.json; <net>/batch-<id>/: one proof per PDF + tree.json
@@ -523,7 +524,7 @@ For the 12 sample diplomas the root is `0x5e7ecc22af8f80e3daf23cf86a7195c2f07e1f
 
 **Stack:** JavaScript (Node.js + ethers.js v6), chosen for consistency with Hardhat, browser-native SHA-256 (WebCrypto) and a single language across the team.
 
-### 7.1 Issuance (University): scripts now, app later
+### 7.1 Issuance (University)
 
 The issuer in the registry is the **University multisig**, so no single key can issue. Every script **proposes** a registry call as one owner (`--as`, default `university-issuer`), and a **different** owner approves it with `scripts/approve.js`. The second approval runs the call. `--approve-with <owner>` does both on one machine, for a demo only.
 
@@ -558,9 +559,17 @@ One JSON proof per diploma (format fixed on Day 0, `samples/proofs/example.json`
 }
 ```
 
-The issuer application (pick PDFs, hash, issue, export proofs) will reuse `merkle/lib.js` and `scripts/lib/issuance.js`.
+**Issuer app** (`apps/issuer/`, `npm run app:issuer`, http://127.0.0.1:8091). A small Node server runs on the University machine and serves one page. The page picks the PDFs; the **server** hashes them and proposes or approves with the same code as the scripts (`scripts/lib/issuance.js`). The owners' keys stay in `keys/` on disk and are read by name: they never reach the browser.
 
-### 7.2 Verification (Recruiter): script now, app later
+1. Choose the network and **who you are** (only the owners whose key is on this machine are listed).
+2. **Issue:** a whole class (one Merkle root) or one diploma. *Check files* shows each file with its SHA-256 and the root, without sending anything. *Propose* saves the tree, then creates the proposal.
+3. **Proposals:** every proposal of the University multisig, decoded, with its approvals. A second owner selects the **same PDFs** and clicks *Check and approve*: the server rebuilds the root (or the hash) and refuses if it differs from the proposal. The proposer cannot approve its own proposal. When a class runs, the 12 proofs are written to `samples/proofs/<net>/batch-<id>/` and listed for download.
+4. **Revoke:** a PDF, its proof for a class diploma, and one of the four reasons.
+5. **Proofs:** the proofs of every batch issued from this machine, one link per graduate.
+
+A server that can sign must not be usable by other web sites open in the same browser. So it listens on `127.0.0.1` only; every request must have the `Host` `127.0.0.1:<port>` or `localhost:<port>` (no DNS rebinding); a `POST` must be JSON and come from this page (`Origin` absent or equal to the server), otherwise 403 or 415. Only PDF file names are accepted, and temporary folders never appear in messages. On `pow`/`clique` each action waits for 3 confirmations, so it can take a minute.
+
+### 7.2 Verification (Recruiter)
 
 ```bash
 node merkle/verify-proof.js <pdf> [proof.json] --network <net> [--issuer <address>]
@@ -573,7 +582,13 @@ Read only: no key, no transaction, no gas. On `pow` and `clique` it talks **only
 3. Without a proof: `verify(issuer, hash)`, issuer = the University multisig (or `--issuer`). With a proof: `verifyBatch(batchId, hash, proof)`. The **root is the one stored in the contract**; the root written in the file is only compared and reported, never used.
 4. Result: **VALID** · **REVOKED** (+ reason) · **UNKNOWN / INVALID** (+ why), with the issuer and the date. Exit code 0, 1, 2 (usage), or **3 for a network error**, which is always shown as an error and never as "invalid".
 
-The verifier application (static HTML + ethers.js) will reuse `merkle/lib.js`. It should also **not trust one node**: ask the filters in front of two nodes and warn if the answers differ.
+**Verifier app** (`apps/verifier/`). A static page: `npm run build:apps` bundles `apps/verifier/main.js` with `merkle/lib.js` and ethers (esbuild) into `dist/app.js`, and writes `dist/config.js` from `config/networks.json` and `deployments/` (for each network: the filter URL, the registry, the known issuer). `npm run app:verifier` serves it on http://127.0.0.1:8090; any static web server would do.
+
+1. Choose the network, the PDF (hashed **in the browser**, never uploaded) and, for a class diploma, its JSON proof. Without a proof, choose the issuer (the University multisig).
+2. *Verify* checks the node's chain id, then runs the same `verifyDiploma` as `verify-proof.js`: the proof against our config, then `verifyBatch` (root read from the contract) or `verify(issuer, hash)`. Only `eth_chainId` and `eth_call` to the registry are sent, to the RPC filter only.
+3. The result: **VALID** (green), **REVOKED** with the reason (amber), **UNKNOWN / INVALID** with the reasons (red), or **NETWORK ERROR** (grey), which says that nothing can be concluded and is never a verdict on the diploma. It shows the SHA-256, the issuer (name and address), the date and the root read on chain.
+
+Not done: asking **two** nodes and comparing the answers. Only the Verifier has a public filter in our networks, so the page trusts that one node (§14).
 
 ### 7.3 Tests
 
@@ -589,6 +604,15 @@ The verifier application (static HTML + ethers.js) will reuse `merkle/lib.js`. I
 | Errors | a network error is thrown, never Unknown or Invalid |
 
 The whole flow was also run on a local `npx hardhat node`: batch, single, revocations, refusals and verification, and the read path through the real `filter.js` with `ALLOWED_CALL_TO` (only the registry is readable through it).
+
+`test/apps.test.js`: 12 tests.
+
+| Group | Cases |
+|---|---|
+| Verifier | config from `config/` and `deployments/` (filter URL, registry, known issuer) · the page bundles · VALID, REVOKED with its reason, INVALID (modified PDF, another student's proof), UNKNOWN, invalid JSON · a network error is ERROR · a node on another chain is refused |
+| Issuer server | networks and available owner keys · preview of hashes and root, duplicates named · a class with two owners: tree saved before sending, the proposer cannot approve, 11 PDFs refused, no PDF refused, approval writes 12 proofs, a downloaded proof verifies VALID · one diploma issued then revoked, wrong PDF and wrong reason refused, re-issuing refused · another site's `Origin`, a non-JSON post and a foreign `Host` refused · an owner without key, a bad file name and paths outside the proofs refused · an unreachable node is a 502 network error |
+
+**In a real browser.** Both pages were also driven in headless Chrome (DevTools protocol) on a local node: issuer check, propose, a refused approval with 11 PDFs, the approval by a second owner with the 12 proof links, a revocation proposed and approved; then the verifier gave VALID, REVOKED (fraud), UNKNOWN / INVALID for a modified PDF, another student's proof and a diploma never issued alone, and NETWORK ERROR for a network whose filter was down. This found two bugs, now fixed: the proposal list was reloaded 4 s after an approval and wiped the next owner's file selection, and *Verify* could run before a file chosen just before was read.
 
 ---
 
@@ -733,6 +757,8 @@ Scenarios 1 to 6 with the scripts (`<net>` = `pow` or `clique`; replace `<id>` b
 | 4 | `node scripts/issue.js <pdf> --as outsider …` (not an owner), or one owner alone | refused (`outsider` is not a University owner); one approval issues nothing |
 | 5 | `node scripts/issue-batch.js samples/diplomas --network <net>` + `approve.js <id> --pdfs samples/diplomas`, then `verify-proof.js <pdf> samples/proofs/<net>/batch-<id>/<name>.json` | VALID |
 | 6 | `verify-proof.js` with one hash of `proof` changed, or another student's proof | UNKNOWN / INVALID |
+
+The same scenarios 1 to 6 can be shown in the two applications: issue and approve in the issuer app, then check the PDF (and a modified copy, another student's proof, a revoked diploma) in the verifier app.
 
 Demo video: **≤ 5 minutes**, all 8 scenarios.
 
