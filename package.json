@@ -12,11 +12,15 @@
     "node": "hardhat node",
     "accounts:create": "bash scripts/create-accounts.sh",
     "accounts:missing": "bash scripts/create-accounts.sh --missing",
-    "test:filter": "node --test network/rpc-filter/filter.test.js"
+    "test:filter": "node --test network/rpc-filter/filter.test.js",
+    "build:apps": "node scripts/build-apps.js",
+    "app:issuer": "node apps/issuer/server.js",
+    "app:verifier": "node apps/verifier/serve.js"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "^5.0.0",
     "dotenv": "^18.0.10",
+    "esbuild": "0.25.12",
     "hardhat": "^2.30.0",
     "hardhat-gas-reporter": "^1.0.10",
     "pdf-lib": "^1.17.1"
