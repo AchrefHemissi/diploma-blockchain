@@ -1,17 +1,9 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
-    <img src="docs/assets/banner-light.svg" alt="Diploma Integrity and Authenticity: a private blockchain registry for diploma hashes. A Merkle tree of four hashes above a chain of blocks." width="100%">
-  </picture>
-</p>
-
 # Diploma Integrity & Authenticity
 
 *Diploma Integrity and Authenticity without a Single Point of Trust: A Private Blockchain Approach*
 
 A registry on a private Ethereum-style blockchain where universities publish the SHA-256 hash of each diploma, so that anyone can check a PDF without asking the university.
 
-[![tests](https://github.com/AchrefHemissi/diploma-blockchain/actions/workflows/tests.yml/badge.svg)](https://github.com/AchrefHemissi/diploma-blockchain/actions/workflows/tests.yml)
 ![Solidity 0.8.24](https://img.shields.io/badge/Solidity-0.8.24-363636)
 ![Hardhat 2](https://img.shields.io/badge/Hardhat-2.x-f9c80e)
 ![Geth 1.11.6](https://img.shields.io/badge/Geth-1.11.6-2b3a67)
@@ -61,7 +53,7 @@ All numbers come from this repository. Click the source to see the full table.
 | Idle cost of consensus | A PoW miner uses **99 %** of one CPU core with nobody issuing, a Clique signer **0.3 %** (mean of 10 runs) | [consensus summary](experiments/consensus/results/summary.md) |
 | Cost of a class | One batch of 100 diplomas costs **323,967 gas**, 100 single issues through the multisig cost 25,414,731: **78 times less** | [gas summary](experiments/gas/results/summary.md) |
 | Reads while a signer is stopped | **28 of 28** reads worked through the filter while the Ministry signer was stopped for 2 minutes (PoW and Clique). Clique stopped producing blocks, as expected with 2 signers | [test e](experiments/resilience/README.md#e-stop-the-ministry-for-2-minutes) |
-| Contract tests | **62** tests pass (31 registry, 17 governance, 12 multisig, 2 interface), run on every push | [`test/`](test/), [workflow](.github/workflows/tests.yml) |
+| Contract tests | **62** tests pass (31 registry, 17 governance, 12 multisig, 2 interface) | [`test/`](test/) |
 
 <table>
   <tr>
@@ -237,10 +229,3 @@ config/       networks and account addresses (no key)
 ```
 
 **More:** [full technical guide](docs/GUIDE.md) · [report sources](report/) · [consensus results](experiments/consensus/results/summary.md) · [resilience results](experiments/resilience/README.md) · [gas results](experiments/gas/results/summary.md) · [bibliography note](docs/bibliography/note.pdf)
-
-## Authors
-
-- **Mohamed Achref Hemissi** ([@AchrefHemissi](https://github.com/AchrefHemissi)): networks, security, experiments
-- **Khalil Ghimaji**: smart contract, tests
-
-Project of the Blockchain module, Computer Science Engineering (GL5), INSAT, academic year 2026–2027.
