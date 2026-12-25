@@ -1,0 +1,37 @@
+Snapshot at 2026-12-25 16:07:37 UTC (attempt 1)
+university  peers=2 syncing=false block=1212 0xa17911d3009ca1ea090713f704a25c03157e049972b3541b895a78dd6b0c3ff8
+ministry    peers=2 syncing=false block=1212 0xa17911d3009ca1ea090713f704a25c03157e049972b3541b895a78dd6b0c3ff8
+verifier    peers=2 syncing=false block=1212 0xa17911d3009ca1ea090713f704a25c03157e049972b3541b895a78dd6b0c3ff8
+OK: same block number and hash on the 3 nodes, 2 peers each, not syncing
+RPC filter check: pow, http://127.0.0.1:8080 (expected chainId 42)
+Allowed methods:
+  eth_blockNumber -> {"jsonrpc":"2.0","id":1,"result":"0x4bc"}
+  PASS  eth_blockNumber
+  eth_chainId     -> {"jsonrpc":"2.0","id":2,"result":"0x2a"}
+  PASS  eth_chainId = 42
+  eth_call        -> {"jsonrpc":"2.0","id":3,"result":"0x0000000000000000000000000000000000000000000000000000000000000000"}
+  PASS  eth_call to 0x4fa05C979D93B744976de080C308db893B5eA972
+  eth_call other  -> {"jsonrpc":"2.0","id":4,"error":{"code":-32602,"message":"eth_call target or parameters not allowed"}}
+  PASS  eth_call to another address rejected (-32602)
+Rejected methods (must be refused by the filter, error -32601):
+  eth_sendTransaction -> {"jsonrpc":"2.0","id":9,"error":{"code":-32601,"message":"method not allowed"}}
+  PASS  eth_sendTransaction rejected
+  eth_sign -> {"jsonrpc":"2.0","id":9,"error":{"code":-32601,"message":"method not allowed"}}
+  PASS  eth_sign rejected
+  admin_peers -> {"jsonrpc":"2.0","id":9,"error":{"code":-32601,"message":"method not allowed"}}
+  PASS  admin_peers rejected
+  personal_unlockAccount -> {"jsonrpc":"2.0","id":9,"error":{"code":-32601,"message":"method not allowed"}}
+  PASS  personal_unlockAccount rejected
+  miner_stop -> {"jsonrpc":"2.0","id":9,"error":{"code":-32601,"message":"method not allowed"}}
+  PASS  miner_stop rejected
+Bypass attempts (extra key 'Method': Geth's JSON decoder is case-insensitive; harmless blocked method web3_clientVersion):
+  single -> {"jsonrpc":"2.0","id":1,"error":{"code":-32602,"message":"eth_call target or parameters not allowed"}}
+  PASS  single call: extra key did not run web3_clientVersion
+  batch  -> [{"jsonrpc":"2.0","id":1,"result":"0x2a"}]
+  PASS  batch: extra key did not run web3_clientVersion
+  params not an array -> {"jsonrpc":"2.0","id":1,"error":{"code":-32600,"message":"invalid request"}}
+  PASS  params must be an array (-32600)
+ethers v6 JsonRpcProvider through the filter:
+  block 1212, chainId 42
+  PASS  ethers getBlockNumber/getNetwork
+ALL CHECKS PASSED

@@ -40,10 +40,11 @@ async function main() {
     }
     const missing = [...MINISTRY, ...UNIVERSITY].filter((n) => !loadKey(n));
     if (missing.length) {
-      throw new Error(`Missing keys in KEYS_DIR (${process.env.KEYS_DIR || "./keys"}): ${missing.join(", ")}. Create them first (npm run accounts:create), then run again.`);
+      throw new Error(`Missing keys in KEYS_DIR (${process.env.KEYS_DIR || "./keys"}): ${missing.join(", ")}. Create only the missing ones with: bash scripts/create-accounts.sh --missing (it never touches an existing key), then run again.`);
     }
     signers = Object.fromEntries([...MINISTRY, ...UNIVERSITY].map((n) => [n, getWallet(n, ethers.provider)]));
-    for (const n of ["ministry-admin", "university-issuer"]) {
+    for (const n of [...MINISTRY, ...UNIVERSITY]) {
+      if (!accounts[n]) throw new Error(`${n} is missing in config/accounts.json (run scripts/create-accounts.sh --missing)`);
       if (signers[n].address.toLowerCase() !== accounts[n].toLowerCase()) {
         throw new Error(`${n} key (${signers[n].address}) does not match config/accounts.json`);
       }

@@ -11,6 +11,7 @@
     "test": "hardhat test",
     "node": "hardhat node",
     "accounts:create": "bash scripts/create-accounts.sh",
+    "accounts:missing": "bash scripts/create-accounts.sh --missing",
     "test:filter": "node --test network/rpc-filter/filter.test.js"
   },
   "devDependencies": {

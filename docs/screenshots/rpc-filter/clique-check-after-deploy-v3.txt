@@ -1,0 +1,44 @@
+Clique network snapshot  2026-12-25 16:11:32 UTC  (attempt 1)
+----------------------------------------------------------------------------------------------------
+NODE        PEERS  SYNCING   BLOCK   HASH
+university  2      false     1921    0xdca894ff7539a26ee60db77c84fde3df377340fbf1327a9d9f45e452a3939a12
+ministry    2      false     1921    0xdca894ff7539a26ee60db77c84fde3df377340fbf1327a9d9f45e452a3939a12
+verifier    2      false     1921    0xdca894ff7539a26ee60db77c84fde3df377340fbf1327a9d9f45e452a3939a12
+----------------------------------------------------------------------------------------------------
+✔ OK: same block number and hash on the 3 nodes, 2 peers each, not syncing
+
+clique.getSigners() (2 signers)
+  0xad80c25394e628002dc2c3e01c6cfcbd7b6e647f  university-signer
+  0xc234413ace3f4a79289e853ede1d753027ab0d64  ministry-signer
+RPC filter check: clique, http://127.0.0.1:9080 (expected chainId 43)
+Allowed methods:
+  eth_blockNumber -> {"jsonrpc":"2.0","id":1,"result":"0x781"}
+  PASS  eth_blockNumber
+  eth_chainId     -> {"jsonrpc":"2.0","id":2,"result":"0x2b"}
+  PASS  eth_chainId = 43
+  eth_call        -> {"jsonrpc":"2.0","id":3,"result":"0x0000000000000000000000000000000000000000000000000000000000000000"}
+  PASS  eth_call to 0x5E5903Bcb2de9Cd30AE8126Ab2896288c43E2ef9
+  eth_call other  -> {"jsonrpc":"2.0","id":4,"error":{"code":-32602,"message":"eth_call target or parameters not allowed"}}
+  PASS  eth_call to another address rejected (-32602)
+Rejected methods (must be refused by the filter, error -32601):
+  eth_sendTransaction -> {"jsonrpc":"2.0","id":9,"error":{"code":-32601,"message":"method not allowed"}}
+  PASS  eth_sendTransaction rejected
+  eth_sign -> {"jsonrpc":"2.0","id":9,"error":{"code":-32601,"message":"method not allowed"}}
+  PASS  eth_sign rejected
+  admin_peers -> {"jsonrpc":"2.0","id":9,"error":{"code":-32601,"message":"method not allowed"}}
+  PASS  admin_peers rejected
+  personal_unlockAccount -> {"jsonrpc":"2.0","id":9,"error":{"code":-32601,"message":"method not allowed"}}
+  PASS  personal_unlockAccount rejected
+  miner_stop -> {"jsonrpc":"2.0","id":9,"error":{"code":-32601,"message":"method not allowed"}}
+  PASS  miner_stop rejected
+Bypass attempts (extra key 'Method': Geth's JSON decoder is case-insensitive; harmless blocked method web3_clientVersion):
+  single -> {"jsonrpc":"2.0","id":1,"error":{"code":-32602,"message":"eth_call target or parameters not allowed"}}
+  PASS  single call: extra key did not run web3_clientVersion
+  batch  -> [{"jsonrpc":"2.0","id":1,"result":"0x2b"}]
+  PASS  batch: extra key did not run web3_clientVersion
+  params not an array -> {"jsonrpc":"2.0","id":1,"error":{"code":-32600,"message":"invalid request"}}
+  PASS  params must be an array (-32600)
+ethers v6 JsonRpcProvider through the filter:
+  block 1921, chainId 43
+  PASS  ethers getBlockNumber/getNetwork
+ALL CHECKS PASSED

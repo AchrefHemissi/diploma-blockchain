@@ -1,8 +1,11 @@
 {
   "network": "pow",
   "chainId": 42,
-  "address": "0x65f4dab8C64110BD5ba8B49e856561AD3ac0B3D9",
-  "deployBlock": 1176,
+  "address": "0x4fa05C979D93B744976de080C308db893B5eA972",
+  "ministryMultisig": "0xBA16d1Fc860d20D192Bbe08adb3A5A35990844A4",
+  "universityMultisig": "0x44cCD1112083F2Ea5fE43ebf5a70817a9368300A",
+  "deployBlock": 1202,
   "deployer": "0x2881cFa845743be83b15A5D91e730B3559462F59",
-  "deployedAt": "2026-12-25T14:02:49.844Z"
+  "adminDelay": 259200,
+  "deployedAt": "2026-12-25T16:07:02.372Z"
 }
