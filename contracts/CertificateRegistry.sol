@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-import {AccessControl} from "@openzeppelin/contracts/access/AccessControl.sol";
+import {AccessControlDefaultAdminRules} from "@openzeppelin/contracts/access/extensions/AccessControlDefaultAdminRules.sol";
 import {MerkleProof} from "@openzeppelin/contracts/utils/cryptography/MerkleProof.sol";
 import {ICertificateRegistry} from "./ICertificateRegistry.sol";
 
@@ -13,23 +13,20 @@ import {ICertificateRegistry} from "./ICertificateRegistry.sol";
  *
  * @dev Governance:
  *        - The deployer (the Ministry) receives DEFAULT_ADMIN_ROLE only. It grants and removes
- *          ISSUER_ROLE but cannot issue by itself.
- *        - Only the original issuer of a diploma can revoke it, so neither the admin nor another
- *          institution can affect it. Revocations are stored per (issuer, certHash).
+ *          ISSUER_ROLE but cannot issue by itself. An account can never hold both roles.
+ *        - There is exactly one admin. Handing the admin role to another account takes two steps
+ *          (begin, then accept) and a delay set at deployment (OpenZeppelin
+ *          AccessControlDefaultAdminRules), so a mistaken or malicious handover can be cancelled.
+ *        - Every record is kept per issuer: single diplomas, batches and revocations. One
+ *          institution can never take over, block or revoke another institution's diploma.
  *
  *      Merkle convention (OpenZeppelin StandardMerkleTree, leaf type ["bytes32"]):
  *        leaf   = keccak256(bytes.concat(keccak256(abi.encode(certHash))))
  *        parent = keccak256(sorted pair)  (as in MerkleProof)
  */
-contract CertificateRegistry is ICertificateRegistry, AccessControl {
+contract CertificateRegistry is ICertificateRegistry, AccessControlDefaultAdminRules {
     /// @notice Role allowed to issue and revoke diplomas (granted to universities by the admin).
     bytes32 public constant ISSUER_ROLE = keccak256("ISSUER_ROLE");
-
-    /// @notice A diploma issued individually.
-    struct Certificate {
-        address issuer; // zero means never issued
-        uint64 issuedAt; // block timestamp
-    }
 
     /// @notice A class issued as one Merkle root. Immutable once written.
     struct Batch {
@@ -45,8 +42,12 @@ contract CertificateRegistry is ICertificateRegistry, AccessControl {
         string reason;
     }
 
-    /// @notice Diplomas issued individually, by hash. Entries are never deleted.
-    mapping(bytes32 certHash => Certificate) public certificates;
+    /// @notice The admin and the issuer role must stay on separate accounts.
+    error AdminCannotBeIssuer();
+
+    /// @notice Block timestamp at which `issuer` issued `certHash` individually (zero if never).
+    ///         Entries are never deleted.
+    mapping(address issuer => mapping(bytes32 certHash => uint64 issuedAt)) public certificates;
 
     /// @notice Batches by id. Ids start at 1.
     mapping(uint256 batchId => Batch) public batches;
@@ -58,26 +59,26 @@ contract CertificateRegistry is ICertificateRegistry, AccessControl {
     mapping(address issuer => mapping(bytes32 certHash => Revocation)) public revocations;
 
     /// @notice Gives DEFAULT_ADMIN_ROLE (and only that role) to the deployer.
-    constructor() {
-        _grantRole(DEFAULT_ADMIN_ROLE, msg.sender);
-    }
+    /// @param adminDelay Seconds an admin handover must wait between begin and accept.
+    constructor(uint48 adminDelay) AccessControlDefaultAdminRules(adminDelay, msg.sender) {}
 
     // --------------------------------------------------------------- Issuance
 
     /// @inheritdoc ICertificateRegistry
-    /// @dev A hash can be issued individually only once, even after it is revoked: a corrected
-    ///      diploma is a new PDF, so it has a new hash.
+    /// @dev A hash can be issued individually by the same issuer only once, even after it is
+    ///      revoked: a corrected diploma is a new PDF, so it has a new hash.
     function issue(bytes32 certHash) external onlyRole(ISSUER_ROLE) {
-        if (certificates[certHash].issuer != address(0)) revert AlreadyIssued();
-        certificates[certHash] = Certificate({issuer: msg.sender, issuedAt: uint64(block.timestamp)});
+        if (certificates[msg.sender][certHash] != 0) revert AlreadyIssued();
+        certificates[msg.sender][certHash] = uint64(block.timestamp);
         emit CertificateIssued(certHash, msg.sender);
     }
 
     /// @inheritdoc ICertificateRegistry
-    /// @dev Ids start at 1, so id 0 is never a valid batch. `size` is informative only: it is
-    ///      stored and emitted but not checked against the tree.
+    /// @dev Ids start at 1, so id 0 is never a valid batch. `size` must be at least 1, but it is
+    ///      not checked against the tree.
     function issueBatch(bytes32 merkleRoot, uint32 size) external onlyRole(ISSUER_ROLE) returns (uint256 batchId) {
         if (merkleRoot == bytes32(0)) revert EmptyRoot();
+        if (size == 0) revert EmptyBatch();
         batchId = ++batchCount;
         batches[batchId] = Batch({
             merkleRoot: merkleRoot,
@@ -92,11 +93,9 @@ contract CertificateRegistry is ICertificateRegistry, AccessControl {
 
     /// @inheritdoc ICertificateRegistry
     /// @dev The caller must still hold ISSUER_ROLE, so the admin can stop a stolen issuer key
-    ///      from revoking. Checks run in this order: unknown, not original issuer, already revoked.
+    ///      from revoking. Records are per issuer, so the caller can only reach its own.
     function revoke(bytes32 certHash, string calldata reason) external onlyRole(ISSUER_ROLE) {
-        address issuer = certificates[certHash].issuer;
-        if (issuer == address(0)) revert UnknownCertificate();
-        if (issuer != msg.sender) revert NotOriginalIssuer();
+        if (certificates[msg.sender][certHash] == 0) revert UnknownCertificate();
         _revoke(msg.sender, certHash, reason);
     }
 
@@ -120,14 +119,14 @@ contract CertificateRegistry is ICertificateRegistry, AccessControl {
     // ----------------------------------------------------------- Verification
 
     /// @inheritdoc ICertificateRegistry
-    function verify(bytes32 certHash)
+    function verify(address issuer, bytes32 certHash)
         external
         view
-        returns (Status status, address issuer, uint64 issuedAt, string memory reason)
+        returns (Status status, address issuer_, uint64 issuedAt, string memory reason)
     {
-        Certificate storage cert = certificates[certHash];
-        if (cert.issuer == address(0)) return (Status.Unknown, address(0), 0, "");
-        return _status(cert.issuer, cert.issuedAt, certHash);
+        uint64 at = certificates[issuer][certHash];
+        if (at == 0) return (Status.Unknown, address(0), 0, "");
+        return _status(issuer, at, certHash);
     }
 
     /// @inheritdoc ICertificateRegistry
@@ -145,6 +144,13 @@ contract CertificateRegistry is ICertificateRegistry, AccessControl {
     }
 
     // ---------------------------------------------------------------- Internal
+
+    /// @dev Keeps the admin and the issuer role on separate accounts, whichever is granted first.
+    function _grantRole(bytes32 role, address account) internal override returns (bool) {
+        if (role == ISSUER_ROLE && hasRole(DEFAULT_ADMIN_ROLE, account)) revert AdminCannotBeIssuer();
+        if (role == DEFAULT_ADMIN_ROLE && hasRole(ISSUER_ROLE, account)) revert AdminCannotBeIssuer();
+        return super._grantRole(role, account);
+    }
 
     /// @dev Writes the revocation into the issuer's own list and emits the event.
     function _revoke(address issuer, bytes32 certHash, string calldata reason) private {
