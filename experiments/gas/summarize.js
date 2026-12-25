@@ -130,7 +130,7 @@ console.log(md);
 const C = { surface: "#ffffff", text: "#191919", muted: "#666666", grid: "#e6e6e6", one: "#257de0", batch: "#f47230" };
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 function chart({ file, title, subtitle, ylabel, series }) {
-  const W = 760, H = 490, L = 84, R = 24, T = 120, B = 64, pw = W - L - R, ph = H - T - B;
+  const W = 760, H = 490, L = 112, R = 24, T = 120, B = 64, pw = W - L - R, ph = H - T - B;
   const all = series.flatMap((s) => s.pts.flatMap((p) => [p.m + p.s, Math.max(p.m - p.s, 1)]));
   const lo = Math.floor(Math.log10(Math.min(...all))), hi = Math.ceil(Math.log10(Math.max(...all)));
   const y = (v) => T + ph - ((Math.log10(v) - lo) / (hi - lo)) * ph;
@@ -164,7 +164,7 @@ function chart({ file, title, subtitle, ylabel, series }) {
 ${legend}
 ${g}${series.map(draw).join("")}
 <text x="${L + pw / 2}" y="${H - 14}" text-anchor="middle" font-size="13" fill="${C.text}">Number of diplomas N</text>
-<text transform="translate(18,${T + ph / 2}) rotate(-90)" text-anchor="middle" font-size="13" fill="${C.text}">${esc(ylabel)}</text>
+<text transform="translate(20,${T + ph / 2}) rotate(-90)" text-anchor="middle" font-size="13" fill="${C.text}">${esc(ylabel)}</text>
 <line x1="${L}" x2="${W - R}" y1="${T + ph}" y2="${T + ph}" stroke="${C.muted}" stroke-width="1"/>
 </svg>
 `;

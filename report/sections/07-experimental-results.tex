@@ -54,7 +54,7 @@ Runs used & 10 & 10 \\
 \begin{figure}[H]
 \centering
 % source: experiments/consensus/charts/cpu-idle.svg (converted to PDF)
-\includegraphics[width=0.6\textwidth]{cpu-idle.pdf}
+\includegraphics[width=0.75\textwidth]{cpu-idle.pdf}
 \caption{CPU per node with no transactions. Bars: mean of the 10 run means. Error bars: standard deviation. Dots: individual runs.}
 \label{fig:cpu}
 \end{figure}
@@ -69,7 +69,7 @@ Runs used & 10 & 10 \\
 \begin{figure}[H]
 \centering
 % source: experiments/consensus/charts/block-time.svg (converted to PDF)
-\includegraphics[width=0.6\textwidth]{block-time.pdf}
+\includegraphics[width=0.75\textwidth]{block-time.pdf}
 \caption{Block time from timestamp gaps: PoW $9.11 \pm 1.61$ s, Clique $5.00 \pm 0.00$ s (10 runs).}
 \label{fig:blocktime}
 \end{figure}
@@ -77,7 +77,7 @@ Runs used & 10 & 10 \\
 \begin{figure}[H]
 \centering
 % source: experiments/consensus/charts/confirmation.svg (converted to PDF)
-\includegraphics[width=0.6\textwidth]{confirmation.pdf}
+\includegraphics[width=0.75\textwidth]{confirmation.pdf}
 \caption{Confirmation delay, send to receipt: PoW $9.44 \pm 1.45$ s, Clique $3.54 \pm 0.36$ s (10 runs).}
 \label{fig:confirmation}
 \end{figure}
@@ -178,8 +178,8 @@ docker network connect --ip <ip> --alias university \
 \node[n,fill=blue!8] (m) at (7,0.9) {Ministry\\\scriptsize \texttt{minOnly}, \texttt{conflictB}};
 \node[n,fill=green!10] (v) at (7,-0.9) {Verifier};
 \draw[<->,thick] (m) -- (v);
-\draw[<->,thick,red,dashed] (u) -- node[above,lbl,text=red]{cut for 5 min} node[below,lbl,text=red]{then reconnected} (3.5,0);
 \draw[red,thick,dashed] (3.5,-1.9) -- (3.5,1.9);
+\node[lbl,font=\footnotesize,text=red,text width=7cm] at (3.5,2.7) {The University is cut for 5 min, then reconnected};
 \node[lbl] at (0,-1.5) {side 1: alone, 0 peers};
 \node[lbl] at (7,-2.2) {side 2: 1 peer each};
 \end{tikzpicture}
@@ -282,12 +282,12 @@ $N$ & Direct & Multisig & Direct & Multisig & Direct & Multisig \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 % source: experiments/gas/charts/gas-total.svg and gas-per-diploma.svg (converted to PDF)
-\includegraphics[width=0.49\textwidth]{gas-total.pdf}\hfill
-\includegraphics[width=0.49\textwidth]{gas-per-diploma.pdf}
-\caption{Total gas to issue $N$ diplomas (left) and gas per diploma (right), mean of 10 runs, logarithmic vertical axis. Solid: direct. Dashed: through the multisig.}
+\includegraphics[width=0.88\textwidth]{gas-total.pdf}\\[4pt]
+\includegraphics[width=0.88\textwidth]{gas-per-diploma.pdf}
+\caption{Total gas to issue $N$ diplomas (top) and gas per diploma (bottom), mean of 10 runs, logarithmic vertical axis. Solid: direct. Dashed: through the multisig.}
 \label{fig:gas}
 \end{figure}
 

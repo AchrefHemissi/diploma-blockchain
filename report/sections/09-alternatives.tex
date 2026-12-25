@@ -19,7 +19,7 @@ With two signers on one machine, the property is weak: both parties together can
 \paragraph{What improves.}
 \begin{itemize}
   \item Nobody in our group runs the network, so the collusion limit of our two signers disappears.
-  \item Finality. A finalized block of the public network would make an attacker lose at least one third of the total staked ether if it were reverted \cite{ethpos}. Neither of our networks has finality; we wait for confirmations.
+  \item Finality. To revert a finalized block of the public network, an attacker would lose at least one third of the total staked ether \cite{ethpos}. Neither of our networks has finality; we wait for confirmations.
   \item No old Geth: the issuers and the verifiers use maintained clients or a node provider.
 \end{itemize}
 
@@ -39,8 +39,8 @@ With two signers on one machine, the property is weak: both parties together can
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}
-\tikzset{col/.style={draw,rounded corners=3pt,thick,minimum width=4.8cm,minimum height=5.0cm,anchor=north west},
-  tx/.style={text width=4.5cm,align=left,font=\footnotesize,anchor=north west}}
+\tikzset{col/.style={draw,rounded corners=3pt,thick,minimum width=4.8cm,minimum height=5.5cm,anchor=north west},
+  tx/.style={text width=4.3cm,align=left,font=\footnotesize,anchor=north west}}
 \node[col,fill=blue!8] at (0,0) {};
 \node[tx] at (0.1,-0.1) {\textbf{A. Private consortium}\\\scriptsize\textit{built and measured}\\[3pt]
 \textbf{Rewrite history:} University and Ministry signers together\\[2pt]
