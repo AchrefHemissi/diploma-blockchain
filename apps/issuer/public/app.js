@@ -65,9 +65,24 @@ function showNetwork() {
 
 function refreshButtons() {
   const can = Boolean(owner());
-  $("issue-check").disabled = !$("issue-files").files.length;
+  const n = $("issue-files").files.length;
+  $("issue-check").disabled = !n;
   $("issue-propose").disabled = !can || !previewOk;
   $("revoke-propose").disabled = !can || !$("revoke-pdf").files.length;
+  $("issue-count").textContent = n ? `${n} file${n > 1 ? "s" : ""} selected.` : "Choose the files, or drop them here.";
+}
+
+// Files dropped on a zone go into its file input, as if they had been chosen in the dialog.
+function dropZone(zone, input) {
+  zone.addEventListener("dragover", (e) => { e.preventDefault(); zone.classList.add("over"); });
+  zone.addEventListener("dragleave", () => zone.classList.remove("over"));
+  zone.addEventListener("drop", (e) => {
+    e.preventDefault();
+    zone.classList.remove("over");
+    if (!e.dataTransfer.files.length) return;
+    input.files = e.dataTransfer.files;
+    input.dispatchEvent(new Event("change"));
+  });
 }
 
 // ------------------------------------------------------------------ issue
@@ -174,7 +189,9 @@ function approveBox(p) {
   const hint = already
     ? "You already approved it: another owner must approve."
     : batch ? "Select the same PDFs of the class:" : "Select the PDF: its fingerprint is checked against the proposal.";
-  return el("div", { className: "approve-box" }, el("span", { className: "hint", textContent: hint }), already ? null : input, btn);
+  const box = el("div", { className: "approve-box" }, el("span", { className: "hint", textContent: already ? hint : `${hint} (or drop ${batch ? "them" : "it"} here)` }), already ? null : input, btn);
+  if (!already) dropZone(box, input);
+  return box;
 }
 
 function describeEvent(ev) {
@@ -236,6 +253,9 @@ async function start() {
   $("owner").addEventListener("change", () => { refreshButtons(); loadProposals(); });
   document.querySelectorAll('input[name="mode"]').forEach((r) => r.addEventListener("change", onModeChange));
   $("issue-files").addEventListener("change", () => { previewOk = false; $("issue-out").replaceChildren(); refreshButtons(); });
+  dropZone($("issue-drop"), $("issue-files"));
+  dropZone($("revoke-pdf-drop"), $("revoke-pdf"));
+  dropZone($("revoke-proof-drop"), $("revoke-proof"));
   $("issue-check").addEventListener("click", onCheck);
   $("issue-propose").addEventListener("click", onPropose);
   $("revoke-pdf").addEventListener("change", refreshButtons);

@@ -39,6 +39,7 @@ h2 { margin: 0; font-size: 18px; }
 select, input[type="file"] { font: inherit; color: inherit; max-width: 100%; }
 select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
 .drop { border: 1px dashed var(--line); border-radius: 8px; padding: 12px; }
+.drop.over, .approve-box.over { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
 .hint { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
 .actions { display: flex; gap: 10px; flex-wrap: wrap; }
 button { font: inherit; font-weight: 600; padding: 8px 16px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }

@@ -25,9 +25,10 @@
         <label><input type="radio" name="mode" value="issueBatch" checked> A whole class (one Merkle root)</label>
         <label><input type="radio" name="mode" value="issue"> One diploma</label>
       </div>
-      <label class="field drop">
+      <label class="field drop" id="issue-drop">
         <span class="label" id="issue-label">Diploma PDFs of the class</span>
         <input type="file" id="issue-files" accept="application/pdf,.pdf" multiple>
+        <span class="hint" id="issue-count">Choose the files, or drop them here.</span>
       </label>
       <div class="actions">
         <button type="button" id="issue-check" class="secondary" disabled>Check files</button>
@@ -48,8 +49,8 @@
 
     <section class="card" aria-labelledby="h-revoke">
       <h2 id="h-revoke">Revoke one diploma</h2>
-      <label class="field drop"><span class="label">Diploma PDF</span><input type="file" id="revoke-pdf" accept="application/pdf,.pdf"></label>
-      <label class="field drop"><span class="label">Its Merkle proof (JSON) <span class="optional">only for a diploma issued with its class</span></span><input type="file" id="revoke-proof" accept="application/json,.json"></label>
+      <label class="field drop" id="revoke-pdf-drop"><span class="label">Diploma PDF</span><input type="file" id="revoke-pdf" accept="application/pdf,.pdf"></label>
+      <label class="field drop" id="revoke-proof-drop"><span class="label">Its Merkle proof (JSON) <span class="optional">only for a diploma issued with its class</span></span><input type="file" id="revoke-proof" accept="application/json,.json"></label>
       <label class="field"><span class="label">Reason</span>
         <select id="revoke-reason">
           <option value="corrected">corrected: replaced by a corrected diploma</option>
