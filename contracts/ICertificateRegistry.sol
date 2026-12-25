@@ -11,6 +11,12 @@ pragma solidity ^0.8.20;
  *      `verify` therefore takes the issuer, which the verifier app gets from its list of known
  *      issuers or from the JSON proof. Also new: {EmptyBatch}.
  *
+ * @dev Version 3 (multisig): the admin (Ministry) and the issuer (University) are 2-of-3 multisig
+ *      contracts. New: {markIssuerCompromised} (a stolen issuer is cut off, and its diplomas from
+ *      a given date on read as Revoked "issuer-compromised"), and only four revocation reasons
+ *      are accepted. Signatures of issue, issueBatch, revoke, revokeFromBatch, verify and
+ *      verifyBatch, and the JSON proof format, are unchanged.
+ *
  * @dev Merkle convention (must match @openzeppelin/merkle-tree StandardMerkleTree with
  *      leaf type ["bytes32"]):
  *        leaf = keccak256(bytes.concat(keccak256(abi.encode(certHash))))
@@ -46,6 +52,11 @@ interface ICertificateRegistry {
     /// @param reason Human-readable reason.
     event CertificateRevoked(bytes32 indexed certHash, address indexed revokedBy, string reason);
 
+    /// @notice Emitted when the admin marks an issuer as compromised (or corrects the date).
+    /// @param issuer The compromised issuer address. It can never get ISSUER_ROLE again.
+    /// @param since Diplomas of this issuer issued at or after this time read as Revoked.
+    event IssuerCompromised(address indexed issuer, uint64 since);
+
     // ------------------------------------------------------------------ Errors
 
     /// @notice The caller already issued this hash individually.
@@ -62,6 +73,12 @@ interface ICertificateRegistry {
     error NotOriginalIssuer();
     /// @notice The Merkle proof does not match the batch root.
     error InvalidProof();
+    /// @notice The revocation reason is not one of: corrected, fraud, error, withdrawn.
+    error InvalidReason();
+    /// @notice `since` is zero or in the future.
+    error InvalidSince();
+    /// @notice This address was marked as compromised and can never be an issuer again.
+    error IssuerIsCompromised();
 
     // --------------------------------------------------------------- Issuance
 
@@ -85,7 +102,7 @@ interface ICertificateRegistry {
     /// @dev Reverts with {UnknownCertificate} if the caller never issued it (records are per issuer,
     ///      so another issuer's certificate is simply unknown to the caller), or {AlreadyRevoked}.
     /// @param certHash The certificate hash to revoke.
-    /// @param reason Reason, stored and emitted.
+    /// @param reason One of "corrected", "fraud", "error", "withdrawn". Otherwise {InvalidReason}.
     function revoke(bytes32 certHash, string calldata reason) external;
 
     /// @notice Revoke one diploma of a batch. Only the batch's original issuer may call.
@@ -93,13 +110,28 @@ interface ICertificateRegistry {
     /// @param batchId Batch containing the diploma.
     /// @param certHash The diploma hash to revoke.
     /// @param proof Merkle proof of `certHash` in the batch (sorted-pair, see contract-level NatSpec).
-    /// @param reason Reason, stored and emitted.
+    /// @param reason One of "corrected", "fraud", "error", "withdrawn". Otherwise {InvalidReason}.
     function revokeFromBatch(
         uint256 batchId,
         bytes32 certHash,
         bytes32[] calldata proof,
         string calldata reason
     ) external;
+
+    // ------------------------------------------------------ Compromised issuer
+
+    /// @notice Cut off a compromised issuer. Admin only. In one transaction: removes ISSUER_ROLE
+    ///         and saves `since`. Every diploma of this issuer (single or batch) issued at or
+    ///         after `since` is then returned as Revoked with the reason "issuer-compromised".
+    ///         Older diplomas do not change, and a revocation with its own reason keeps it.
+    /// @dev Reverts with {InvalidSince} if `since` is zero or in the future. The admin can call
+    ///      it again to correct the date. The address can never get ISSUER_ROLE again.
+    /// @param issuer The compromised issuer address.
+    /// @param since Start of the doubtful period (block timestamp).
+    function markIssuerCompromised(address issuer, uint64 since) external;
+
+    /// @notice Date from which the diplomas of `issuer` are doubtful (zero if never marked).
+    function compromisedSince(address issuer) external view returns (uint64);
 
     // ----------------------------------------------------------- Verification
 

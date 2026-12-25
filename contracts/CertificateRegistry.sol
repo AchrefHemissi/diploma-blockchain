@@ -11,12 +11,15 @@ import {ICertificateRegistry} from "./ICertificateRegistry.sol";
  *         SHA-256 of one diploma PDF, or the Merkle root of a whole class. Anyone can check a
  *         diploma with a free, read-only call. No personal data is ever stored.
  *
- * @dev Governance:
- *        - The deployer (the Ministry) receives DEFAULT_ADMIN_ROLE only. It grants and removes
- *          ISSUER_ROLE but cannot issue by itself. An account can never hold both roles.
+ * @dev Governance (version 3):
+ *        - The admin is the Ministry MultiSig (2 of 3), given at deployment. The deployer gets no
+ *          role. The admin grants and removes ISSUER_ROLE but cannot issue by itself. An account
+ *          can never hold both roles. The ISSUER_ROLE holder is the University MultiSig.
  *        - There is exactly one admin. Handing the admin role to another account takes two steps
- *          (begin, then accept) and a delay set at deployment (OpenZeppelin
+ *          (begin, then accept) and a delay set at deployment (3 days in deploy.js, OpenZeppelin
  *          AccessControlDefaultAdminRules), so a mistaken or malicious handover can be cancelled.
+ *        - If the issuer is compromised, the admin calls markIssuerCompromised: the role is removed,
+ *          and the issuer's diplomas from a given date on read as Revoked "issuer-compromised".
  *        - Every record is kept per issuer: single diplomas, batches and revocations. One
  *          institution can never take over, block or revoke another institution's diploma.
  *
@@ -45,6 +48,15 @@ contract CertificateRegistry is ICertificateRegistry, AccessControlDefaultAdminR
     /// @notice The admin and the issuer role must stay on separate accounts.
     error AdminCannotBeIssuer();
 
+    /// @notice Reason written into the status of diplomas of a compromised issuer.
+    string public constant COMPROMISED_REASON = "issuer-compromised";
+
+    // Hashes of the only reasons a normal revocation may use.
+    bytes32 private constant _CORRECTED = keccak256("corrected");
+    bytes32 private constant _FRAUD = keccak256("fraud");
+    bytes32 private constant _ERROR = keccak256("error");
+    bytes32 private constant _WITHDRAWN = keccak256("withdrawn");
+
     /// @notice Block timestamp at which `issuer` issued `certHash` individually (zero if never).
     ///         Entries are never deleted.
     mapping(address issuer => mapping(bytes32 certHash => uint64 issuedAt)) public certificates;
@@ -58,9 +70,15 @@ contract CertificateRegistry is ICertificateRegistry, AccessControlDefaultAdminR
     /// @notice Revocation list of each issuer. One issuer can never write into another's list.
     mapping(address issuer => mapping(bytes32 certHash => Revocation)) public revocations;
 
-    /// @notice Gives DEFAULT_ADMIN_ROLE (and only that role) to the deployer.
+    /// @notice Date from which the diplomas of an issuer are doubtful. Zero = never marked.
+    ///         A non-zero value also blocks ISSUER_ROLE for this address for ever.
+    mapping(address issuer => uint64) public compromisedSince;
+
+    /// @notice Gives DEFAULT_ADMIN_ROLE (and only that role) to `initialAdmin`, the Ministry
+    ///         MultiSig. The deployer gets no role.
     /// @param adminDelay Seconds an admin handover must wait between begin and accept.
-    constructor(uint48 adminDelay) AccessControlDefaultAdminRules(adminDelay, msg.sender) {}
+    /// @param initialAdmin The admin (not the zero address, checked by OpenZeppelin).
+    constructor(uint48 adminDelay, address initialAdmin) AccessControlDefaultAdminRules(adminDelay, initialAdmin) {}
 
     // --------------------------------------------------------------- Issuance
 
@@ -95,6 +113,7 @@ contract CertificateRegistry is ICertificateRegistry, AccessControlDefaultAdminR
     /// @dev The caller must still hold ISSUER_ROLE, so the admin can stop a stolen issuer key
     ///      from revoking. Records are per issuer, so the caller can only reach its own.
     function revoke(bytes32 certHash, string calldata reason) external onlyRole(ISSUER_ROLE) {
+        _checkReason(reason);
         if (certificates[msg.sender][certHash] == 0) revert UnknownCertificate();
         _revoke(msg.sender, certHash, reason);
     }
@@ -102,18 +121,31 @@ contract CertificateRegistry is ICertificateRegistry, AccessControlDefaultAdminR
     /// @inheritdoc ICertificateRegistry
     /// @dev Reverts with {UnknownCertificate} for an unknown batch id. Only the one diploma is
     ///      revoked, never the batch. Checks run in this order: unknown batch, not original
-    ///      issuer, invalid proof, already revoked.
+    ///      issuer, invalid proof, already revoked. The reason is checked right after the role.
     function revokeFromBatch(
         uint256 batchId,
         bytes32 certHash,
         bytes32[] calldata proof,
         string calldata reason
     ) external onlyRole(ISSUER_ROLE) {
+        _checkReason(reason);
         Batch storage batch = batches[batchId];
         if (batch.merkleRoot == bytes32(0)) revert UnknownCertificate();
         if (batch.issuer != msg.sender) revert NotOriginalIssuer();
         if (!MerkleProof.verifyCalldata(proof, batch.merkleRoot, _leaf(certHash))) revert InvalidProof();
         _revoke(msg.sender, certHash, reason);
+    }
+
+    // ------------------------------------------------------ Compromised issuer
+
+    /// @inheritdoc ICertificateRegistry
+    /// @dev Role removal and date are saved in one transaction. Calling it again only corrects
+    ///      the date (the role is already gone). The date is stored BEFORE the role is removed.
+    function markIssuerCompromised(address issuer, uint64 since) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        if (since == 0 || since > block.timestamp) revert InvalidSince();
+        compromisedSince[issuer] = since;
+        _revokeRole(ISSUER_ROLE, issuer); // does nothing if the issuer no longer has the role
+        emit IssuerCompromised(issuer, since);
     }
 
     // ----------------------------------------------------------- Verification
@@ -146,7 +178,9 @@ contract CertificateRegistry is ICertificateRegistry, AccessControlDefaultAdminR
     // ---------------------------------------------------------------- Internal
 
     /// @dev Keeps the admin and the issuer role on separate accounts, whichever is granted first.
+    ///      A compromised address can never get ISSUER_ROLE again.
     function _grantRole(bytes32 role, address account) internal override returns (bool) {
+        if (role == ISSUER_ROLE && compromisedSince[account] != 0) revert IssuerIsCompromised();
         if (role == ISSUER_ROLE && hasRole(DEFAULT_ADMIN_ROLE, account)) revert AdminCannotBeIssuer();
         if (role == DEFAULT_ADMIN_ROLE && hasRole(ISSUER_ROLE, account)) revert AdminCannotBeIssuer();
         return super._grantRole(role, account);
@@ -161,7 +195,15 @@ contract CertificateRegistry is ICertificateRegistry, AccessControlDefaultAdminR
         emit CertificateRevoked(certHash, issuer, reason);
     }
 
+    /// @dev Only four reasons are accepted for a normal revocation (codes, no personal data).
+    function _checkReason(string calldata reason) private pure {
+        bytes32 k = keccak256(bytes(reason));
+        if (k != _CORRECTED && k != _FRAUD && k != _ERROR && k != _WITHDRAWN) revert InvalidReason();
+    }
+
     /// @dev Valid or Revoked (with its reason), looking only at the given issuer's revocation list.
+    ///      A revocation with its own reason always wins. Otherwise a diploma issued at or after
+    ///      the issuer's compromise date is Revoked "issuer-compromised".
     function _status(address issuer, uint64 issuedAt, bytes32 certHash)
         private
         view
@@ -169,6 +211,8 @@ contract CertificateRegistry is ICertificateRegistry, AccessControlDefaultAdminR
     {
         Revocation storage r = revocations[issuer][certHash];
         if (r.revoked) return (Status.Revoked, issuer, issuedAt, r.reason);
+        uint64 since = compromisedSince[issuer];
+        if (since != 0 && issuedAt >= since) return (Status.Revoked, issuer, issuedAt, COMPROMISED_REASON);
         return (Status.Valid, issuer, issuedAt, "");
     }
 

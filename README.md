@@ -78,10 +78,13 @@ diploma.pdf ──SHA-256──► hash                   received.pdf ──SHA
 │       ├── Dockerfile
 │       └── filter.js
 ├── contracts/
-│   └── CertificateRegistry.sol
+│   ├── ICertificateRegistry.sol
+│   ├── CertificateRegistry.sol # version 3
+│   └── MultiSig.sol            # 2-of-3 wallet (Ministry and University)
 ├── test/                       # Hardhat tests (8 required cases + extras)
 ├── scripts/
-│   ├── deploy.js               # deploys on pow / clique
+│   ├── deploy.js               # two multisigs + registry, on pow / clique
+│   ├── lib/multisig.js         # propose, approve, readProposal
 │   ├── issue.js                # single issuance
 │   ├── issue-batch.js          # Merkle root issuance
 │   ├── revoke.js
@@ -151,7 +154,7 @@ npm test
 
 **Sharing keys (one person creates, the other receives).** Only the machine that ran `accounts:create` has `keys/`. Send the folder to your teammate as an encrypted zip or through a password manager, **never through Git**. The teammate must **not** run the script (it would create different accounts that no longer match `config/accounts.json`). Scripts should pick accounts by name with `getWallet("ministry-admin", provider)` from `config/load-keys.js`, not by position. On `pow`/`clique`, `getSigners()` order is admin, issuer, outsider; if any key is missing the list is empty.
 
-Shared interfaces fixed on Day 0: `contracts/ICertificateRegistry.sol` (version 2 since the security review: `verify` takes the issuer, see §5), `samples/proofs/example.json`, `deployments/example.json`, `config/networks.json`, `config/accounts.json`. `scripts/make-example-proof.js` regenerates the example proof.
+Shared interfaces fixed on Day 0: `contracts/ICertificateRegistry.sol` (version 3: multisig and `markIssuerCompromised`; since version 2, `verify` takes the issuer, see §5), `samples/proofs/example.json`, `deployments/example.json`, `config/networks.json`, `config/accounts.json`. `scripts/make-example-proof.js` regenerates the example proof.
 
 ---
 
@@ -279,9 +282,11 @@ Evidence (text outputs): `docs/screenshots/rpc-filter/` (`unit-tests.txt`, `pow-
 
 ## 5. Smart contract: CertificateRegistry
 
-`contracts/CertificateRegistry.sol` implements `contracts/ICertificateRegistry.sol` with OpenZeppelin 5 `AccessControlDefaultAdminRules` + `MerkleProof` (Solidity 0.8.24, `evmVersion: paris`). It is deployed **from the Ministry's account** (`ministry-admin`), which receives `DEFAULT_ADMIN_ROLE` **only**. The deploy script then grants `ISSUER_ROLE` to the University (`university-issuer`). The Ministry can therefore manage issuers but **cannot issue** itself.
+`contracts/CertificateRegistry.sol` implements `contracts/ICertificateRegistry.sol` with OpenZeppelin 5 `AccessControlDefaultAdminRules` + `MerkleProof` (Solidity 0.8.24, `evmVersion: paris`). **Version 3 (multisig).** The admin is the **Ministry multisig** and the issuer is the **University multisig**: two copies of `contracts/MultiSig.sol`, a 2-of-3 wallet (5.5). The constructor takes the admin (`constructor(adminDelay, initialAdmin)`), and the **deployer gets no role**. The deploy script deploys both multisigs and the registry, then grants `ISSUER_ROLE` to the University multisig through a Ministry proposal approved by 2 owners. The Ministry can manage issuers but **cannot issue** itself, and neither institution can act with one key.
 
 > **Interface v2 (security review).** The Day 0 interface stored single diplomas by hash only, so one issuer could "squat" another issuer's hash (see 5.2). Version 2 stores them per **(issuer, hash)**, so `verify(certHash)` became **`verify(issuer, certHash)`**, and adds the error `EmptyBatch`. `verifyBatch`, the events and the JSON proof format are unchanged.
+
+> **Interface v3 (multisig).** Adds `markIssuerCompromised(issuer, since)`, `compromisedSince(issuer)`, the event `IssuerCompromised` and the errors `InvalidReason`, `InvalidSince`, `IssuerIsCompromised`. The constructor gets a second argument (the admin). Revocation reasons are now limited to four codes. The signatures of `issue`, `issueBatch`, `revoke`, `revokeFromBatch`, `verify` and `verifyBatch` and the JSON proof format are **unchanged**, so the apps do not change.
 
 ### 5.1 Interface
 
@@ -296,9 +301,13 @@ function issueBatch(bytes32 merkleRoot, uint32 size)
     external returns (uint256 batchId);                           // ids start at 1
 
 // --- Revocation: ISSUER_ROLE and the ORIGINAL issuer ---
-function revoke(bytes32 certHash, string calldata reason) external;
+function revoke(bytes32 certHash, string calldata reason) external;   // reason: corrected | fraud | error | withdrawn
 function revokeFromBatch(uint256 batchId, bytes32 certHash,
                          bytes32[] calldata proof, string calldata reason) external;
+
+// --- Compromised issuer (DEFAULT_ADMIN_ROLE = Ministry multisig) ---
+function markIssuerCompromised(address issuer, uint64 since) external;
+function compromisedSince(address issuer) external view returns (uint64);   // zero = never marked
 
 // --- Verification (view: no transaction, no gas) ---
 function verify(address issuer, bytes32 certHash) external view
@@ -311,9 +320,11 @@ function verifyBatch(uint256 batchId, bytes32 certHash, bytes32[] calldata proof
 event CertificateIssued(bytes32 indexed certHash, address indexed issuer);
 event BatchIssued(uint256 indexed batchId, bytes32 merkleRoot, uint32 size, address indexed issuer);
 event CertificateRevoked(bytes32 indexed certHash, address indexed revokedBy, string reason);
+event IssuerCompromised(address indexed issuer, uint64 since);
 
 // --- Deployment ---
-constructor(uint48 adminDelay);   // seconds an admin handover must wait (deploy.js: 2 days)
+constructor(uint48 adminDelay, address initialAdmin);
+// adminDelay: seconds an admin handover must wait (deploy.js: 3 days); initialAdmin: the Ministry multisig
 ```
 
 Public storage, readable with a plain `eth_call`:
@@ -324,33 +335,35 @@ Public storage, readable with a plain `eth_call`:
 | `batches(batchId)` | `merkleRoot`, `issuer`, `issuedAt`, `size` (zero root = unknown id) |
 | `batchCount()` | number of batches, i.e. the id of the last one |
 | `revocations(issuer, certHash)` | `revoked`, `reason`, in **that issuer's** revocation list |
+| `compromisedSince(issuer)` | date from which this issuer's diplomas read as `Revoked` "issuer-compromised" (zero if never marked) |
 | `defaultAdmin()`, `defaultAdminDelay()`, `pendingDefaultAdmin()` | the one admin, the handover delay, a pending handover |
 
-Custom errors: `AlreadyIssued`, `EmptyRoot`, `EmptyBatch`, `UnknownCertificate`, `AlreadyRevoked`, `NotOriginalIssuer`, `InvalidProof`, `AdminCannotBeIssuer`, plus OpenZeppelin's `AccessControlUnauthorizedAccount(account, role)` for a missing role and `AccessControlEnforcedDefaultAdminRules` / `AccessControlEnforcedDefaultAdminDelay` for the admin rules.
+Custom errors: `AlreadyIssued`, `EmptyRoot`, `EmptyBatch`, `UnknownCertificate`, `AlreadyRevoked`, `NotOriginalIssuer`, `InvalidProof`, `AdminCannotBeIssuer`, `InvalidReason`, `InvalidSince`, `IssuerIsCompromised`, plus OpenZeppelin's `AccessControlUnauthorizedAccount(account, role)` for a missing role and `AccessControlEnforcedDefaultAdminRules` / `AccessControlEnforcedDefaultAdminDelay` for the admin rules.
 
 ### 5.2 Rules
 
-- **Roles:** the deployer gets `DEFAULT_ADMIN_ROLE` only. `issue`, `issueBatch`, `revoke` and `revokeFromBatch` need `ISSUER_ROLE`. Only the admin grants or removes `ISSUER_ROLE`. **An account can never hold both roles** (`AdminCannotBeIssuer`).
-- **One admin, slow handover:** there is exactly one admin; `grantRole(DEFAULT_ADMIN_ROLE, …)` is refused. Handing the role over takes two steps, `beginDefaultAdminTransfer(new)` then `acceptDefaultAdminTransfer()` by the new account, and the second step only works after the delay (2 days). The current admin can `cancelDefaultAdminTransfer()` meanwhile.
+- **Roles:** `initialAdmin` (the Ministry multisig) gets `DEFAULT_ADMIN_ROLE` only, the deployer nothing. `issue`, `issueBatch`, `revoke` and `revokeFromBatch` need `ISSUER_ROLE`. Only the admin grants or removes `ISSUER_ROLE`. **An account can never hold both roles** (`AdminCannotBeIssuer`).
+- **One admin, slow handover:** there is exactly one admin; `grantRole(DEFAULT_ADMIN_ROLE, …)` is refused. Handing the role over takes two steps, `beginDefaultAdminTransfer(new)` then `acceptDefaultAdminTransfer()` by the new account, and the second step only works after the delay (**3 days**, D13). The current admin can `cancelDefaultAdminTransfer()` meanwhile. With the multisig, begin, accept and cancel each need a proposal approved by 2 owners.
 - **Every record is per issuer:** single diplomas, batches and revocations. One institution can never take over, block or revoke another institution's diploma.
   - **Hash squatting is impossible:** if university B copies university A's hash (for example from A's pending transaction) and issues it first, A can still issue it, and `verify(A, hash)` only ever shows A's record.
   - The verifier must therefore say **which issuer** it checks. The verifier app takes it from its list of known issuers or from the JSON proof (§7.2). Checked against the wrong issuer, a diploma is `Unknown`.
 - **No double issuance by the same issuer:** an issuer can never issue the same hash individually again, even after revoking it (`AlreadyIssued`). A corrected diploma is a new PDF, so it has a new hash.
 - **Batches are immutable:** a root is never replaced. A zero root (`EmptyRoot`) and a size of 0 (`EmptyBatch`) are rejected. Batch ids start at **1**. Late graduates are issued **individually** or in a **new batch**. `size` is not checked against the tree.
 - **Revocation targets one diploma**, never a whole batch. For a batch diploma, `revokeFromBatch` checks the Merkle proof against the root **stored on-chain**.
-- **Only the original issuer can revoke**, and it must still hold `ISSUER_ROLE`. Even a stolen ADMIN key cannot revoke another institution's diplomas. If an issuer key is stolen, the admin removes its role and the thief can neither issue nor revoke. Diplomas already issued stay valid.
+- **Only the original issuer can revoke**, and it must still hold `ISSUER_ROLE`. Even a stolen ADMIN key cannot revoke another institution's diplomas. If an issuer is compromised, the admin calls `markIssuerCompromised` (below), and the thief can neither issue nor revoke.
+- **Compromised issuer.** `markIssuerCompromised(issuer, since)` is admin-only and does two things in one transaction: it removes `ISSUER_ROLE` and saves `since`. From then on, every diploma of this issuer (single or batch) with `issuedAt >= since` is returned as `Revoked` with the reason `"issuer-compromised"`. Older diplomas do not change. `since` cannot be zero or in the future (`InvalidSince`). The admin can call it again to **correct the date** (earlier to catch more, later to catch fewer). That address **can never get `ISSUER_ROLE` again** (`IssuerIsCompromised`): the University continues with a new address. A normal revocation keeps its own reason, even if the diploma is also inside the doubtful period. Diplomas that the University issued legitimately after `since` are also marked: they must be issued again by the new issuer address.
 - **Within one issuer**, a hash revoked once is revoked everywhere that issuer published it (individually and in all of its batches).
-- **The reason** is both emitted in the event (traceability) and stored, so the verifier reads it with a plain `eth_call`. A second revocation is rejected (`AlreadyRevoked`) and the first reason is kept. **Policy: the reason is a short code (`corrected`, `fraud`, `error`, `withdrawn`), never a name or other personal data**, because it is public and permanent. The contract does not enforce this (§14).
+- **The reason** is both emitted in the event (traceability) and stored, so the verifier reads it with a plain `eth_call`. A second revocation is rejected (`AlreadyRevoked`) and the first reason is kept. **The reason must be one of four codes (`corrected`, `fraud`, `error`, `withdrawn`)**, otherwise the call reverts with `InvalidReason`. This keeps names and other personal data out of a public, permanent record, and keeps `"issuer-compromised"` reserved for the contract.
 - **Corrections** = revoke the old hash (reason: `corrected`) + issue the new PDF.
 - **Order of checks:**
-  - `revoke`: role, then `UnknownCertificate` (the caller never issued it), then `AlreadyRevoked`.
-  - `revokeFromBatch`: role, then `UnknownCertificate` (unknown batch id), then `NotOriginalIssuer`, then `InvalidProof`, then `AlreadyRevoked`.
+  - `revoke`: role, then `InvalidReason`, then `UnknownCertificate` (the caller never issued it), then `AlreadyRevoked`.
+  - `revokeFromBatch`: role, then `InvalidReason`, then `UnknownCertificate` (unknown batch id), then `NotOriginalIssuer`, then `InvalidProof`, then `AlreadyRevoked`.
 - **Verification never reverts:**
 
 | Call | Unknown | Valid | Revoked |
 |---|---|---|---|
-| `verify(issuer, h)` | `issuer` never issued `h` individually | issued, not in the issuer's revocation list | in the issuer's revocation list (+ reason) |
-| `verifyBatch(id, h, proof)` | unknown `id` **or** wrong proof | proof matches the stored root, not revoked | proof matches, in the batch issuer's list (+ reason) |
+| `verify(issuer, h)` | `issuer` never issued `h` individually | issued, not in the issuer's revocation list | in the issuer's revocation list (+ reason), **or** issued at or after the issuer's compromise date (`"issuer-compromised"`) |
+| `verifyBatch(id, h, proof)` | unknown `id` **or** wrong proof | proof matches the stored root, not revoked | proof matches, in the batch issuer's list (+ reason), **or** the batch was issued at or after the compromise date |
 
 For `Unknown`, `issuer`, `issuedAt` and `reason` are all zero or empty.
 
@@ -375,8 +388,21 @@ Additional cases: the admin cannot issue · an empty root and an empty batch are
 
 Security review: hash squatting (an issuer can still issue a hash another issuer published first; checking against the wrong issuer gives `Unknown`; revocations of a shared hash stay separate) · admin safety (exactly one admin and the delay; two-step handover only after the delay; a pending handover can be cancelled; one account can never be admin and issuer).
 
+Version 3 (`test/Governance.test.js`, with the real multisigs as in `deploy.js`, and `test/MultiSig.test.js`):
+
+| Group | Cases |
+|---|---|
+| One key alone cannot, two keys can | issue · revoke · add a university · replace an owner · the University multisig cannot manage roles and the Ministry multisig cannot issue |
+| Multisig rules | the same owner approving twice, an outsider, a second execution, a failed call (original error returned, nothing marked executed) · take back an approval · bad owners at deployment · `replaceOwner` only through the multisig, never back to a replaced address |
+| Lost key | the two others replace it, then revoke an **old** diploma; the University address does not change |
+| Stolen key | its approval no longer counts after the replacement |
+| Two stolen keys | the fakes (single and batch) become `Revoked` "issuer-compromised", older diplomas stay `Valid`; a normal revocation keeps its reason; the date can be corrected |
+| `markIssuerCompromised` | a compromised address never gets the role again · zero or future date rejected · admin only, event emitted |
+| Revocation reasons | the four codes pass; any other (even `issuer-compromised` or empty) is `InvalidReason`, for `revoke` and `revokeFromBatch` |
+| Admin handover | begun by the Ministry multisig, refused before 3 days, cancellable |
+
 ```bash
-npx hardhat test                       # 33 tests (31 contract + 2 shared-interface checks)
+npx hardhat test                       # 62 tests (31 registry + 17 governance + 12 multisig + 2 shared-interface checks)
 REPORT_GAS=true npx hardhat test       # hardhat-gas-reporter
 npx hardhat coverage                   # solidity-coverage
 ```
@@ -389,14 +415,23 @@ npx hardhat run scripts/deploy.js --network pow       # needs keys/ (see Getting
 npx hardhat run scripts/deploy.js --network clique
 ```
 
-On `pow`/`clique`, the script deploys with `getWallet("ministry-admin", provider)` (and checks it matches `config/accounts.json`), with an admin handover delay of 2 days. It then grants `ISSUER_ROLE` to `university-issuer` from `config/accounts.json`. Each transaction waits for **3 confirmations**, because neither network has finality (D10). The result is written to `deployments/<network>.json`, in the format of `deployments/example.json`:
+On `pow`/`clique`, `scripts/deploy.js` (version 3):
+
+1. **Checks first, sends nothing if a check fails:** `deployments/<network>.json` must not exist (it is **never overwritten**), and the six owner keys must exist in `KEYS_DIR` (`ministry-admin`, `ministry-2`, `ministry-3`, `university-issuer`, `university-2`, `university-3`), otherwise it stops with a message that lists the missing ones. `ministry-admin` and `university-issuer` must match `config/accounts.json`.
+2. `ministry-admin` sends 0.1 ether to each of the 4 new accounts for gas.
+3. It deploys the Ministry multisig, the University multisig and the registry (`initialAdmin` = Ministry multisig, handover delay **3 days**). The deployer is one of the Ministry owners but has no role in the registry.
+4. `ministry-admin` proposes `grantRole(ISSUER_ROLE, University multisig)` and `ministry-2` approves it, which runs it. Each transaction waits for **3 confirmations**, because neither network has finality (D10).
+5. The result is written to `deployments/<network>.json`. The `address` field is the **registry** (the RPC filter reads it); the two multisig addresses are added:
 
 ```json
-{ "network": "clique", "chainId": 43, "address": "0x…", "deployBlock": 12,
-  "deployer": "0x…", "deployedAt": "2026-01-15T10:30:00.000Z" }
+{ "network": "clique", "chainId": 43, "address": "0x…", "ministryMultisig": "0x…",
+  "universityMultisig": "0x…", "deployBlock": 12, "deployer": "0x…",
+  "adminDelay": 259200, "deployedAt": "2026-01-15T10:30:00.000Z" }
 ```
 
-**Deployed** (2026-12-25, deployer `0x2881cFa845743be83b15A5D91e730B3559462F59`, issuer `0x5968fEC6E470A4a9b1692867F833714647d244E7`). The address is the same on both networks because the deployer and its transaction number (nonce 1) are the same on both chains:
+`scripts/lib/multisig.js` has the reusable `propose`, `approve`, `readProposal` and `encodeCall` functions, for the scripts and later the apps. The real keys of the four new owners are **not** created yet, and version 3 is **not deployed** on `pow` or `clique` yet; the script is tested on the Hardhat network.
+
+**Deployed, version 2** (2026-12-25, deployer `0x2881cFa845743be83b15A5D91e730B3559462F59`, issuer `0x5968fEC6E470A4a9b1692867F833714647d244E7`). The address is the same on both networks because the deployer and its transaction number (nonce 1) are the same on both chains:
 
 | Network | Contract | Deploy block | Deploy gas | `ISSUER_ROLE` grant (block, gas) |
 |---|---|---|---|---|
@@ -405,9 +440,25 @@ On `pow`/`clique`, the script deploys with `getWallet("ministry-admin", provider
 
 Read through the RPC filter, `defaultAdmin()` is the Ministry admin, the University has `ISSUER_ROLE` and the admin does not. `check.sh` ends with `ALL CHECKS PASSED` on both networks. The 33 contract tests still run on the Hardhat network only, and no diploma has been issued yet. Evidence: `docs/screenshots/contract/<net>-deploy.txt` and `docs/screenshots/rpc-filter/<net>-check-after-deploy.txt`.
 
-On the `hardhat` and `localhost` networks it uses the test signers (`[0]` admin, `[1]` issuer), waits for 1 confirmation and only prints the result: no file is written.
+On the `hardhat` and `localhost` networks it uses the first six test signers (in the order of the owner names above), waits for 1 confirmation and only prints the result: no file is written.
 
 **After deploying**, restart the network (`network/<net>/scripts/stop.sh` then `start.sh`): `start.sh` reads the address from `deployments/<net>.json` and the RPC filter then only lets `eth_call` reach the registry (§4.5). Then run `network/rpc-filter/check.sh <net>`.
+
+### 5.5 The multisig
+
+`contracts/MultiSig.sol` is small on purpose (about 180 lines, mostly comments). One contract, deployed twice.
+
+- **3 owners, 2 approvals.** Owners are different and not zero.
+- `propose(target, data)`: only an owner. The proposal counts as the first approval.
+- `approve(id)`: only an owner, once per owner. When 2 **current** owners have approved, the call **runs at once**, from the multisig's address.
+- `cancelApproval(id)`: an owner takes its approval back, until the call has run.
+- `replaceOwner(old, new)`: only the multisig can call it, so it needs a proposal with 2 approvals. A replaced address can **never return** as an owner.
+- **Approvals of a replaced owner no longer count.** Approvals are stored per address, but only the 3 current owners are counted. A stolen key's pending approvals die with the replacement.
+- **A proposal runs once.** It is marked as executed **before** the external call. If the call fails, the whole transaction reverts (mark and approval are undone) and the **original error** of the target is returned.
+- **No ether:** no `receive`, no payable function, calls always with value 0.
+- An event for each action: `Proposed`, `Approved`, `ApprovalCancelled`, `Executed`, `OwnerReplaced`.
+
+The registry sees the multisig's **address** as the caller, so replacing a key does not change the University's or the Ministry's address: old diplomas stay attached to the same issuer.
 
 ---
 
@@ -549,9 +600,10 @@ Full table in `docs/stride.md` (category · consequences · existing protections
 | Forged diploma | Spoofing | Hash not on-chain → invalid; only `ISSUER` can write; tested (§5.3) |
 | Hash squatting by another issuer | Spoofing / Denial of service | Records are per (issuer, hash) and `verify` takes the issuer (interface v2): a copied hash never blocks or replaces the real issuer's record; tested (§5.3) |
 | Modified PDF | Tampering | Different SHA-256 → invalid |
-| Issuer private key theft | Spoofing / Elevation | Separate signer vs. ISSUER keys; ADMIN revokes the role, after which the key can neither issue nor revoke (tested); all fake issuances are visible on-chain. Remaining: until the role is removed, fakes look genuine (§14) |
-| Admin private key theft | Elevation of privilege | One admin only, two-step handover after a 2-day delay that the admin can cancel; the admin can never hold `ISSUER_ROLE` and cannot revoke diplomas (tested). Remaining: it can still grant `ISSUER_ROLE` to another account (§14) |
-| Fraudulent issuance | Elevation of privilege | AccessControl; verifier shows the issuer address; proposals: multisig, timelock |
+| Issuer private key theft | Spoofing / Elevation | The University is a 2-of-3 multisig: **one stolen key can neither issue nor revoke**, and the honest owners replace it, which also cancels its pending approvals (tested). Remaining: with **2 stolen keys**, the thief issues fakes until the Ministry reacts; then `markIssuerCompromised` turns every diploma issued since the chosen date into `Revoked` "issuer-compromised" (tested, single and batch), and the address never gets the role again (§14) |
+| Admin private key theft | Elevation of privilege | The Ministry is a 2-of-3 multisig: one key alone can do nothing. One admin only, two-step handover after a **3-day** delay that the Ministry can cancel; the admin can never hold `ISSUER_ROLE` and cannot revoke diplomas (tested). Remaining: with 2 stolen keys it can still grant `ISSUER_ROLE` to another account or call `markIssuerCompromised` on the real University (§14) |
+| Lost key | Denial of service | The two other owners replace it with a proposal; the multisig address does not change, and old diplomas can still be revoked (tested). Remaining: 2 lost keys block that institution |
+| Fraudulent issuance | Elevation of privilege | AccessControl; 2 approvals; verifier shows the issuer address; `markIssuerCompromised` |
 | Unauthorized revocation | Tampering | Only the **original issuer**, still holding `ISSUER_ROLE`, can revoke; revocations stored per (issuer, hash); tested (§5.3) |
 | Node unavailability | Denial of service | Each node has a full copy; reads keep working even if the chain halts |
 | Synchronization problems | Tampering / DoS | Shared genesis, network ID, static peers; no finality in Clique → wait for confirmations |
@@ -594,10 +646,11 @@ Demo video: **≤ 5 minutes**, all 8 scenarios.
 | D10 | **Confirmation after several blocks** | Clique has no finality, so recent blocks can be reorganized |
 | D11 | **JavaScript stack** | Same language as Hardhat; SHA-256 in the browser keeps PDFs private |
 | D12 | **Every record per issuer** (interface v2: `verify(issuer, hash)`) | One issuer can never squat, block or revoke another issuer's hash. Cost: the verifier must name the issuer |
-| D13 | **One admin, two-step handover with a 2-day delay; admin and issuer never on one account** (`AccessControlDefaultAdminRules`) | A stolen or mistaken handover can be cancelled; the Ministry can never issue. Cost: about +560k gas at deployment |
+| D13 | **One admin, two-step handover with a 3-day delay; admin and issuer never on one account** (`AccessControlDefaultAdminRules`) | A stolen or mistaken handover can be cancelled; the Ministry can never issue. **Why 3 days and not 2:** 2 days can pass completely during a weekend, before the Ministry can react; with 3 days, a handover started on Friday evening still leaves Monday to cancel it. A longer public holiday is still a gap. Cost: about +560k gas at deployment |
 | D14 | **Revocation needs `ISSUER_ROLE` as well as being the original issuer** | Removing the role stops a stolen issuer key from mass revocation, which cannot be undone |
 | D15 | **RPC filter: `eth_call` only to the registry** | The public endpoint cannot run arbitrary code or state overrides on the Verifier |
 | D16 | **Heavy work off-chain; on-chain only the root and the verification** | Hashing, tree and proofs are done off-chain; on-chain work is public, permanent and paid for (report section 4) |
+| D17 | **Ministry and University are 2-of-3 multisigs (our own small contract), and the registry can cut off a compromised issuer** (`markIssuerCompromised`) | One stolen or lost key can no longer issue, revoke or change roles; a replaced owner keeps the same institution address; the fakes of a compromised issuer are marked without listing them one by one. Cost: our own code, not a reviewed library (§14) |
 
 ---
 
@@ -612,9 +665,13 @@ Discussed in depth in the report:
 - **Obsolete stack:** Geth 1.11 is required because newer versions removed PoW and Clique, so it receives no security updates.
 - **The hash checks the file, not its content:** a re-saved or scanned genuine PDF fails verification.
 - **A valid hash does not prove who is presenting it.**
-- **A stolen issuer key forges convincingly.** Until the admin removes the role, it issues diplomas that verify as genuine under the real university's address, and revokes real ones. Revocations cannot be undone. Production needs a hardware key or a multisig for the issuer, and monitoring of `CertificateIssued` events.
-- **A stolen admin key** can still grant `ISSUER_ROLE` to an account it controls (fakes then show that account, so the verifier's list of known issuers matters), or remove the University's role. The handover delay only protects the admin role itself, and only if the real Ministry notices and cancels in time. Production needs a multisig admin.
-- **Revocation reasons are public and permanent.** The contract does not stop an issuer from writing a name in the reason; the rule "codes only" (§5.2) is a policy.
+- **2 stolen or 2 lost keys.** The 2-of-3 multisig holds against **one** stolen or lost key. With **2 stolen keys** of the University, the thief issues fakes that verify as genuine under the real University address until the Ministry notices and calls `markIssuerCompromised`. Monitoring of `CertificateIssued` events is still needed. With **2 stolen keys** of the Ministry, the thief controls the admin. With **2 lost keys**, the remaining owner cannot replace anybody (a replacement needs 2), so that institution is blocked for good. There is no recovery path.
+- **The Ministry can invalidate a university's diplomas.** `markIssuerCompromised` is a real power: 2 Ministry owners can mark any issuer and turn its diplomas from a chosen date on into `Revoked`. It needs 2 people and leaves a public event (`IssuerCompromised`), but the University cannot block it. The date can be corrected, the address can never be an issuer again, and the university must continue under a new address and issue those diplomas again.
+- **Diplomas wrongly revoked by a thief stay revoked.** Before the compromise is noticed, a thief with 2 University keys can revoke real diplomas (with one of the four reasons). Revocations cannot be undone, and `markIssuerCompromised` does not undo them: the university must issue the diploma again under its new address.
+- **All keys are on one PC in the prototype.** The six owner keys are all on the same machine, so the "2 different people" assumption does not hold: whoever takes that PC has every key. In production, each owner key is held by a different person on a hardware wallet.
+- **Our multisig has no external audit.** `MultiSig.sol` is about 180 lines (mostly comments) and fully covered by tests, but it is our own code. A reviewed multisig (for example Safe) would be the choice for production.
+- **A stolen admin key** (now: 2 of 3 Ministry keys) can still grant `ISSUER_ROLE` to an account it controls (fakes then show that account, so the verifier's list of known issuers matters). The handover delay (3 days) only protects the admin role itself, and only if the real Ministry notices and cancels in time. A longer public holiday is still a gap.
+- **Revocation reasons are public and permanent.** The contract only accepts four codes, so no name can be written (§5.2).
 - **No pause, no upgrade.** A bug means deploying a new contract at a new address. `issuedAt` is the block timestamp, which a signer can shift by a few seconds.
 - **The verifier trusts the node that answers.** A compromised node can return any status. Asking two independent nodes (§7.2) reduces this; a light client would remove it.
 - **Dependencies.** `npm audit` (December 2026): 49 findings, all in development tools except 4 moderate ones in `@openzeppelin/merkle-tree` → `uuid` (a buffer check in uuid v3/v5/v6 when `buf` is passed, which the tree library does not do). Every fix needs `npm audit fix --force`, which would downgrade packages, so none is applied.
