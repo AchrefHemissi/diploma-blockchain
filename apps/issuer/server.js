@@ -199,7 +199,9 @@ function createIssuerServer({ networks, contextFor, signerFor }) {
       if (!Number.isInteger(id) || id < 1) throw new HttpError(400, "Give a proposal id.");
       const d = await iss.describeProposal(ctx, id);
       const files = Array.isArray(body.files) && body.files.length ? decodeFiles(body.files, d.fn === "issueBatch" ? {} : { max: 1 }) : [];
+      // The approver always checks what it signs (the scripts leave --pdf optional; the app does not).
       if (d.fn === "issueBatch" && !files.length) throw new HttpError(400, "This proposal issues a class: select its PDFs so the root can be checked before you approve.");
+      if (!files.length) throw new HttpError(400, "Select the PDF of this proposal so its fingerprint can be checked before you approve.");
       return withTempFiles(files, logs, async (dir, paths) => {
         const res = await iss.approveProposal(ctx, owner, id, d.fn === "issueBatch" ? { pdfs: dir } : { pdf: paths[0] });
         const out = {
