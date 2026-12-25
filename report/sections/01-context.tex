@@ -7,7 +7,7 @@ A recruiter or a foreign university receives a diploma as a PDF and has two ques
 
 \subsection{The idea}
 
-A hash function maps a file to a short value that changes if one bit of the file changes. We publish only the SHA-256 hash of each diploma in a shared registry. The recruiter hashes the PDF and looks for the hash (\cref{fig:journey}). For a whole class, the university publishes one value, the Merkle root of the tree built over all the hashes of the class, and each graduate keeps a short proof that links their hash to that root.
+A hash function maps a file to a short value that changes if one bit of the file changes. We publish only the SHA-256 hash of each diploma in a shared registry. The recruiter hashes the PDF and looks for the hash (\cref{fig:journey}). \emph{Integrity} means that the file was not changed: the hash shows it. \emph{Authenticity} means that the university really issued it: the address of the issuer in the contract shows it. For a whole class, the university publishes one value, the Merkle root of the tree built over all the hashes of the class, and each graduate keeps a short proof that links their hash to that root.
 
 \begin{figure}[htbp]
 \centering
@@ -23,10 +23,10 @@ A hash function maps a file to a short value that changes if one bit of the file
 \draw[ar] (p1) -- (h1); \draw[ar] (h1) -- (i1); \draw[ar] (i1) -- (bc);
 \draw[ar] (p2) -- (h2); \draw[ar] (h2) -- (v2); \draw[ar] (v2) -- (bc);
 \draw[ar] (bc) -- (res);
-\node[lbl,anchor=south west] at (-1.1,2) {University (writes, paid, 2 of 3 keys)};
+\node[lbl,anchor=south west] at (-1.1,2) {University (writes, uses gas, 2 of 3 keys)};
 \node[lbl,anchor=north west] at (-1.1,-2) {Recruiter (reads, free, no account)};
 \end{tikzpicture}
-\caption{The journey of a diploma. The PDF and the personal data never leave the computers; only a hash or a root is written.}
+\caption{The journey of a diploma. The PDF and the personal data are never written on the blockchain; only a hash or a root is.}
 \label{fig:journey}
 \end{figure}
 

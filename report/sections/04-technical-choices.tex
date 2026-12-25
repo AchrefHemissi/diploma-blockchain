@@ -40,16 +40,16 @@ Clique runs with two signers, the University and the Ministry, so that neither i
 % (c)
 \node[row] at (-0.55,1.7) {(c) One signer hacked};
 \node[blk] (c0) at (0,1.7) {U}; \node[blk] (c1) at (\dx,1.7) {M}; \node[bad] (c2) at (2*\dx,1.7) {U!};
-\node[nxt] (c3) at (3*\dx,1.7) {?};
+\node[nxt] (c3) at (3*\dx,1.7) {M};
 \draw[ar] (c0) -- (c1); \draw[ar] (c1) -- (c2); \draw[arx] (c2) -- (c3);
-\node[say] at (5.2,1.7) {\textbf{Can:} sign every other block, or stop signing. \textbf{Cannot:} extend or rewrite the chain alone. Its signer key has no role in the contract.};
+\node[say] at (5.2,1.7) {The next block can only be signed by M. \textbf{Can:} sign every other block, or stop signing. \textbf{Cannot:} extend or rewrite the chain alone. Its signer key has no role in the contract.};
 % (d)
 \node[row] at (-0.55,0) {(d) Both hacked};
 \node[bad] (d0) at (0,0) {U!}; \node[bad] (d1) at (\dx,0) {M!}; \node[bad] (d2) at (2*\dx,0) {U!}; \node[bad] (d3) at (3*\dx,0) {M!};
 \draw[ar] (d0) -- (d1); \draw[ar] (d1) -- (d2); \draw[ar] (d2) -- (d3);
 \node[say] at (5.2,0) {Together they alternate on a new chain and rewrite history. This is the collusion limit of two signers.};
 \end{tikzpicture}
-\caption{Clique with two signers. U: University, M: Ministry, ?: no block can follow; !: hacked.}
+\caption{Clique with two signers. U: University, M: Ministry, !: hacked signer; ?: no block can follow (b); dashed M: the only signer who can sign the next block (c).}
 \label{fig:clique}
 \end{figure}
 
@@ -73,9 +73,9 @@ Most of the work runs on a normal computer, and the chain receives only the resu
 \begin{tikzpicture}
 \node[bxa,text width=5.4cm,minimum height=3.0cm,align=left,anchor=north west] (off) at (0,0) {\textbf{Off-chain}\\ any computer: free, private\\[3pt]
 $\bullet$ hash the PDF\\ $\bullet$ build the Merkle tree and the root\\ $\bullet$ create the proofs\\ $\bullet$ keep the tree or the PDFs};
-\node[bxy,text width=5.4cm,minimum height=3.0cm,align=left,anchor=north west] (on) at (8.6,0) {\textbf{On-chain}\\ public, permanent, paid\\[3pt]
+\node[bxy,text width=5.4cm,minimum height=3.0cm,align=left,anchor=north west] (on) at (9.0,0) {\textbf{On-chain}\\ public, permanent, uses gas\\[3pt]
 $\bullet$ store one hash or one root\\ $\bullet$ check a proof (free read)\\ $\bullet$ roles, revocations, dates};
-\draw[ar] (off.east |- 0,-1.0) -- node[above,lbl]{one hash or one root} (on.west |- 0,-1.0);
+\draw[ar] (off.east |- 0,-1.0) -- node[above,lbl]{hash or root} (on.west |- 0,-1.0);
 \draw[ar] (on.west |- 0,-2.2) -- node[above,lbl]{answer} (off.east |- 0,-2.2);
 \end{tikzpicture}
 \caption{Who does what. The contract cannot open a file, cannot rebuild a tree and does not keep the individual hashes of a batch.}

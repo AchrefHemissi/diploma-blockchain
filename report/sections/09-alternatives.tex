@@ -19,13 +19,13 @@ With two signers on one machine, the property is weak: both parties together can
 \paragraph{What improves.}
 \begin{itemize}
   \item Nobody in our group runs the network, so the collusion limit of our two signers disappears.
-  \item Finality. A finalized block of the public network cannot be reverted without a majority slashing of stakers, and reverting it would cost at least one third of the total staked ether \cite{ethpos}. Neither of our networks has finality; we wait for confirmations.
+  \item Finality. A finalized block of the public network would make an attacker lose at least one third of the total staked ether if it were reverted \cite{ethpos}. Neither of our networks has finality; we wait for confirmations.
   \item No old Geth: the issuers and the verifiers use maintained clients or a node provider.
 \end{itemize}
 
 \paragraph{What it costs.}
 \begin{itemize}
-  \item Each transaction pays a gas fee, whether it succeeds or fails \cite{ethgas}. Our measured gas does not change, but it is no longer free: 48\,401 gas for each single issue, 93\,525 gas for a first batch whatever its size, and 323\,968 gas through the multisig (\cref{tab:gas}). Batches are therefore needed: at $N=100$ through the multisig, one batch uses 78 times less gas than 100 single issues. We did not look up any price; the fee is the gas multiplied by the gas price at the moment of the transaction.
+  \item Each transaction pays a gas fee, whether it succeeds or fails \cite{ethgas}. Our measured gas does not change, but it is no longer free: 48\,401 gas for each single issue, 93\,525 gas for a first batch whatever its size, and 323\,968 gas through the multisig (\cref{tab:gas}). Batches are therefore needed: a class needs one batch, which is two transactions through the multisig (propose and approve), and at $N=100$ it uses 78 times less gas than 100 single issues. We did not look up any price; the fee is the gas multiplied by the gas price at the moment of the transaction.
   \item The metadata is public: the issuer, the date and the size of each batch. The hashes alone do not reveal names, but the activity of a university is visible.
   \item Dependence on the network: its fees, its upgrades and the node provider that a verifier reads from. Two stolen keys of a multisig are still a limit (\cref{sec:limits}).
 \end{itemize}
@@ -39,18 +39,22 @@ With two signers on one machine, the property is weak: both parties together can
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}
-\tikzset{col/.style={draw,rounded corners=3pt,thick,text width=4.8cm,minimum height=5.0cm,align=left,inner sep=5pt,font=\footnotesize,anchor=north west}}
-\node[col,fill=blue!8] (a) at (0,0) {\textbf{A. Private consortium}\\\scriptsize\textit{built and measured}\\[3pt]
+\tikzset{col/.style={draw,rounded corners=3pt,thick,minimum width=4.8cm,minimum height=5.0cm,anchor=north west},
+  tx/.style={text width=4.5cm,align=left,font=\footnotesize,anchor=north west}}
+\node[col,fill=blue!8] at (0,0) {};
+\node[tx] at (0.1,-0.1) {\textbf{A. Private consortium}\\\scriptsize\textit{built and measured}\\[3pt]
 \textbf{Rewrite history:} University and Ministry signers together\\[2pt]
 \textbf{Stop verification:} no; any node answers. Writing stops if a signer stops\\[2pt]
 \textbf{Cost:} 3 always-on nodes, old Geth, no fees\\[2pt]
 \textbf{Choose when:} independent institutions that accept to run nodes and want private metadata};
-\node[col,fill=yellow!15,dashed] (b) at (5.5,0) {\textbf{B. Public network}\\\scriptsize\textit{designed, not built}\\[3pt]
+\node[col,fill=yellow!15,dashed] at (5.5,0) {};
+\node[tx] at (5.6,-0.1) {\textbf{B. Public network}\\\scriptsize\textit{designed, not built}\\[3pt]
 \textbf{Rewrite history:} nobody in our group; finality\\[2pt]
 \textbf{Stop verification:} depends on the network and on the node provider\\[2pt]
 \textbf{Cost:} a fee per transaction, so batches; public metadata\\[2pt]
 \textbf{Choose when:} no trusted authority, or institutions in several countries};
-\node[col,fill=green!10] (c) at (11.0,0) {\textbf{C. Central database}\\\scriptsize\textit{usual solution}\\[3pt]
+\node[col,fill=green!10] at (11.0,0) {};
+\node[tx] at (11.1,-0.1) {\textbf{C. Central database}\\\scriptsize\textit{usual solution}\\[3pt]
 \textbf{Rewrite history:} the Ministry alone\\[2pt]
 \textbf{Stop verification:} yes, when its server is down\\[2pt]
 \textbf{Cost:} low, mature tools\\[2pt]
@@ -60,4 +64,10 @@ With two signers on one machine, the property is weak: both parties together can
 \label{fig:options}
 \end{figure}
 
-\paragraph{Recommendation.} If every reader trusts one authority, use the central database with signed PDFs: it is the cheapest and it is enough. If not, we recommend the public network with Merkle batches for a real deployment, because the fee of a class is that of one transaction, and it removes the nodes, the old client and the collusion of two signers. We would run the private Clique network only with at least three independent signers on separate machines and an anchor on a public network. Our prototype, with two signers on one machine, is a platform for study, not for production.
+\paragraph{Recommendation.} It depends on the situation:
+\begin{itemize}
+  \item \textbf{One authority trusted by everyone:} a central database with signed PDFs. It is the cheapest and it is enough.
+  \item \textbf{Several institutions of one country that accept to run nodes:} a private Clique network with at least three signers on separate machines, and an anchor on a public network.
+  \item \textbf{Several countries, or nobody wants to run nodes:} the public network with Merkle batches. The fee of a class is that of one batch (two transactions through the multisig), and it removes the nodes, the old client and the collusion of two signers.
+\end{itemize}
+Our prototype, with two signers on one machine, is a platform for study, not for production.

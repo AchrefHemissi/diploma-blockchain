@@ -98,14 +98,14 @@ Repeated hash & A hash that is already registered is refused & Refused only for 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}
-\node[lbl,anchor=south] at (2.4,2.75) {\textbf{One shared list (rejected)}};
-\node[bxw,minimum width=4.4cm,minimum height=1.5cm,align=left,anchor=north west] (sh) at (0.2,2.5) {hash $h$ $\to$ A\\[2pt] \small B registers $h$: \textbf{refused}\\[-1pt] \small Anyone can block a university\\[-1pt] \small by registering its hashes first};
-\node[lbl,anchor=south] at (10,2.75) {\textbf{One list per university (our design)}};
-\node[bxg,minimum width=3.4cm,minimum height=1.3cm,anchor=north west] (la) at (6.4,2.5) {List of A\\$h$: \textbf{Revoked}};
-\node[bxg,minimum width=3.4cm,minimum height=1.3cm,anchor=north west] (lb) at (10.4,2.5) {List of B\\$h$: \textbf{Valid}};
-\node[lbl,anchor=north] at (8.4,1.0) {A revokes $h$.};
-\node[lbl,anchor=north] at (12.1,1.0) {Not affected.};
-\draw[thick,dashed] (5.5,2.9) -- (5.5,0.7);
+\node[lbl,anchor=south] at (2.5,2.75) {\textbf{One shared list (rejected)}};
+\node[bxw,font=\footnotesize,text width=4.9cm,minimum height=1.9cm,align=left,anchor=north west] (sh) at (0.0,2.5) {1. B copies $h$ and registers it first.\\[1pt] 2. A, the real university, registers $h$: \textbf{refused}.\\[1pt] Another authorized university can block A.};
+\node[lbl,anchor=south] at (10.6,2.75) {\textbf{One list per university (our design)}};
+\node[bxg,minimum width=3.4cm,minimum height=1.3cm,anchor=north west] (la) at (6.9,2.5) {List of A\\$h$: \textbf{Revoked}};
+\node[bxg,minimum width=3.4cm,minimum height=1.3cm,anchor=north west] (lb) at (10.9,2.5) {List of B\\$h$: \textbf{Valid}};
+\node[lbl,anchor=north] at (8.6,0.4) {A revokes $h$.};
+\node[lbl,anchor=north] at (12.6,0.4) {Not affected.};
+\draw[thick,dashed] (6.2,2.9) -- (6.2,0.3);
 \end{tikzpicture}
 \caption{The same hash registered by two universities.}
 \label{fig:samehash}
