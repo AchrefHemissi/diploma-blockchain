@@ -21,7 +21,7 @@ Two design rules follow from this idea:
 
 \subsection{Scope of the project}
 
-This project studies whether this can be built and what it costs. It is a feasibility study, not a product. We built the part of the system that carries the registry: a three-node private blockchain, in two versions that differ only by their consensus protocol (Proof of Work and Clique Proof of Authority), and a read-only access point for verifiers. We measured the two versions and tested how they behave when a node stops or the network is split.
+This project studies whether this can be built and what it costs. It is a feasibility study, not a product. We built the part of the system that carries the registry: a three-node private blockchain, in two versions that differ only by their consensus protocol (Proof of Work and Clique Proof of Authority), a read-only access point for verifiers, the registry contract and the two 2-of-3 multisigs of the Ministry and the University, deployed on both networks. We measured the two versions, measured the gas of the contract, and tested how the networks behave when a node stops or the network is split. The Merkle tooling and the two applications are not built yet.
 
 We considered three variants. Variant A is the private consortium blockchain described in this report, and the only one we build. Variant B is the same contract on a public Ethereum network. We did not build it, because public deployment is outside the scope of the assignment. Variant C is a traditional centralized system, which we did not build either. This report covers Variant A in detail and discusses B and C when we compare the options (\cref{sec:limits}).
 

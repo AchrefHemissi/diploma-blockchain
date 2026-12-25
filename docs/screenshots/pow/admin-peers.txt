@@ -1,0 +1,179 @@
+# pow network: admin.peers and the latest block, read on each node with geth attach (read only, no transaction)
+# Taken 2026-12-25 16:38 UTC. Block number and hash are read together: n=eth.blockNumber, hash of block n.
+
+== pow-university ==
+eth.blockNumber = 1212
+hash of block 1212 = 0xa17911d3009ca1ea090713f704a25c03157e049972b3541b895a78dd6b0c3ff8
+peer count = 2
+admin.peers = [
+  {
+    "enode": "enode://10e62e1d4ec1c1ac050b02979fb4fb3a2c925b9cdbac2e869a08bce4f7a07cb409cb900d0bd569d5911e3ddfa1b8c5fb897c83b78d4e3bd58dd2bc472d33d2f7@172.25.0.12:34430",
+    "id": "2ff3cc79e51066c2f200a5519dc8a7ebe9769fc0ec69323b0667ff1e4f137af6",
+    "name": "Geth/v1.11.6-stable-ea9e62ca/linux-amd64/go1.20.3",
+    "caps": [
+      "eth/66",
+      "eth/67",
+      "eth/68",
+      "snap/1"
+    ],
+    "network": {
+      "localAddress": "172.25.0.11:30303",
+      "remoteAddress": "172.25.0.12:34430",
+      "inbound": true,
+      "trusted": false,
+      "static": false
+    },
+    "protocols": {
+      "eth": {
+        "version": 68
+      },
+      "snap": {
+        "version": 1
+      }
+    }
+  },
+  {
+    "enode": "enode://95ba30ed597b40dd0853e5902e1a2a47dce171aa5014a55b0fb38158c5ca1a87dfcad9c2cf21454fb145fa6b5c216445f7598b4281cb0e16a09fa2b5b19c884c@172.25.0.13:41552",
+    "id": "67b07f5e54f0f55014630920a4937c0e0bdc2a889e11a953d3f919af1e4c8fce",
+    "name": "Geth/v1.11.6-stable-ea9e62ca/linux-amd64/go1.20.3",
+    "caps": [
+      "eth/66",
+      "eth/67",
+      "eth/68",
+      "snap/1"
+    ],
+    "network": {
+      "localAddress": "172.25.0.11:30303",
+      "remoteAddress": "172.25.0.13:41552",
+      "inbound": true,
+      "trusted": false,
+      "static": false
+    },
+    "protocols": {
+      "eth": {
+        "version": 68
+      },
+      "snap": {
+        "version": 1
+      }
+    }
+  }
+]
+
+== pow-ministry ==
+eth.blockNumber = 1212
+hash of block 1212 = 0xa17911d3009ca1ea090713f704a25c03157e049972b3541b895a78dd6b0c3ff8
+peer count = 2
+admin.peers = [
+  {
+    "enode": "enode://c20fd795f0b224f242f9d84bb2b28e6d2a75f4f631ebb885edcf4c2ea9950f99eaa219640c2df59b8a4a9312bde7bf64b4d1ff3b5b64ff74c0b6937211532baa@172.25.0.11:30303",
+    "id": "48e466481e605e92815909292b885f8313a98ebb94b018ab6b1ccf21a63aa39b",
+    "name": "Geth/v1.11.6-stable-ea9e62ca/linux-amd64/go1.20.3",
+    "caps": [
+      "eth/66",
+      "eth/67",
+      "eth/68",
+      "snap/1"
+    ],
+    "network": {
+      "localAddress": "172.25.0.12:34430",
+      "remoteAddress": "172.25.0.11:30303",
+      "inbound": false,
+      "trusted": false,
+      "static": true
+    },
+    "protocols": {
+      "eth": {
+        "version": 68
+      },
+      "snap": {
+        "version": 1
+      }
+    }
+  },
+  {
+    "enode": "enode://95ba30ed597b40dd0853e5902e1a2a47dce171aa5014a55b0fb38158c5ca1a87dfcad9c2cf21454fb145fa6b5c216445f7598b4281cb0e16a09fa2b5b19c884c@172.25.0.13:47418",
+    "id": "67b07f5e54f0f55014630920a4937c0e0bdc2a889e11a953d3f919af1e4c8fce",
+    "name": "Geth/v1.11.6-stable-ea9e62ca/linux-amd64/go1.20.3",
+    "caps": [
+      "eth/66",
+      "eth/67",
+      "eth/68",
+      "snap/1"
+    ],
+    "network": {
+      "localAddress": "172.25.0.12:30303",
+      "remoteAddress": "172.25.0.13:47418",
+      "inbound": true,
+      "trusted": false,
+      "static": false
+    },
+    "protocols": {
+      "eth": {
+        "version": 68
+      },
+      "snap": {
+        "version": 1
+      }
+    }
+  }
+]
+
+== pow-verifier ==
+eth.blockNumber = 1212
+hash of block 1212 = 0xa17911d3009ca1ea090713f704a25c03157e049972b3541b895a78dd6b0c3ff8
+peer count = 2
+admin.peers = [
+  {
+    "enode": "enode://10e62e1d4ec1c1ac050b02979fb4fb3a2c925b9cdbac2e869a08bce4f7a07cb409cb900d0bd569d5911e3ddfa1b8c5fb897c83b78d4e3bd58dd2bc472d33d2f7@172.25.0.12:30303",
+    "id": "2ff3cc79e51066c2f200a5519dc8a7ebe9769fc0ec69323b0667ff1e4f137af6",
+    "name": "Geth/v1.11.6-stable-ea9e62ca/linux-amd64/go1.20.3",
+    "caps": [
+      "eth/66",
+      "eth/67",
+      "eth/68",
+      "snap/1"
+    ],
+    "network": {
+      "localAddress": "172.25.0.13:47418",
+      "remoteAddress": "172.25.0.12:30303",
+      "inbound": false,
+      "trusted": false,
+      "static": true
+    },
+    "protocols": {
+      "eth": {
+        "version": 68
+      },
+      "snap": {
+        "version": 1
+      }
+    }
+  },
+  {
+    "enode": "enode://c20fd795f0b224f242f9d84bb2b28e6d2a75f4f631ebb885edcf4c2ea9950f99eaa219640c2df59b8a4a9312bde7bf64b4d1ff3b5b64ff74c0b6937211532baa@172.25.0.11:30303",
+    "id": "48e466481e605e92815909292b885f8313a98ebb94b018ab6b1ccf21a63aa39b",
+    "name": "Geth/v1.11.6-stable-ea9e62ca/linux-amd64/go1.20.3",
+    "caps": [
+      "eth/66",
+      "eth/67",
+      "eth/68",
+      "snap/1"
+    ],
+    "network": {
+      "localAddress": "172.25.0.13:41552",
+      "remoteAddress": "172.25.0.11:30303",
+      "inbound": false,
+      "trusted": false,
+      "static": true
+    },
+    "protocols": {
+      "eth": {
+        "version": 68
+      },
+      "snap": {
+        "version": 1
+      }
+    }
+  }
+]

@@ -3,7 +3,7 @@
 
 \subsection{Synchronization test}
 
-\paragraph{Protocol.} After each start, \fpath{snapshot.sh} queries the three nodes at the same instant and prints, per node, the peer count, the syncing state, the latest block number and its hash. It retries until the three agree. The test passes only if the three nodes report the same block number and hash, two peers each, and are not syncing. On Clique the script also prints \texttt{clique.getSigners()}.
+\paragraph{Protocol.} After each start, \fpath{snapshot.sh} queries the three nodes at the same instant and prints, per node, the peer count, the syncing state, the latest block number and its hash. It retries until the three agree. The test passes only if the three nodes report the same block number and hash, two peers each, and are not syncing. On Clique the script also prints \texttt{clique.getSigners()}. We also saved the full \texttt{admin.peers} of each node, with the block number and its hash read together, for both networks (\fpath{docs/screenshots/pow/admin-peers.txt}, \fpath{docs/screenshots/clique/admin-peers.txt}): on each network the three nodes report the same block and hash and two peers each, with static peers.
 
 \paragraph{Observations.} \Cref{fig:sync-pow} shows a PoW start. The first three attempts show different heads, which is normal while blocks are being produced and propagated. The Verifier even reports an active synchronization (\texttt{syncing=[object Object]}). At the fourth attempt the three nodes agree on block 110 with the same hash. \Cref{fig:sync-clique} shows the Clique network, where the three nodes agree at the first attempt.
 
