@@ -55,7 +55,7 @@ All numbers come from this repository. Click the source to see the full table.
 | Idle cost of consensus | A PoW miner uses **99 %** of one CPU core with nobody issuing, a Clique signer **0.3 %** (mean of 10 runs) | [consensus summary](experiments/consensus/results/summary.md) |
 | Cost of a class | One batch of 100 diplomas costs **323,967 gas**, 100 single issues through the multisig cost 25,414,731: **78 times less** | [gas summary](experiments/gas/results/summary.md) |
 | Reads while a signer is stopped | **28 of 28** reads worked through the filter while the Ministry signer was stopped for 2 minutes (PoW and Clique). Clique stopped producing blocks, as expected with 2 signers | [test e](experiments/resilience/README.md#e-stop-the-ministry-for-2-minutes) |
-| Contract tests | **62** tests pass (31 registry, 17 governance, 12 multisig, 2 interface) | [`test/`](test/) |
+| Tests | **91** tests pass: 62 contract (31 registry, 17 governance, 12 multisig, 2 interface) and 29 Merkle, issuance and verification with the 12 sample diplomas | [`test/`](test/) |
 
 <table>
   <tr>
@@ -158,10 +158,23 @@ git clone https://github.com/AchrefHemissi/diploma-blockchain.git
 cd diploma-blockchain
 npm ci
 npm run compile
-npm test                              # 62 contract tests, in-process Hardhat network
+npm test                              # 91 tests (contract, Merkle, issuance), in-process Hardhat network
 npm run test:filter                   # 26 tests of the RPC filter
 npx hardhat run scripts/deploy.js     # full deployment on the in-process network, prints the addresses
 ```
+
+**Issue and verify diplomas on a local node, no key needed.** Two University owners must agree on every issuance (2-of-3 multisig): one proposes, another approves. `--approve-with` does both on one machine, for a demo:
+
+```bash
+npx hardhat node                                                    # terminal 1: a local chain
+npx hardhat run scripts/deploy.js --network localhost               # terminal 2: writes deployments/localhost.json
+node merkle/build-tree.js samples/diplomas                          # offline: 12 hashes and the root
+node scripts/issue-batch.js samples/diplomas --network localhost --approve-with university-2
+node merkle/verify-proof.js samples/diplomas/diploma-03.pdf samples/proofs/localhost/batch-1/diploma-03.json --network localhost
+node scripts/revoke.js samples/diplomas/diploma-05.pdf --reason fraud --proof samples/proofs/localhost/batch-1/diploma-05.json --network localhost --approve-with university-2
+```
+
+On `pow` and `clique` the same commands use the owners' keys, and `verify-proof.js` reads only through the RPC filter ([guide §7](docs/GUIDE.md#7-applications-issuance-and-verification)).
 
 **Proof-of-Work network (Docker, no key needed).** The nodes use committed node identities and mining needs no key on the node:
 

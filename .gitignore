@@ -14,3 +14,7 @@ typechain-types/
 docs/PRIVATE.md
 docs/private*
 report/report-overleaf.zip
+
+# Local hardhat node: deployment and proofs are throw-away
+deployments/localhost.json
+samples/proofs/localhost/

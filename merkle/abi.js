@@ -1,0 +1,61 @@
+// The parts of the contract ABIs that the scripts and the apps use, in human-readable form, so that they
+// work without the Hardhat artifacts (for example in a browser). test/merkle.test.js checks that every
+// line below exists, with the same selector, in the compiled contracts.
+
+const REGISTRY_ABI = [
+  "function ISSUER_ROLE() view returns (bytes32)",
+  "function COMPROMISED_REASON() view returns (string)",
+  "function issue(bytes32 certHash)",
+  "function issueBatch(bytes32 merkleRoot, uint32 size) returns (uint256 batchId)",
+  "function revoke(bytes32 certHash, string reason)",
+  "function revokeFromBatch(uint256 batchId, bytes32 certHash, bytes32[] proof, string reason)",
+  "function verify(address issuer, bytes32 certHash) view returns (uint8 status, address issuer_, uint64 issuedAt, string reason)",
+  "function verifyBatch(uint256 batchId, bytes32 certHash, bytes32[] proof) view returns (uint8 status, address issuer, uint64 issuedAt, string reason)",
+  "function batches(uint256 batchId) view returns (bytes32 merkleRoot, address issuer, uint64 issuedAt, uint32 size)",
+  "function batchCount() view returns (uint256)",
+  "function certificates(address issuer, bytes32 certHash) view returns (uint64 issuedAt)",
+  "function revocations(address issuer, bytes32 certHash) view returns (bool revoked, string reason)",
+  "function compromisedSince(address issuer) view returns (uint64)",
+  "function hasRole(bytes32 role, address account) view returns (bool)",
+  "event CertificateIssued(bytes32 indexed certHash, address indexed issuer)",
+  "event BatchIssued(uint256 indexed batchId, bytes32 merkleRoot, uint32 size, address indexed issuer)",
+  "event CertificateRevoked(bytes32 indexed certHash, address indexed revokedBy, string reason)",
+  "event IssuerCompromised(address indexed issuer, uint64 since)",
+  "error AlreadyIssued()",
+  "error AlreadyRevoked()",
+  "error EmptyBatch()",
+  "error EmptyRoot()",
+  "error InvalidProof()",
+  "error InvalidReason()",
+  "error InvalidSince()",
+  "error IssuerIsCompromised()",
+  "error NotOriginalIssuer()",
+  "error UnknownCertificate()",
+  "error AdminCannotBeIssuer()",
+  "error AccessControlUnauthorizedAccount(address account, bytes32 neededRole)",
+];
+
+const MULTISIG_ABI = [
+  "function THRESHOLD() view returns (uint256)",
+  "function propose(address target, bytes data) returns (uint256 id)",
+  "function approve(uint256 id)",
+  "function cancelApproval(uint256 id)",
+  "function getProposal(uint256 id) view returns (address target, bytes data, bool executed, uint256 approvalCount)",
+  "function getOwners() view returns (address[3])",
+  "function isOwner(address) view returns (bool)",
+  "function approvedBy(uint256 id, address owner) view returns (bool)",
+  "function proposalCount() view returns (uint256)",
+  "event Proposed(uint256 indexed id, address indexed proposer, address indexed target, bytes data)",
+  "event Approved(uint256 indexed id, address indexed owner)",
+  "event ApprovalCancelled(uint256 indexed id, address indexed owner)",
+  "event Executed(uint256 indexed id, address indexed target)",
+  "error AlreadyApproved()",
+  "error AlreadyExecuted()",
+  "error CallFailed()",
+  "error InvalidTarget()",
+  "error NotApproved()",
+  "error NotOwner()",
+  "error UnknownProposal()",
+];
+
+module.exports = { REGISTRY_ABI, MULTISIG_ABI };

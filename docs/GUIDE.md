@@ -12,7 +12,7 @@ We build **one variant**, a private blockchain, with two consensus protocols (Po
 
 | | Variant | Status |
 |---|---|---|
-| **A** | **Private consortium blockchain**: 3 Geth nodes, PoW and PoA (Clique). Main design of the project: typed nodes, consensus comparison, RPC filter. | **Networks and contract built**; apps planned |
+| **A** | **Private consortium blockchain**: 3 Geth nodes, PoW and PoA (Clique). Main design of the project: typed nodes, consensus comparison, RPC filter. | **Networks, contract, Merkle tooling and scripts built**; apps planned |
 | **B** | **Public network**: the same contract on a public Ethereum network, with issuers authorized by their keys | **Discussed in the report only** |
 | **C** | **Traditional centralized system**: Ministry database + signed PDFs + transparency log | **Discussed in the report only** |
 
@@ -86,21 +86,25 @@ diploma.pdf ──SHA-256──► hash                   received.pdf ──SHA
 │   └── MultiSig.sol            # 2-of-3 wallet (Ministry and University)
 ├── test/                       # Hardhat tests (8 required cases + extras)
 ├── scripts/
-│   ├── deploy.js               # two multisigs + registry, on pow / clique
-│   ├── lib/multisig.js         # propose, approve, readProposal
-│   ├── issue.js                # single issuance
-│   ├── issue-batch.js          # Merkle root issuance
-│   ├── revoke.js
-│   └── grant-issuer.js         # Ministry (ADMIN) grants ISSUER_ROLE
+│   ├── deploy.js               # two multisigs + registry, on pow / clique (and localhost)
+│   ├── check-deployment.js     # read-only check of a deployment
+│   ├── issue.js                # propose one diploma to the University multisig
+│   ├── issue-batch.js          # propose a class as one Merkle root, then write the proofs
+│   ├── revoke.js               # propose a revocation (single or batch diploma)
+│   ├── approve.js              # second owner: show, check, approve, run
+│   ├── make-diplomas.js        # generates the 12 fictitious PDFs of samples/diplomas/
+│   └── lib/                    # multisig.js (propose, approve), issuance.js, cli.js
 ├── merkle/
-│   ├── build-tree.js           # builds the tree + one JSON proof per diploma
-│   └── verify-proof.js
+│   ├── lib.js                  # hashes, tree, proofs, checks, verification (shared with the apps)
+│   ├── abi.js                  # the parts of the ABIs the scripts and the apps use
+│   ├── build-tree.js           # offline: each file, its hash, the root
+│   └── verify-proof.js         # recruiter check, read only through the RPC filter
 ├── apps/
 │   ├── issuer/                 # University app: pick PDFs, hash, issue, export proofs
 │   └── verifier/               # Recruiter app: static HTML + ethers.js
 ├── samples/
-│   ├── diplomas/               # fictitious diploma PDFs (≥ 10)
-│   └── proofs/                 # generated JSON proofs
+│   ├── diplomas/               # 12 fictitious diploma PDFs (FICTITIOUS - SPECIMEN)
+│   └── proofs/                 # example.json; <net>/batch-<id>/: one proof per PDF + tree.json
 ├── experiments/
 │   ├── consensus/              # block time, confirmation delay, CPU (scripts + CSV)
 │   ├── gas/                    # gasUsed: single vs. batch (scripts + CSV + chart)
@@ -494,7 +498,24 @@ The registry sees the multisig's **address** as the caller, so replacing a key d
 
 **Why double hashing:** it prevents an internal node from being passed off as a leaf (second-preimage attack on Merkle trees).
 
-The tree builder rejects **duplicate hashes** within a batch.
+The tree builder rejects **duplicate hashes** within a batch, and names the files that are the same. It also rejects an empty folder.
+
+**Tooling** (`merkle/lib.js`, shared by the scripts, the tests and later the apps; everything except reading files also works in a browser):
+
+| Function | Does |
+|---|---|
+| `hashFile`, `hashFolder` | SHA-256 of a PDF as `bytes32`; every `.pdf` of a folder, sorted by name |
+| `buildTree(entries)` | `StandardMerkleTree.of(..., ["bytes32"])`; refuses an empty list and duplicates |
+| `makeProof`, `makeProofs` | one JSON proof per diploma, in exactly the format of `samples/proofs/example.json` (§7.1) |
+| `checkProof` | the PDF hash equals `certHash`; `chainId`, `contractAddress` and `issuer` equal **our** config (the file is never trusted) |
+| `verifyDiploma` | the checks, then `verify(issuer, hash)` or `verifyBatch`; a network error is thrown, never turned into a status |
+| `explainError` | contract errors (also through the multisig) and network errors in plain words |
+
+```bash
+node merkle/build-tree.js samples/diplomas    # offline: prints each file and its hash, then the root; sends nothing
+```
+
+For the 12 sample diplomas the root is `0x5e7ecc22af8f80e3daf23cf86a7195c2f07e1f73170f41dcc98033741c40a7e6`. The PDFs were made by `node scripts/make-diplomas.js` (pdf-lib, invented names, "FICTITIOUS - SPECIMEN" on every page, no logo, no signature). It refuses to run if a PDF exists, because a new PDF would have a new hash. `.gitattributes` marks `*.pdf` as binary so that Git never changes their bytes.
 
 ---
 
@@ -502,11 +523,27 @@ The tree builder rejects **duplicate hashes** within a batch.
 
 **Stack:** JavaScript (Node.js + ethers.js v6), chosen for consistency with Hardhat, browser-native SHA-256 (WebCrypto) and a single language across the team.
 
-### 7.1 Issuance app (University)
+### 7.1 Issuance (University): scripts now, app later
 
-1. Select diploma PDFs → compute SHA-256.
-2. **Single:** `issue(hash)`. **Batch:** build the tree → `issueBatch(root, size)`.
-3. Generate **one JSON proof per diploma**:
+The issuer in the registry is the **University multisig**, so no single key can issue. Every script **proposes** a registry call as one owner (`--as`, default `university-issuer`), and a **different** owner approves it with `scripts/approve.js`. The second approval runs the call. `--approve-with <owner>` does both on one machine, for a demo only.
+
+```bash
+node scripts/issue.js <pdf> --network <net>                        # one diploma: propose issue(hash)
+node scripts/issue-batch.js <folder> --network <net>               # a class: propose issueBatch(root, size)
+node scripts/revoke.js <pdf> --reason <code> --network <net> [--proof <proof.json>]
+node scripts/approve.js <id> --as university-2 --network <net> [--pdfs <folder> | --pdf <file>]
+node scripts/issue-batch.js --proofs-for <batchId> --network <net> [--pdfs <folder>]   # rebuild proofs
+```
+
+`<net>` is `pow`, `clique` or `localhost`. Transactions go to the University node and wait for **3 confirmations** on `pow`/`clique` (D10), 1 on `localhost`. Owner keys are picked **by name** with `getWallet` and checked against `config/accounts.json`; on `localhost` the test accounts are used, in the order of `deploy.js`.
+
+- **Checked before anything is sent.** Each call is first simulated as the multisig (`eth_call` with `from` = University multisig). A call that would fail (`AlreadyIssued`, `AlreadyRevoked`, `UnknownCertificate`, `InvalidReason`…) stops the script with a clear message, so no useless proposal is created. The reason must be `corrected`, `fraud`, `error` or `withdrawn`.
+- **The approver sees and checks what it signs.** `approve.js` decodes the proposal (`issueBatch(root 0x…, 12 diplomas)`, `revoke(0x…, "fraud")`…). For a batch, `--pdfs` is required: the root rebuilt from those PDFs must equal the proposed root, otherwise it **refuses**. For one diploma, `--pdf` checks the hash. A proposer cannot approve its own proposal, and a proposal that does not target the registry is refused.
+- **The tree is saved before sending.** `issue-batch.js` writes `samples/proofs/<net>/pending/<root>.json` before proposing. The run that executes the batch reads `batchId` from the `BatchIssued` event and writes one proof per PDF into `samples/proofs/<net>/batch-<id>/`, plus `tree.json`. **Existing proofs are never overwritten** (an identical one is kept). After a problem, `--proofs-for <batchId>` rebuilds them from the saved tree or from `--pdfs`.
+- **Revocation** targets one diploma: `revoke` for a diploma issued individually, `revokeFromBatch` when `--proof` gives its JSON proof (checked against our config first).
+- Contract errors are explained in plain words, including those returned through the multisig.
+
+One JSON proof per diploma (format fixed on Day 0, `samples/proofs/example.json`). `issuer` is the University multisig:
 
 ```json
 {
@@ -521,16 +558,37 @@ The tree builder rejects **duplicate hashes** within a batch.
 }
 ```
 
-### 7.2 Verification app (Recruiter)
+The issuer application (pick PDFs, hash, issue, export proofs) will reuse `merkle/lib.js` and `scripts/lib/issuance.js`.
 
-Static HTML + ethers.js, talking **only** to the RPC filter of the Verifier node.
+### 7.2 Verification (Recruiter): script now, app later
 
-1. Select the PDF, hashed **in the browser** (the file is never uploaded).
-2. Optionally load the JSON proof (batch diplomas).
-3. Check that `chainId` and `contractAddress` in the JSON **match the app's own configuration**.
-4. Call `verify(issuer, hash)` or `verifyBatch`. For `verify`, the recruiter picks the university from the app's **list of known issuers** (or the `issuer` of the JSON proof, which must be in that list). The **root is always read on-chain**, never taken from the JSON.
-   - **Do not trust one node:** ask the filters in front of two nodes (for example the Verifier and a second read-only node run by the other institution) and show a warning if the answers differ.
-5. Show the result: ✅ **Valid** · ⚠️ **Revoked** (+ reason) · ❌ **Unknown / invalid**. Also show the **issuer address** and check it against the list of known issuers.
+```bash
+node merkle/verify-proof.js <pdf> [proof.json] --network <net> [--issuer <address>]
+```
+
+Read only: no key, no transaction, no gas. On `pow` and `clique` it talks **only** to the RPC filter of the Verifier (`verifierFilter` in `config/networks.json`), and checks first that the node is on the expected chain.
+
+1. The PDF is hashed locally (the file is never sent anywhere).
+2. With a proof: the hash must equal `certHash`; `chainId`, `contractAddress` and `issuer` must equal **our** `config/` and `deployments/` files. The known issuer is `universityMultisig` of `deployments/<net>.json`. If a check fails, nothing is called.
+3. Without a proof: `verify(issuer, hash)`, issuer = the University multisig (or `--issuer`). With a proof: `verifyBatch(batchId, hash, proof)`. The **root is the one stored in the contract**; the root written in the file is only compared and reported, never used.
+4. Result: **VALID** · **REVOKED** (+ reason) · **UNKNOWN / INVALID** (+ why), with the issuer and the date. Exit code 0, 1, 2 (usage), or **3 for a network error**, which is always shown as an error and never as "invalid".
+
+The verifier application (static HTML + ethers.js) will reuse `merkle/lib.js`. It should also **not trust one node**: ask the filters in front of two nodes and warn if the answers differ.
+
+### 7.3 Tests
+
+`test/merkle.test.js`: 29 tests on the Hardhat network, with the 12 sample diplomas, the same code as the scripts and the version 3 deployment.
+
+| Group | Cases |
+|---|---|
+| `merkle/lib.js` | `abi.js` matches the compiled contracts · SHA-256 of a file · empty list and duplicates (files named) rejected · proofs in exactly the `example.json` format |
+| Batch of 12 | issued as batch 1, 12 proofs written · **all 12 Valid** · rejected: **modified PDF**, **modified proof**, **another student's proof**, **wrong chainId**, **wrong contract address**, unknown issuer, a forged root in the file, unknown batch · a revoked diploma reads Revoked with its reason, the other 11 stay Valid |
+| One diploma | Valid with `verify(issuer, hash)`, Unknown for another issuer, Revoked after `revoke` |
+| Two owners | one approval issues nothing · a non-owner cannot propose · the proposer cannot approve · wrong PDFs or wrong folder refused by the approver · a failing call is stopped before any proposal · invalid reason refused by the script and the contract · a registry error returned through the multisig is explained |
+| Files | tree saved before sending, even if the proposal fails · a proof is never overwritten · `--proofs-for` rebuilds identical proofs |
+| Errors | a network error is thrown, never Unknown or Invalid |
+
+The whole flow was also run on a local `npx hardhat node`: batch, single, revocations, refusals and verification, and the read path through the real `filter.js` with `ALLOWED_CALL_TO` (only the registry is readable through it).
 
 ---
 
@@ -664,6 +722,17 @@ Full table in `docs/stride.md` (category · consequences · existing protections
 | 6 | Modified Merkle proof is rejected | A | Session A-I2, video |
 | 7 | Stopped node resyncs after restart | A | Session A-I3, video |
 | 8 | Network partition + reconnection, reorgs analyzed | A | Session A-I3, video |
+
+Scenarios 1 to 6 with the scripts (`<net>` = `pow` or `clique`; replace `<id>` by the proposal id printed):
+
+| # | Command | Expected |
+|---|---|---|
+| 1 | `node scripts/issue.js <pdf> --network <net>`, then `approve.js <id> --pdf <pdf>`; `node merkle/verify-proof.js <pdf> --network <net>` | VALID, read through the Verifier's filter |
+| 2 | `verify-proof.js` with a modified copy of the PDF | UNKNOWN / INVALID |
+| 3 | `node scripts/revoke.js <pdf> --reason fraud --network <net>` + `approve.js`, then `verify-proof.js` | REVOKED, reason fraud |
+| 4 | `node scripts/issue.js <pdf> --as outsider …` (not an owner), or one owner alone | refused (`outsider` is not a University owner); one approval issues nothing |
+| 5 | `node scripts/issue-batch.js samples/diplomas --network <net>` + `approve.js <id> --pdfs samples/diplomas`, then `verify-proof.js <pdf> samples/proofs/<net>/batch-<id>/<name>.json` | VALID |
+| 6 | `verify-proof.js` with one hash of `proof` changed, or another student's proof | UNKNOWN / INVALID |
 
 Demo video: **≤ 5 minutes**, all 8 scenarios.
 
