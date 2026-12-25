@@ -1,0 +1,41 @@
+$ node merkle/build-tree.js samples/diplomas
+0xb2e00d5059670f94bf553a44bbe8aa890b41d04ed0e42eb8426579f9751db122  diploma-01.pdf
+0xbf64d7703f569f8479924f5894ad9fac1efb6e44acd9c6f0e18e4988653fbe0a  diploma-02.pdf
+0xc519a6b6c565f9c3f99211b735edeaa76bf81b3a7441fe48643fca7ac0258d15  diploma-03.pdf
+0xbf15f952199958404d9bc7f05413dc9f5d0465f63750b4502c370790f0ff2cb5  diploma-04.pdf
+0x6b8ca2368af6a9eef3a4a6d456e16a6250106d915b5da457e4f1ca3690cbd128  diploma-05.pdf
+0xd4316d4d2aa958511c81a8bff0691ef1bc39a108df79bc6d1a8641a0e7394f79  diploma-06.pdf
+0x0fb6907552727794980fc38b3a49e23c88428af084f73082d9bc1823bda8a865  diploma-07.pdf
+0xdce6f3767eb6aed9e109bb5be76fabc1d0b05ff13d587c1ae3d19e5259ad3454  diploma-08.pdf
+0x6cea7707063eceb93722573bca61030a68f2061fda19628f2c08e9707f56b130  diploma-09.pdf
+0xcd1802d47a457965369ea596b2a3308c9376e5d738e648305db8140c8ebf7804  diploma-10.pdf
+0x85eaee8f01869e06c23ea9112807f0a398cbeb74ada9ef727c45ca9e3855672f  diploma-11.pdf
+0x22c31b38fc42364b226f45f94c9dcd211f41833b28b87a7bfce1003f3a7695ed  diploma-12.pdf
+
+12 diplomas
+Merkle root: 0x5e7ecc22af8f80e3daf23cf86a7195c2f07e1f73170f41dcc98033741c40a7e6
+
+$ node scripts/issue-batch.js samples/diplomas --network pow
+network pow (http://127.0.0.1:8042), registry 0x4fa05C979D93B744976de080C308db893B5eA972
+University multisig 0x44cCD1112083F2Ea5fE43ebf5a70817a9368300A
+
+0xb2e00d5059670f94bf553a44bbe8aa890b41d04ed0e42eb8426579f9751db122  diploma-01.pdf
+0xbf64d7703f569f8479924f5894ad9fac1efb6e44acd9c6f0e18e4988653fbe0a  diploma-02.pdf
+0xc519a6b6c565f9c3f99211b735edeaa76bf81b3a7441fe48643fca7ac0258d15  diploma-03.pdf
+0xbf15f952199958404d9bc7f05413dc9f5d0465f63750b4502c370790f0ff2cb5  diploma-04.pdf
+0x6b8ca2368af6a9eef3a4a6d456e16a6250106d915b5da457e4f1ca3690cbd128  diploma-05.pdf
+0xd4316d4d2aa958511c81a8bff0691ef1bc39a108df79bc6d1a8641a0e7394f79  diploma-06.pdf
+0x0fb6907552727794980fc38b3a49e23c88428af084f73082d9bc1823bda8a865  diploma-07.pdf
+0xdce6f3767eb6aed9e109bb5be76fabc1d0b05ff13d587c1ae3d19e5259ad3454  diploma-08.pdf
+0x6cea7707063eceb93722573bca61030a68f2061fda19628f2c08e9707f56b130  diploma-09.pdf
+0xcd1802d47a457965369ea596b2a3308c9376e5d738e648305db8140c8ebf7804  diploma-10.pdf
+0x85eaee8f01869e06c23ea9112807f0a398cbeb74ada9ef727c45ca9e3855672f  diploma-11.pdf
+0x22c31b38fc42364b226f45f94c9dcd211f41833b28b87a7bfce1003f3a7695ed  diploma-12.pdf
+
+12 diplomas, Merkle root 0x5e7ecc22af8f80e3daf23cf86a7195c2f07e1f73170f41dcc98033741c40a7e6
+Tree saved BEFORE sending: samples\proofs\pow\pending\0x5e7ecc22af8f80e3daf23cf86a7195c2f07e1f73170f41dcc98033741c40a7e6.json
+Proposal 1 created by university-issuer (1 approval of 2)
+
+Proposal 1 waits for a second owner. On the machine of that owner:
+  node scripts/approve.js 1 --as university-2 --pdfs samples/diplomas --network pow
+(exit 0)

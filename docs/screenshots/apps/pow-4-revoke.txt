@@ -1,0 +1,31 @@
+$ node scripts/revoke.js samples/diplomas/diploma-05.pdf --reason cheating --proof samples/proofs/pow/batch-1/diploma-05.json --network pow   (not an allowed reason)
+network pow (http://127.0.0.1:8042), registry 0x4fa05C979D93B744976de080C308db893B5eA972
+Error: Invalid reason "cheating": use one of corrected, fraud, error, withdrawn.
+(exit 1)
+
+$ node scripts/revoke.js samples/diplomas/diploma-05.pdf --reason fraud --proof samples/proofs/pow/batch-1/diploma-05.json --network pow
+network pow (http://127.0.0.1:8042), registry 0x4fa05C979D93B744976de080C308db893B5eA972
+diploma-05.pdf  SHA-256 0x6b8ca2368af6a9eef3a4a6d456e16a6250106d915b5da457e4f1ca3690cbd128
+batch diploma: batch 1, reason "fraud"
+Proposal 3 created by university-issuer (1 approval of 2)
+
+Proposal 3 waits for a second owner. On the machine of that owner:
+  node scripts/approve.js 3 --as university-2 --pdf samples/diplomas/diploma-05.pdf --network pow
+(exit 0)
+
+$ node scripts/approve.js 3 --as university-2 --pdf samples/diplomas/diploma-05.pdf --network pow
+network pow (http://127.0.0.1:8042), University multisig 0x44cCD1112083F2Ea5fE43ebf5a70817a9368300A
+Proposal 3: revokeFromBatch(batch 1, 0x6b8ca2368af6a9eef3a4a6d456e16a6250106d915b5da457e4f1ca3690cbd128, proof of 4 hashes, "fraud")
+  approvals so far: 1 (university-issuer)
+  checked: diploma-05.pdf has the proposed hash
+Approved by university-2.
+Executed in block 1235 (gasUsed 156635):
+  CertificateRevoked(0x6b8ca2368af6a9eef3a4a6d456e16a6250106d915b5da457e4f1ca3690cbd128, by 0x44cCD1112083F2Ea5fE43ebf5a70817a9368300A, "fraud")
+(exit 0)
+
+$ node scripts/revoke.js samples/diplomas/diploma-05.pdf --reason error --proof samples/proofs/pow/batch-1/diploma-05.json --network pow   (already revoked)
+network pow (http://127.0.0.1:8042), registry 0x4fa05C979D93B744976de080C308db893B5eA972
+diploma-05.pdf  SHA-256 0x6b8ca2368af6a9eef3a4a6d456e16a6250106d915b5da457e4f1ca3690cbd128
+batch diploma: batch 1, reason "error"
+Error: revokeFromBatch would fail, nothing was sent: This diploma is already revoked.
+(exit 1)

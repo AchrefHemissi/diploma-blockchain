@@ -1,0 +1,12 @@
+Scenario 7 on PoW: stop the Verifier, the chain goes on, restart it, it catches up (2026-12-25 22:16:53 UTC)
+before   university: 1239 0x658f4d574b27c49f2f625909993b3fd64a0432e70717a82db657239f298a0ed8
+before   ministry: 1239 0x658f4d574b27c49f2f625909993b3fd64a0432e70717a82db657239f298a0ed8
+before   verifier: 1239 0x658f4d574b27c49f2f625909993b3fd64a0432e70717a82db657239f298a0ed8
+22:16:54 docker stop pow-verifier
++45 s    university: 1243 0xb177a611bdd8bf429d14580455e898b78f4e8f624ebbec26f2efa1bb35d58d4d   (verifier stopped)
++45 s    ministry: 1243 0xb177a611bdd8bf429d14580455e898b78f4e8f624ebbec26f2efa1bb35d58d4d   (verifier stopped)
+22:17:41 docker start pow-verifier
+caught up after 10.6 s (including the Geth start)
+after    university: 1245 0xc9ba4d51d3adaf10d303a9f603b640a1de44460fb60710baeaa6863239117c87
+after    ministry: 1245 0xc9ba4d51d3adaf10d303a9f603b640a1de44460fb60710baeaa6863239117c87
+after    verifier: 1245 0xc9ba4d51d3adaf10d303a9f603b640a1de44460fb60710baeaa6863239117c87

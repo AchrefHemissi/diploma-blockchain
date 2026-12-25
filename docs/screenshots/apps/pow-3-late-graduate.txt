@@ -1,0 +1,19 @@
+$ node scripts/issue.js samples/late-graduate/diploma-13.pdf --network pow
+network pow (http://127.0.0.1:8042), registry 0x4fa05C979D93B744976de080C308db893B5eA972
+University multisig 0x44cCD1112083F2Ea5fE43ebf5a70817a9368300A
+diploma-13.pdf  SHA-256 0xae71af9c07fd0a91c00db692ec286939193ebc098b85b10e597f251b2f8e71bb
+Proposal 2 created by university-issuer (1 approval of 2)
+
+Proposal 2 waits for a second owner. On the machine of that owner:
+  node scripts/approve.js 2 --as university-2 --pdf samples/late-graduate/diploma-13.pdf --network pow
+(exit 0)
+
+$ node scripts/approve.js 2 --as university-3 --pdf samples/late-graduate/diploma-13.pdf --network pow
+network pow (http://127.0.0.1:8042), University multisig 0x44cCD1112083F2Ea5fE43ebf5a70817a9368300A
+Proposal 2: issue(0xae71af9c07fd0a91c00db692ec286939193ebc098b85b10e597f251b2f8e71bb)  - one diploma
+  approvals so far: 1 (university-issuer)
+  checked: diploma-13.pdf has the proposed hash
+Approved by university-3.
+Executed in block 1227 (gasUsed 104867):
+  CertificateIssued(0xae71af9c07fd0a91c00db692ec286939193ebc098b85b10e597f251b2f8e71bb, issuer 0x44cCD1112083F2Ea5fE43ebf5a70817a9368300A)
+(exit 0)
