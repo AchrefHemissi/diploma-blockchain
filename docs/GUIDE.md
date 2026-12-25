@@ -106,7 +106,8 @@ diploma.pdf ──SHA-256──► hash                   received.pdf ──SHA
 │   └── verifier/               # Recruiter app: static page (index.html, main.js, core.js), built into dist/
 ├── samples/
 │   ├── diplomas/               # 12 fictitious diploma PDFs (FICTITIOUS - SPECIMEN): the class
-│   ├── late-graduate/          # diploma-13.pdf: issued individually after the class
+│   ├── diplomas-b/             # group B: a class of 10 of another department (second demo)
+│   ├── late-graduate/          # diploma-13.pdf and diploma-24.pdf: issued individually after their class
 │   ├── tampered/               # a 1-byte modified PDF and modified proofs (scenarios 2 and 6)
 │   └── proofs/                 # example.json; <net>/batch-<id>/: one proof per PDF + tree.json
 ├── experiments/
@@ -117,9 +118,9 @@ diploma.pdf ──SHA-256──► hash                   received.pdf ──SHA
 │   ├── GUIDE.md                # this file
 │   ├── bibliography.md         # Blockcerts, EBSI, ≥ 3 scientific references
 │   ├── stride.md
-│   ├── demo/demo.mp4           # demo video: the 8 validation scenarios on Clique
+│   ├── demo/demo.mp4           # demo video: the 8 validation scenarios on Clique, French voice-over
 │   └── screenshots/            # admin.peers, sync, RPC filter, contract, apps/ (issuance on PoW and Clique)
-├── tools/demo/                 # records the demo video (headless Chrome) and assembles it
+├── tools/demo/                 # records the demo video (headless Chrome, voice-over) and assembles it
 ├── hardhat.config.js
 ├── package.json
 └── .env.example                # key folder and account names — NEVER commit .env
@@ -756,6 +757,9 @@ All 8 scenarios of the assignment were run on **both real networks** (25 Decembe
 | Batch 1: the class of 12, one Merkle root `0x5e7e…a7e6` | block 1219 | block 2175 |
 | `issue`: the late graduate (diploma-13) | block 1227 | block 2184 |
 | `revokeFromBatch`: diploma-05, `fraud` | block 1235 | block 2193 |
+| Batch 2: group B, 10 diplomas (`samples/diplomas-b/`), root `0xeab3…1704` | – | block 2266 |
+| `issue`: group B's late graduate (diploma-24) | – | block 2278 |
+| `revokeFromBatch`: diploma-18, `fraud` | – | block 2290 |
 
 | # | Scenario | Result (PoW and Clique) | Evidence |
 |---|---|---|---|
@@ -783,7 +787,7 @@ After the issuance, `check.sh` ended with `ALL CHECKS PASSED` on both networks (
 | 7 | `docker stop <net>-verifier`, wait, `docker start <net>-verifier`, compare `eth.getBlock("latest")` on the 3 nodes (or `experiments/resilience/t1-verifier-stop.sh`) |
 | 8 | `experiments/resilience/t3-split-reconnect.sh` |
 
-**Demo video:** [`docs/demo/demo.mp4`](demo/demo.mp4), 2 min 28 s, Clique. `tools/demo/record.js` drove the two apps in headless Chrome on the real network (scenarios 1, 2, 3, 5, 6 and the two-owner rule), with a caption per scenario; scenarios 4, 7 and 8 are shown as slides with the real terminal outputs. `tools/demo/make-video.js` assembled the frames at their real timing; the 102 s spent waiting for confirmations were shortened, as the captions say. It has no narration.
+**Demo video:** [`docs/demo/demo.mp4`](demo/demo.mp4), **4 min 44 s**, 1920×1080, Clique, with a **French voice-over**. It was recorded with group B (batch 2, diploma-24, diploma-18 in the table above), because the first class was already issued. `tools/demo/record.js` plays the two apps in headless Chrome like a person: a visible pointer that glides to each button, real mouse clicks, files picked in an explorer panel (click, Shift+click) and dragged onto the drop zones (real drops), smooth scrolling and highlights, with a caption per scenario. Scenarios 4, 7 and 8 are slides with the real terminal outputs. The voice-over is generated offline with the Windows speech engine (`tools/demo/voice.ps1`, text in `tools/demo/narration.json`), and each step waits for its sentence. `tools/demo/make-video.js` assembles the frames at their real timing and places each sentence at its step; the six confirmation waits (about 17 s each) are shortened, as the captions say. Evidence of this run: `docs/screenshots/apps/clique-v2-*.png` and `clique-v2-demo-log.txt`; proofs in `samples/proofs/clique/batch-2/`.
 
 ---
 

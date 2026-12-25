@@ -116,6 +116,8 @@ Transaction & PoW (scripts) & Clique (issuer app) \\
 Batch 1: the class of 12, one root (152\,093 gas for the approval) & block 1219 & block 2175 \\
 \texttt{issue}: the late graduate & block 1227 & block 2184 \\
 \texttt{revokeFromBatch}: diploma 05, reason \texttt{fraud} & block 1235 & block 2193 \\
+Batch 2: group B, 10 diplomas (demo video) & -- & block 2266 \\
+\texttt{issue} and \texttt{revokeFromBatch} of group B (demo video) & -- & blocks 2278, 2290 \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -143,6 +145,6 @@ Batch 1: the class of 12, one root (152\,093 gas for the approval) & block 1219 
 \end{tabularx}
 \end{table}
 
-After the issuance, \fpath{check.sh} passed on both networks. The proofs of both batches are in \fpath{samples/proofs/}. The demo video (\fpath{docs/demo/demo.mp4}, 2 min 28 s) shows the scenarios on Clique. A script drove the two applications in a headless browser, with a caption per scenario. Scenarios 4, 7 and 8 appear as slides with the real terminal outputs. The confirmation waits are shortened.
+After the issuance, \fpath{check.sh} passed on both networks. The proofs of both batches are in \fpath{samples/proofs/}. The demo video (\fpath{docs/demo/demo.mp4}, 4 min 44 s, French voice-over) shows the scenarios on Clique with a second class (group B), the first being already issued. A script played both applications like a person (pointer, clicks, files dragged from an explorer panel); scenarios 4, 7 and 8 are slides with the real outputs, and the confirmation waits are shortened.
 
-Rehearsing the video on a local node found one more bug in the issuer page. A slow reload of the proposal list could wipe the PDF just selected by the second owner, and the approval of a single diploma then went through without its hash check, because that PDF was optional. The application now requires the PDF for every approval, on the page and on the server, and only the latest reload redraws the list.
+Rehearsing the recordings found two more bugs, now fixed. A slow reload of the proposal list could wipe the PDF just selected by the second owner, so a single approval went through without its hash check: every approval in the application now requires its PDF. And \emph{Clear} on the verifier page also reset the network menu: it now keeps the chosen network.
