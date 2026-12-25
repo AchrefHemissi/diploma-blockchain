@@ -1,0 +1,24 @@
+network clique, registry 0x5E5903Bcb2de9Cd30AE8126Ab2896288c43E2ef9
+issue(0xae71af9c07fd0a91c00db692ec286939193ebc098b85b10e597f251b2f8e71bb)  - diploma-13.pdf, simulated with eth_call, nothing is sent
+
+outsider (no role)
+  0xBFdF6A750a519a575458a4232dea08dF1465573D
+  REFUSED: AccessControlUnauthorizedAccount - This account does not have the required role (only the University multisig holds ISSUER_ROLE).
+
+university-issuer alone (one owner, not the issuer)
+  0x5968fEC6E470A4a9b1692867F833714647d244E7
+  REFUSED: AccessControlUnauthorizedAccount - This account does not have the required role (only the University multisig holds ISSUER_ROLE).
+
+ministry-admin (an owner of the admin)
+  0x2881cFa845743be83b15A5D91e730B3559462F59
+  REFUSED: AccessControlUnauthorizedAccount - This account does not have the required role (only the University multisig holds ISSUER_ROLE).
+
+Ministry multisig (the admin)
+  0x4fa05C979D93B744976de080C308db893B5eA972
+  REFUSED: AccessControlUnauthorizedAccount - This account does not have the required role (only the University multisig holds ISSUER_ROLE).
+
+University multisig (the issuer, after 2 approvals)
+  0xb5a6d4894123Cdbc684709F675D886E5B7687A8B
+  ACCEPTED: this account could issue
+
+As expected: only the University multisig is accepted.

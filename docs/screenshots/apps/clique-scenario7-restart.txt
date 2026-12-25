@@ -1,0 +1,12 @@
+Scenario 7 on Clique: stop the Verifier, the chain goes on, restart it, it catches up (2026-12-25 21:52:09 UTC)
+before   university: 2049 0x96b15b8932b13b78952701e83f5605a24438d601b433aef7ac49544869695e16
+before   ministry: 2049 0x96b15b8932b13b78952701e83f5605a24438d601b433aef7ac49544869695e16
+before   verifier: 2049 0x96b15b8932b13b78952701e83f5605a24438d601b433aef7ac49544869695e16
+21:52:11 docker stop clique-verifier
++30 s    university: 2055 0x15868c7ec33032710606f5463c7fe5f2d04f6f0e3887a4ded25358a754633885   (verifier stopped)
++30 s    ministry: 2055 0x15868c7ec33032710606f5463c7fe5f2d04f6f0e3887a4ded25358a754633885   (verifier stopped)
+21:52:43 docker start clique-verifier
+caught up after 10.7 s
+after    university: 2059 0x210fff009ab251e91d97b9b1fd5b1cf4201488e27a6461adbc7885fb2a533d20
+after    ministry: 2059 0x210fff009ab251e91d97b9b1fd5b1cf4201488e27a6461adbc7885fb2a533d20
+after    verifier: 2059 0x210fff009ab251e91d97b9b1fd5b1cf4201488e27a6461adbc7885fb2a533d20

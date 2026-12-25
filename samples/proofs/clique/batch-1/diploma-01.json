@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "batchId": 1,
+  "certHash": "0xb2e00d5059670f94bf553a44bbe8aa890b41d04ed0e42eb8426579f9751db122",
+  "proof": [
+    "0xde5e501f7624979195ef03b6b3aa448e8bb46b1be5d9a4c48f243707b9414421",
+    "0x67befee4e52e8208bfb9debdc0fe9812d875b2e910a0e245ca952b41e78024f1",
+    "0x656b1b556be0a95d7f647ba2d2076ea1400c938600c1d44672ac228405f744b8"
+  ],
+  "merkleRoot": "0x5e7ecc22af8f80e3daf23cf86a7195c2f07e1f73170f41dcc98033741c40a7e6",
+  "contractAddress": "0x5E5903Bcb2de9Cd30AE8126Ab2896288c43E2ef9",
+  "chainId": 43,
+  "issuer": "0xb5a6d4894123Cdbc684709F675D886E5B7687A8B"
+}
