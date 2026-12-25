@@ -46,13 +46,13 @@ Level & University & Ministry & Verifier \\
 Network, PoW & Miner & Miner & Non-mining node: receives and checks every block \\
 Network, Clique & Signer & Signer (independent witness) & Non-signer: reads and checks every block \\
 Contract: issue, revoke & \texttt{ISSUER\_ROLE} & --- & --- \\
-Contract: governance & --- & \texttt{DEFAULT\_ADMIN\_ROLE} (deployer): grants and revokes \texttt{ISSUER\_ROLE} & --- \\
+Contract: governance & --- & \texttt{DEFAULT\_ADMIN\_ROLE} (deployer, the only admin): grants and revokes \texttt{ISSUER\_ROLE}, cannot issue & --- \\
 Public access & --- & --- & Read only, through the RPC filter \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-The contract roles are part of the design. The contract itself is not written yet (\cref{sec:design}).
+The contract enforces these roles (\cref{sec:contract}). One account can never hold both contract roles.
 
 \subsection{Why the Ministry is a signer}
 

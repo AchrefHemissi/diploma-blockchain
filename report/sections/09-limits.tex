@@ -12,7 +12,7 @@
   \item \textbf{Old Geth.} Geth 1.11.6 is needed for PoW and Clique. Newer versions removed both \cite{geth112,geth114}, so this client receives no security updates.
   \item \textbf{PoW on a tiny network.} The PoW result describes cost and behavior at low difficulty with two miners. It is not a security result.
   \item \textbf{Single-host timers.} The WSL2 timers ran about 3\,\% fast, and the real-time clock jumped once during the campaign (\cref{sec:results}).
-  \item \textbf{Missing parts.} The contract, the Merkle tooling, the applications, the contract tests and the gas measurements are not in this version of the report (\cref{sec:design,sec:functional,sec:results}).
+  \item \textbf{Missing parts.} The Merkle tooling, the applications and the gas measurements are not in this version of the report. The contract and its tests are, but the contract has only been tested on the Hardhat network, not deployed on PoW or Clique (\cref{sec:contract,sec:contract-tests,sec:results}).
 \end{itemize}
 
 \subsection{Limits of the approach}
@@ -20,6 +20,11 @@
 \begin{itemize}
   \item \textbf{The hash checks the file, not its content.} A re-saved, re-exported or scanned genuine PDF has another hash and fails.
   \item \textbf{A valid hash does not prove identity.} Anyone who holds a genuine PDF can present it.
+  \item \textbf{A stolen issuer key forges convincingly.} Until the Ministry removes its role, it issues diplomas that verify as genuine under the University's address, and can revoke real ones. Revocations cannot be undone.
+  \item \textbf{A stolen admin key} can still give the issuer role to an account it controls, or remove the University's role. The handover delay protects only the admin role itself.
+  \item \textbf{Revocation reasons are public and permanent.} The contract cannot stop an issuer from writing a name in the reason. ``Codes only'' is a rule for the operators.
+  \item \textbf{No pause, no upgrade.} A bug means a new contract at a new address.
+  \item \textbf{The verifier trusts the node that answers.} A compromised node can return any status. Asking two independent nodes reduces this risk.
   \item \textbf{Operational cost.} Every institution must run a node, manage keys and learn new tools.
 \end{itemize}
 

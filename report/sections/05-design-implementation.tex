@@ -39,8 +39,45 @@ First, the filter forwards a rebuilt request, not the received one. Geth's JSON 
 
 Second, a refused call is still an HTTP 200 response: the refusal is in the JSON-RPC error. A client must check the error code, not only the HTTP status.
 
+Third, once the contract is deployed, \texttt{eth\_call} may only target the registry. The setting is \texttt{ALLOWED\_CALL\_TO}, and \fpath{start.sh} fills it from the deployment file of the network. A call without a target would run arbitrary code on the Verifier. A call to another address, or one with state overrides, is refused with $-32602$. The call object is rebuilt with only \texttt{to} and \texttt{data}, for the same reason as the request.
+
 Prototype limits: the port is bound to \texttt{127.0.0.1}. Through Docker Desktop, all host clients reach the filter with the same source address, so the per-IP rate limit acts as one shared limit. There is no TLS and no authentication, and the rate limit is lost when the filter restarts.
 
-\subsection{Smart contract, Merkle tree and applications}
+\subsection{Smart contract}
+\label{sec:contract}
 
-\todo{Write after the contract exists: the \texttt{CertificateRegistry} contract (roles, \texttt{issue}, \texttt{issueBatch}, \texttt{revoke}, \texttt{verify}), the Merkle convention (OpenZeppelin double-hashed leaves, sorted pairs), the issuer application and the verifier application. The design is in the project README, sections 5 to 7. Nothing in this subsection is built yet at the time of writing.}
+\begin{sloppypar}
+The contract (\fpath{contracts/CertificateRegistry.sol}) implements the interface of \fpath{ICertificateRegistry.sol}. It uses two OpenZeppelin~5 modules, \texttt{AccessControl\allowbreak DefaultAdminRules} for the roles and \texttt{MerkleProof} for the proofs. It is compiled with Solidity 0.8.24 for the \texttt{paris} EVM version, because our networks do not support \texttt{PUSH0}. \Cref{tab:contract} lists its functions.
+\end{sloppypar}
+
+\begin{table}[H]
+\centering
+\caption{Functions of \texttt{CertificateRegistry}.}
+\label{tab:contract}
+% source: contracts/ICertificateRegistry.sol, contracts/CertificateRegistry.sol
+\begin{tabularx}{\textwidth}{@{}p{4.6cm}p{3.0cm}X@{}}
+\toprule
+Function & Who may call & Effect \\
+\midrule
+\texttt{issue(hash)} & \texttt{ISSUER\_ROLE} & Records the hash for the caller with the block time. Refused if the caller already issued it. \\
+\texttt{issueBatch(root, size)} & \texttt{ISSUER\_ROLE} & Records a Merkle root under a new id (from 1). Refused for a zero root or a size of 0. \\
+\texttt{revoke(hash, reason)} & \texttt{ISSUER\_ROLE}, original issuer & Adds the hash to the caller's revocation list with the reason. \\
+\texttt{revokeFromBatch(id, hash, proof, reason)} & \texttt{ISSUER\_ROLE}, issuer of the batch & Checks the proof against the stored root, then revokes that one diploma. \\
+\texttt{verify(issuer, hash)} & anyone, free & Unknown, Valid or Revoked, with the issuer, the date and the reason. \\
+\texttt{verifyBatch(id, hash, proof)} & anyone, free & The same for a batch diploma. The root is read from the contract. \\
+\texttt{grantRole}, \texttt{revokeRole} & admin & Adds or removes a university. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Records per issuer.} Single diplomas, batches and revocations are all stored per issuer. In the first version of the interface, single diplomas were stored by hash only. A university that copied another one's hash, for example from its pending transaction, could then issue it first: the real issuer was refused and the registry showed the copier as issuer. In the current version, \texttt{verify} takes the issuer, which the verifier application takes from its list of known issuers. A copied hash never blocks or replaces the real record.
+
+\paragraph{Governance.} The deployer, the Ministry, receives the admin role only. It cannot issue and cannot revoke diplomas. There is exactly one admin. Handing the role to another account takes two steps, with a delay of two days between them that the admin can cancel. One account can never be both admin and issuer. Revocation needs both the issuer role and being the original issuer. If the University key is stolen, the Ministry removes the role, and the key can then neither issue nor revoke. Revocations cannot be undone, so this matters.
+
+\paragraph{Merkle convention.} A class is published as the root of an OpenZeppelin \texttt{StandardMerkleTree} with leaf type \texttt{bytes32}. A leaf is $\mathrm{keccak256}(\mathrm{keccak256}(\mathrm{abi.encode}(h)))$ and inner nodes hash the sorted pair. The double hash prevents an inner node from being presented as a leaf. The contract checks proofs with \texttt{MerkleProof}, so the off-chain library and the contract match by construction. The example proof of the repository verifies on chain (\cref{sec:contract-tests}).
+
+\paragraph{Deployment.} \fpath{scripts/deploy.js} deploys from the Ministry account, grants the issuer role to the University and writes \fpath{deployments/<network>.json}. Neither network has finality, so every transaction waits for three confirmations. Deployment costs 1\,678\,616 gas on the Hardhat network. At the time of writing, the contract has not been deployed on PoW or Clique.
+
+\subsection{Merkle tooling and applications}
+
+\todo{Write after they exist: the Merkle tree builder, the issuer application and the verifier application (README sections 6 and 7). They are not built at the time of writing.}

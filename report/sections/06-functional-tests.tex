@@ -28,7 +28,7 @@
 \subsection{RPC filter tests}
 \label{sec:filter-tests}
 
-\paragraph{Unit tests.} \fpath{filter.test.js} runs against a fake upstream, without Docker. The recorded run reports 21 tests, 21 passed, 0 failed (\fpath{docs/screenshots/rpc-filter/unit-tests.txt}). They cover the oversized body (HTTP 413), invalid JSON ($-32700$), the rate limit with batch items counted, CORS preflight, other HTTP methods, an upstream that is down or too slow (generic error that does not reveal the upstream URL), logs without parameters, and the stripping of extra keys.
+\paragraph{Unit tests.} \fpath{filter.test.js} runs against a fake upstream, without Docker. The recorded run reports 26 tests, 26 passed, 0 failed (\fpath{docs/screenshots/rpc-filter/unit-tests.txt}). They cover the oversized body (HTTP 413), invalid JSON ($-32700$), the rate limit with batch items counted, CORS preflight, other HTTP methods, an upstream that is down or too slow (generic error that does not reveal the upstream URL), logs without parameters, the stripping of extra keys, and the restriction of \texttt{eth\_call} to the registry (other target, no target, state overrides, invalid data). The live recordings below predate this last restriction. \fpath{check.sh} now also checks it once a deployment file exists; it was tried only against a simulated node.
 
 \paragraph{Live check.} \fpath{network/rpc-filter/check.sh} runs on each live network. Both recorded runs end with ``ALL CHECKS PASSED'' (\fpath{docs/screenshots/rpc-filter/pow-check.txt}, \fpath{clique-check.txt}):
 \begin{itemize}
@@ -60,5 +60,31 @@ The cause is that Geth's JSON decoder matches keys case-insensitively, so the ex
 \paragraph{Halt test.} \texttt{network/rpc-filter/check.sh clique --halt-test} stops the Ministry. The block number was 325 before the stop, 326 fifteen seconds after and still 326 forty seconds after, so the chain halted after one last block. Reads through the filter kept working. After the restart the block number reached 330 and \fpath{snapshot.sh} reported agreement (\fpath{docs/screenshots/rpc-filter/clique-check.txt}).
 
 \subsection{Contract tests}
+\label{sec:contract-tests}
 
-\todo{Contract tests: the 8 required cases (issue, double issuance rejected, unauthorized issuance rejected, verify, revoke, verify a revoked diploma, valid Merkle proof accepted, wrong proof rejected) and the extra cases listed in the project README, section 5.3. No contract or contract test exists in the repository at the time of writing.}
+\fpath{test/CertificateRegistry.test.js} runs on the Hardhat network. Merkle trees are built with \texttt{@openzeppelin/merkle-tree}. The recorded run reports 33 tests passing: 31 for the contract and 2 that check the shared interfaces. Coverage (\texttt{npx hardhat coverage}) is 100\,\% of statements, functions and lines of \fpath{CertificateRegistry.sol}, and 97.22\,\% of branches. \Cref{tab:contract-tests} lists the 8 required cases.
+
+\begin{table}[H]
+\centering
+\caption{The 8 required contract tests. All pass.}
+\label{tab:contract-tests}
+% source: npx hardhat test (test/CertificateRegistry.test.js)
+\begin{tabularx}{\textwidth}{@{}lp{4.2cm}X@{}}
+\toprule
+\# & Case & What is checked \\
+\midrule
+1 & Issuing a diploma & Event with hash and issuer; issue time stored \\
+2 & Double issuance & Second \texttt{issue} by the same issuer reverts with \texttt{AlreadyIssued} \\
+3 & Unauthorized issuance & \texttt{issue} and \texttt{issueBatch} by an account without the role revert \\
+4 & Verifying & Valid with issuer and date; a modified hash is Unknown \\
+5 & Revoking & Event with the reason; reason stored in the issuer's list \\
+6 & Verifying a revoked diploma & Revoked, with issuer, date and reason \\
+7 & Valid Merkle proof & Every leaf of a 4-diploma batch is Valid \\
+8 & Wrong Merkle proof & Proof of another leaf, hash not in the tree, empty proof, unknown batch: all Unknown \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The other tests cover: revocation by another issuer refused; \texttt{revokeFromBatch} with a wrong proof or an unknown batch refused; revoking one batch diploma leaves the others valid; the admin grants and removes the issuer role, and a former issuer can then neither issue nor revoke; only the admin manages roles; events carry the right arguments; batch ids start at 1; the admin cannot issue; an empty root or an empty batch is refused; a double revocation is refused and keeps the first reason; an issuer cannot re-issue a hash it revoked; two issuers with the same hash stay independent, in batches and individually (hash squatting); a diploma checked against the wrong issuer is Unknown; there is one admin and its handover works only after the delay and can be cancelled; one account can never be admin and issuer. The example proof of the repository verifies on chain.
+
+\paragraph{Limit.} These tests run on the Hardhat network only. The contract has not been deployed and tested on PoW or Clique at the time of writing.
