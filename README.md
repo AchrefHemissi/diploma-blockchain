@@ -509,11 +509,22 @@ All measurements: **≥ 10 repetitions**, reported as **mean ± standard deviati
 
 | Case | Sizes |
 |---|---|
-| One diploma, single issuance | 1 |
-| N diplomas issued one by one | 10, 50, 100 |
-| N diplomas as one Merkle batch | 10, 50, 100 |
+| N diplomas issued one by one (`issue()`) | 1, 10, 50, 100 |
+| N diplomas as one Merkle batch (`issueBatch()`, first batch of a contract; the second is recorded too) | 1, 10, 50, 100 |
+| `revoke()` and `revokeFromBatch()` of one diploma | at each N |
 
-Source: `gasUsed` in the receipts. Output: table + chart (gas vs. number of diplomas).
+Source: `gasUsed` in the receipts, 10 runs per case on the Hardhat network (new contract and new random hashes each run), plus one short check on Clique with a separate test registry. Commands, method, tables and charts: `experiments/gas/README.md`.
+
+Main results (Hardhat, mean ± standard deviation over 10 runs):
+
+| N | One by one: total | Batch (first): total | Batch: per diploma | Ratio |
+|---:|---:|---:|---:|---:|
+| 1 | 48,399 ± 6 | 93,525 ± 4 | 93,524.8 | 0.52 |
+| 10 | 484,013 ± 13 | 93,526 ± 0 | 9,352.6 | 5.18 |
+| 50 | 2,420,083 ± 30 | 93,525 ± 4 | 1,870.5 | 25.88 |
+| 100 | 4,840,146 ± 51 | 93,524 ± 5 | 935.2 | 51.75 |
+
+One by one costs about 48,401 gas per diploma at every N. A batch costs about 93,524 gas whatever N, so it is cheaper from N = 10 among the tested sizes (not from N = 1). In return, each diploma needs its JSON proof and `revokeFromBatch()` costs more than `revoke()` (+3,319 to +8,340 gas). Verification is an `eth_call` and costs the recruiter nothing. The Clique values are within the Hardhat range, and the official deployment used the same gas on PoW and Clique (1,678,120 and 54,097); issuance itself was measured on Hardhat and Clique only. On our private network gas is not a financial cost (ether has no market value): it limits the work per block and reflects what every node stores, and the real cost is the nodes, which depend on the consensus (§10.1).
 
 ### 10.3 Resilience (both PoW and Clique)
 
@@ -586,6 +597,7 @@ Demo video: **≤ 5 minutes**, all 8 scenarios.
 | D13 | **One admin, two-step handover with a 2-day delay; admin and issuer never on one account** (`AccessControlDefaultAdminRules`) | A stolen or mistaken handover can be cancelled; the Ministry can never issue. Cost: about +560k gas at deployment |
 | D14 | **Revocation needs `ISSUER_ROLE` as well as being the original issuer** | Removing the role stops a stolen issuer key from mass revocation, which cannot be undone |
 | D15 | **RPC filter: `eth_call` only to the registry** | The public endpoint cannot run arbitrary code or state overrides on the Verifier |
+| D16 | **Heavy work off-chain; on-chain only the root and the verification** | Hashing, tree and proofs are done off-chain; on-chain work is public, permanent and paid for (report section 4) |
 
 ---
 

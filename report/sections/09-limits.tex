@@ -12,7 +12,7 @@
   \item \textbf{Old Geth.} Geth 1.11.6 is needed for PoW and Clique. Newer versions removed both \cite{geth112,geth114}, so this client receives no security updates.
   \item \textbf{PoW on a tiny network.} The PoW result describes cost and behavior at low difficulty with two miners. It is not a security result.
   \item \textbf{Single-host timers.} The WSL2 timers ran about 3\,\% fast, and the real-time clock jumped once during the campaign (\cref{sec:results}).
-  \item \textbf{Missing parts.} The Merkle tooling, the applications and the gas measurements are not in this version of the report. The contract and its tests are. The contract is deployed on PoW and Clique, but its 33 tests run on the Hardhat network only and no diploma has been issued on either network (\cref{sec:contract,sec:contract-tests,sec:results}).
+  \item \textbf{Missing parts.} The Merkle tooling and the applications are not in this version of the report. The contract and its tests are. The contract is deployed on PoW and Clique, but its 33 tests run on the Hardhat network only and no diploma has been issued on either network (\cref{sec:contract,sec:contract-tests,sec:results}).
 \end{itemize}
 
 \subsection{Limits of the approach}
@@ -52,7 +52,7 @@ Best when & A consortium of independent institutions & No trusted authority, or 
 \end{tabularx}
 \end{table}
 
-The answer depends on who trusts whom. We follow the questions of W\"ust and Gervais \cite{wust2018} (\cref{tab:wg}):
+On cost, gas is not a financial cost on Variant A, where ether has no market value: the cost is the nodes that the institutions run, and it depends on the consensus (\cref{sec:gas}); on Variant B the same gas would be paid in money. The answer depends on who trusts whom. We follow the questions of W\"ust and Gervais \cite{wust2018} (\cref{tab:wg}):
 
 \begin{itemize}
   \item If one authority is trusted by every reader and is always online, a central database with signed PDFs gives comparable guarantees at a lower cost. Our own measurements support the cost side: even the cheaper Clique network needs three always-on nodes and two key holders, which a database does not.
