@@ -210,7 +210,6 @@ Your accounts have different addresses from ours, so `config/accounts.json`, the
 - The Ministry is still the only institution that authorizes universities, and it can mark an issuer as compromised.
 - Two stolen or two lost keys of one institution break its multisig. `MultiSig.sol` is our own code and has no external audit.
 - Geth 1.11.6 no longer receives security updates. It is needed because newer versions removed PoW and Clique.
-- The hash proves the file, not the person who presents it. The tests run on the in-process Hardhat network.
 
 The full list is in the [guide §14](docs/GUIDE.md#14-known-limits), and the report compares a private blockchain, a public network and a central database with a recommendation by situation.
 
