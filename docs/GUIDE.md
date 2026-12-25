@@ -121,7 +121,7 @@ diploma.pdf ──SHA-256──► hash                   received.pdf ──SHA
 |---|---|---|
 | Docker + Docker Compose | recent (Docker Engine 24+ recommended) | One container per node; also used by `scripts/create-accounts.sh` |
 | **Geth** | **1.11.6** (Docker image `ethereum/client-go:v1.11.6`) | PoW (Ethash) was removed in 1.12 and Clique in 1.14. 1.11 is the last version that supports both. |
-| Node.js | 20 LTS or newer (developed on 24.11.1) | |
+| Node.js | 22 or newer (developed on 24.11.1) | The Hardhat engine (EDR) needs Node 22. The RPC filter alone runs on Node 20. |
 | npm | 10 or newer | |
 | Hardhat | 2.x (`^2`, locked in `package-lock.json`) | With `@nomicfoundation/hardhat-toolbox` 5 |
 | Solidity | 0.8.24 | OpenZeppelin 5 needs ^0.8.20 |

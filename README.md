@@ -15,7 +15,7 @@ A registry on a private Ethereum-style blockchain where universities publish the
 ![Solidity 0.8.24](https://img.shields.io/badge/Solidity-0.8.24-363636)
 ![Hardhat 2](https://img.shields.io/badge/Hardhat-2.x-f9c80e)
 ![Geth 1.11.6](https://img.shields.io/badge/Geth-1.11.6-2b3a67)
-![Node 20+](https://img.shields.io/badge/Node.js-20%2B-3c873a)
+![Node 22+](https://img.shields.io/badge/Node.js-22%2B-3c873a)
 ![Status: feasibility study](https://img.shields.io/badge/status-feasibility%20study-lightgrey)
 
 > **A feasibility study on one machine, not a product.** The networks and the contract are built and measured. The issuer and verifier applications and the Merkle tooling are **not built yet**. See [Status](#project-status) and [Limits](#limits).
@@ -167,7 +167,7 @@ The full STRIDE table is in the [guide §11](docs/GUIDE.md#11-security-analysis-
 
 ## Quick start
 
-**Prerequisites:** Node.js 20 or newer (developed on 24.11.1) with npm 10; Docker Engine 24+ for the networks (the image `ethereum/client-go:v1.11.6` is pulled automatically); `openssl` only to create accounts. Geth 1.11.6 is the last version with both Proof of Work and Clique.
+**Prerequisites:** Node.js 22 or newer (developed on 24.11.1; the Hardhat engine needs 22) with npm 10; Docker Engine 24+ for the networks (the image `ethereum/client-go:v1.11.6` is pulled automatically); `openssl` only to create accounts. Geth 1.11.6 is the last version with both Proof of Work and Clique.
 
 **Tests and contracts, no key and no Docker needed:**
 
