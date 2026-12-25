@@ -597,6 +597,7 @@ Demo video: **≤ 5 minutes**, all 8 scenarios.
 | D13 | **One admin, two-step handover with a 2-day delay; admin and issuer never on one account** (`AccessControlDefaultAdminRules`) | A stolen or mistaken handover can be cancelled; the Ministry can never issue. Cost: about +560k gas at deployment |
 | D14 | **Revocation needs `ISSUER_ROLE` as well as being the original issuer** | Removing the role stops a stolen issuer key from mass revocation, which cannot be undone |
 | D15 | **RPC filter: `eth_call` only to the registry** | The public endpoint cannot run arbitrary code or state overrides on the Verifier |
+| D16 | **Heavy work off-chain; on-chain only the root and the verification** | Hashing, tree and proofs are done off-chain; on-chain work is public, permanent and paid for (report section 4) |
 
 ---
 

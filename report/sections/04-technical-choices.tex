@@ -25,6 +25,42 @@ We use Geth 1.11.6 (Docker image \texttt{ethereum/client-go:v1.11.6}). It is the
 
 The Solidity compiler is set to the \texttt{paris} EVM version, because the genesis files enable forks only up to London and the \texttt{PUSH0} instruction (Shanghai) is not available.
 
+\subsection{What runs on-chain and what runs off-chain}
+\label{sec:onoff}
+
+The registry does very little on the chain. Most of the work is done on a normal computer, and the chain receives only the result. \Cref{tab:onoff} lists the steps (the batch format is in \cref{sec:contract}).
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Where each step runs.}
+\label{tab:onoff}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.8cm}X@{}}
+\toprule
+Step & Where & Why \\
+\midrule
+Hash the PDF & Off-chain & The contract cannot open a file; the PDF must stay private \\
+Build the Merkle tree and the root & Off-chain & The same root can be computed for free on any computer \\
+Create the proofs & Off-chain & A proof needs the other hashes, which the chain does not keep \\
+Store the root, or a single hash & On-chain & This is the public, permanent record that the issuer vouches for \\
+Check a proof & On-chain code, read for free with \texttt{eth\_call} & Anyone gets the same answer from the chain, and no transaction is needed \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Why not do everything in the contract.} Each of the three off-chain steps would be a bad idea on the chain.
+\begin{itemize}
+  \item \textbf{Hashing the PDF.} A contract cannot open a file. To hash a PDF on the chain, the whole file would have to be sent in a transaction. It would then be public and permanent, with the names and the grades in it. Our assignment forbids personal data in clear on the chain. It would also be expensive: sending 100\,KB of data costs about 1.6 million gas, at 16 gas per non-zero byte \cite{eip2028}.
+  \item \textbf{Building the tree.} It is possible, but every node would repeat the work and the issuer would pay for it, whereas a computer computes the same root for free.
+  \item \textbf{Creating the proofs.} A proof needs the hashes of the other diplomas of the batch, and a root cannot be reversed to get them back. The contract would have to keep all $N$ hashes. Storing a new value in an empty storage slot costs 20\,000 gas \cite{eip2200} plus 2\,100 gas for the first access to that slot \cite{eip2929}, so 22\,100 gas. For $N=100$ this is about 2.2 million gas. And a contract that holds all the hashes could simply look each one up, so the tree would be useless.
+\end{itemize}
+
+These two figures (1.6 and 2.2 million gas) are \emph{calculated} from the gas rules, not measured. They are only the cost of the data or of the storage, without the other costs of a transaction. For comparison, the batch that we measured costs about 93\,500 gas whatever its size (\cref{sec:gas}). The two calculated figures are about 17 and 24 times larger.
+
+\paragraph{Why this is safe.} The contract does not trust the script that builds the batch. A changed PDF gives another hash. A changed proof does not lead to the stored root, so \texttt{verifyBatch} answers ``unknown''. Only an account with \texttt{ISSUER\_ROLE} can store a root. To check a diploma, the contract needs only the root, the hash of the diploma and the proof. The limit is that the contract cannot know whether the issuer put a false diploma in the batch. It takes the root as given, and it does not even check the number of diplomas. This is the case of an authorized issuer who acts in bad faith (threat 4 in \cref{tab:stride}).
+
+\paragraph{In short.} The heavy work is done off the chain, and only the root and the verification are on the chain, because work on the chain is public, permanent and paid for.
+
 \subsection{Other choices}
 
 \begin{itemize}
