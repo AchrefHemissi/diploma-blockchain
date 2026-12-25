@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diploma Check</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>Diploma check</h1>
+      <p class="lead">Check a diploma PDF against the registry on the blockchain. The file stays on your computer: only its SHA-256 fingerprint is used. No account, no fee, no transaction.</p>
+    </header>
+
+    <form id="form" class="card" autocomplete="off">
+      <label class="field">
+        <span class="label">Network</span>
+        <select id="network"></select>
+      </label>
+
+      <label class="field drop" id="pdf-drop">
+        <span class="label">Diploma (PDF)</span>
+        <input type="file" id="pdf" accept="application/pdf,.pdf">
+        <span class="hint" id="pdf-name">Choose or drop the PDF you received.</span>
+      </label>
+
+      <label class="field drop" id="proof-drop">
+        <span class="label">Merkle proof (JSON) <span class="optional">only for a diploma issued with its class</span></span>
+        <input type="file" id="proof" accept="application/json,.json">
+        <span class="hint" id="proof-name">No proof: the diploma was issued individually.</span>
+      </label>
+
+      <label class="field" id="issuer-field">
+        <span class="label">Issuer <span class="optional">for a diploma issued individually</span></span>
+        <select id="issuer"></select>
+      </label>
+
+      <div class="actions">
+        <button type="submit" id="go" disabled>Verify</button>
+        <button type="button" id="clear" class="secondary">Clear</button>
+      </div>
+    </form>
+
+    <section id="result" class="result" hidden aria-live="polite"></section>
+
+    <footer id="footer"></footer>
+  </main>
+
+  <noscript>This page needs JavaScript.</noscript>
+  <script src="dist/config.js"></script>
+  <script src="dist/app.js"></script>
+</body>
+</html>
