@@ -10,13 +10,13 @@ const Status = { Unknown: 0n, Valid: 1n, Revoked: 2n };
 const h = (s) => ethers.sha256(ethers.toUtf8Bytes(s));
 const tree = (hashes) => StandardMerkleTree.of(hashes.map((x) => [x]), ["bytes32"]);
 
-// Delay of an admin handover (same value as scripts/deploy.js)
-const ADMIN_DELAY = 2 * 24 * 3600;
+// Delay of an admin handover: 3 days (same value as scripts/deploy.js)
+const ADMIN_DELAY = 3 * 24 * 3600;
 
 describe("CertificateRegistry", () => {
   async function deploy() {
     const [admin, issuer, outsider, issuer2] = await ethers.getSigners();
-    const registry = await ethers.deployContract("CertificateRegistry", [ADMIN_DELAY], admin);
+    const registry = await ethers.deployContract("CertificateRegistry", [ADMIN_DELAY, admin.address], admin);
     const ISSUER_ROLE = await registry.ISSUER_ROLE();
     await registry.grantRole(ISSUER_ROLE, issuer.address);
     await registry.grantRole(ISSUER_ROLE, issuer2.address);
@@ -135,15 +135,15 @@ describe("CertificateRegistry", () => {
       const cert = h("diploma-1");
       await registry.connect(issuer).issue(cert);
       // records are per issuer: issuer2 never issued `cert`, so for issuer2 it is unknown
-      await expect(registry.connect(issuer2).revoke(cert, "x")).to.be.revertedWithCustomError(
+      await expect(registry.connect(issuer2).revoke(cert, "error")).to.be.revertedWithCustomError(
         registry,
         "UnknownCertificate"
       );
       await expect(
-        registry.connect(issuer2).revokeFromBatch(1, hashes[0], t.getProof([hashes[0]]), "x")
+        registry.connect(issuer2).revokeFromBatch(1, hashes[0], t.getProof([hashes[0]]), "error")
       ).to.be.revertedWithCustomError(registry, "NotOriginalIssuer");
       // the admin has no ISSUER_ROLE, so it cannot revoke either
-      await expect(registry.connect(admin).revoke(cert, "x")).to.be.revertedWithCustomError(
+      await expect(registry.connect(admin).revoke(cert, "error")).to.be.revertedWithCustomError(
         registry,
         "AccessControlUnauthorizedAccount"
       );
@@ -166,22 +166,22 @@ describe("CertificateRegistry", () => {
     it("rejects revokeFromBatch with a wrong proof or an unknown batch", async () => {
       const { registry, issuer, hashes, t } = await loadFixture(deployWithBatch);
       await expect(
-        registry.connect(issuer).revokeFromBatch(1, hashes[0], t.getProof([hashes[1]]), "x")
+        registry.connect(issuer).revokeFromBatch(1, hashes[0], t.getProof([hashes[1]]), "error")
       ).to.be.revertedWithCustomError(registry, "InvalidProof");
       await expect(
-        registry.connect(issuer).revokeFromBatch(1, h("mallory"), t.getProof([hashes[0]]), "x")
+        registry.connect(issuer).revokeFromBatch(1, h("mallory"), t.getProof([hashes[0]]), "error")
       ).to.be.revertedWithCustomError(registry, "InvalidProof");
       await expect(
-        registry.connect(issuer).revokeFromBatch(2, hashes[0], t.getProof([hashes[0]]), "x")
+        registry.connect(issuer).revokeFromBatch(2, hashes[0], t.getProof([hashes[0]]), "error")
       ).to.be.revertedWithCustomError(registry, "UnknownCertificate");
       await expect(
-        registry.connect(issuer).revokeFromBatch(0, hashes[0], t.getProof([hashes[0]]), "x")
+        registry.connect(issuer).revokeFromBatch(0, hashes[0], t.getProof([hashes[0]]), "error")
       ).to.be.revertedWithCustomError(registry, "UnknownCertificate");
     });
 
     it("rejects revocation of an unknown single diploma", async () => {
       const { registry, issuer } = await loadFixture(deploy);
-      await expect(registry.connect(issuer).revoke(h("never issued"), "x")).to.be.revertedWithCustomError(
+      await expect(registry.connect(issuer).revoke(h("never issued"), "error")).to.be.revertedWithCustomError(
         registry,
         "UnknownCertificate"
       );
@@ -203,7 +203,7 @@ describe("CertificateRegistry", () => {
         "AccessControlUnauthorizedAccount"
       );
       // without the role, the former issuer can no longer revoke its own diplomas
-      await expect(registry.connect(outsider).revoke(h("diploma-1"), "x")).to.be.revertedWithCustomError(
+      await expect(registry.connect(outsider).revoke(h("diploma-1"), "error")).to.be.revertedWithCustomError(
         registry,
         "AccessControlUnauthorizedAccount"
       );
@@ -243,15 +243,15 @@ describe("CertificateRegistry", () => {
       expect(await registry.connect(issuer).issueBatch.staticCall(t1.root, 2)).to.equal(1n);
     });
 
-    it("emits events with the right arguments (issue, revoke with an empty reason)", async () => {
+    it("emits events with the right arguments (issue, revoke)", async () => {
       const { registry, issuer } = await loadFixture(deploy);
       const cert = h("diploma-1");
       await expect(registry.connect(issuer).issue(cert))
         .to.emit(registry, "CertificateIssued")
         .withArgs(cert, issuer.address);
-      await expect(registry.connect(issuer).revoke(cert, ""))
+      await expect(registry.connect(issuer).revoke(cert, "corrected"))
         .to.emit(registry, "CertificateRevoked")
-        .withArgs(cert, issuer.address, "");
+        .withArgs(cert, issuer.address, "corrected");
       expect((await registry.verify(issuer.address, cert)).status).to.equal(Status.Revoked);
     });
   });
@@ -259,7 +259,7 @@ describe("CertificateRegistry", () => {
   // ------------------------------------------------------- Additional cases
 
   describe("additional cases", () => {
-    it("gives the deployer DEFAULT_ADMIN_ROLE only: the admin cannot issue", async () => {
+    it("gives DEFAULT_ADMIN_ROLE only to the initial admin: the admin cannot issue", async () => {
       const { registry, admin, ISSUER_ROLE } = await loadFixture(deploy);
       expect(await registry.hasRole(await registry.DEFAULT_ADMIN_ROLE(), admin.address)).to.equal(true);
       expect(await registry.hasRole(ISSUER_ROLE, admin.address)).to.equal(false);
@@ -284,16 +284,16 @@ describe("CertificateRegistry", () => {
       const { registry, issuer, hashes, t } = await loadFixture(deployWithBatch);
       const cert = h("diploma-1");
       await registry.connect(issuer).issue(cert);
-      await registry.connect(issuer).revoke(cert, "first");
-      await expect(registry.connect(issuer).revoke(cert, "second")).to.be.revertedWithCustomError(
+      await registry.connect(issuer).revoke(cert, "fraud");
+      await expect(registry.connect(issuer).revoke(cert, "error")).to.be.revertedWithCustomError(
         registry,
         "AlreadyRevoked"
       );
-      expect((await registry.verify(issuer.address, cert)).reason).to.equal("first");
+      expect((await registry.verify(issuer.address, cert)).reason).to.equal("fraud");
 
       const proof = t.getProof([hashes[2]]);
-      await registry.connect(issuer).revokeFromBatch(1, hashes[2], proof, "first");
-      await expect(registry.connect(issuer).revokeFromBatch(1, hashes[2], proof, "second")).to.be.revertedWithCustomError(
+      await registry.connect(issuer).revokeFromBatch(1, hashes[2], proof, "fraud");
+      await expect(registry.connect(issuer).revokeFromBatch(1, hashes[2], proof, "error")).to.be.revertedWithCustomError(
         registry,
         "AlreadyRevoked"
       );
@@ -336,8 +336,8 @@ describe("CertificateRegistry", () => {
       expect(b.reason).to.equal("");
 
       // and issuer2 can still revoke its own copy
-      await registry.connect(issuer2).revokeFromBatch(2, shared, tB.getProof([shared]), "other reason");
-      expect((await registry.verifyBatch(2, shared, tB.getProof([shared]))).reason).to.equal("other reason");
+      await registry.connect(issuer2).revokeFromBatch(2, shared, tB.getProof([shared]), "withdrawn");
+      expect((await registry.verifyBatch(2, shared, tB.getProof([shared]))).reason).to.equal("withdrawn");
     });
 
     it("matches the OpenZeppelin leaf convention (example proof from samples/)", async () => {
