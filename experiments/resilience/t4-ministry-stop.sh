@@ -8,13 +8,23 @@ SINCE="$(now)"; log "TEST e ($NET): stop Ministry for 2 min; reads through the f
 wait_ok || exit 1
 SAMPLES="$OUT/samples.csv"; echo "utc,phase,university_head,filter_head,filter_call" > "$SAMPLES"
 PHASE=before; STOPSAMP="$OUT/.stop-sampling"; : > "$STOPSAMP"
+# Read used as the "filter_call" sample. Once the registry is deployed the filter refuses any other eth_call target,
+# so call batchCount() (0x06f13056) on it, as network/rpc-filter/check.sh does: ok = a 32-byte result.
+# Without a deployment, keep the old call to an address with no code: ok = "0x".
+DEPLOYMENT="$ROOT/deployments/$NET.json"
+if [[ -f "$DEPLOYMENT" ]]; then
+  REGISTRY="$(node -e 'console.log(require(process.argv[1]).address)' "$DEPLOYMENT")"
+  CALL_TO="$REGISTRY"; CALL_DATA="0x06f13056"; CALL_OK='^0x[0-9a-f]{64}$'
+else
+  CALL_TO="0x1111111111111111111111111111111111111111"; CALL_DATA="0x"; CALL_OK='^0x$'
+fi
 rpc() { curl -s --max-time 5 -X POST -H 'Content-Type: application/json' --data "$1" "$FILTER_URL"; }
 sampler() {
   while [[ -f "$STOPSAMP" ]]; do
     local u f c
     u="$(gx university 'eth.blockNumber' | tr -d '"')"
     f="$(rpc '{"jsonrpc":"2.0","id":1,"method":"eth_blockNumber","params":[]}' | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(parseInt(JSON.parse(s).result,16))}catch(e){console.log("FAIL")}})')"
-    c="$(rpc '{"jsonrpc":"2.0","id":2,"method":"eth_call","params":[{"to":"0x1111111111111111111111111111111111111111","data":"0x"},"latest"]}' | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).result==="0x"?"ok":"FAIL")}catch(e){console.log("FAIL")}})')"
+    c="$(rpc "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"eth_call\",\"params\":[{\"to\":\"$CALL_TO\",\"data\":\"$CALL_DATA\"},\"latest\"]}" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(new RegExp(process.argv[1]).test(JSON.parse(s).result)?"ok":"FAIL")}catch(e){console.log("FAIL")}})' "$CALL_OK")"
     echo "$(now),$(cat "$OUT/.phase"),$u,$f,$c" >> "$SAMPLES"; sleep 4
   done
 }

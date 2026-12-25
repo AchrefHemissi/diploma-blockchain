@@ -12,7 +12,7 @@
   \item \textbf{Old Geth.} Geth 1.11.6 is needed for PoW and Clique. Newer versions removed both \cite{geth112,geth114}, so this client receives no security updates.
   \item \textbf{PoW on a tiny network.} The PoW result describes cost and behavior at low difficulty with two miners. It is not a security result.
   \item \textbf{Single-host timers.} The WSL2 timers ran about 3\,\% fast, and the real-time clock jumped once during the campaign (\cref{sec:results}).
-  \item \textbf{Missing parts.} The Merkle tooling, the applications and the gas measurements are not in this version of the report. The contract and its tests are, but the contract has only been tested on the Hardhat network, not deployed on PoW or Clique (\cref{sec:contract,sec:contract-tests,sec:results}).
+  \item \textbf{Missing parts.} The Merkle tooling, the applications and the gas measurements are not in this version of the report. The contract and its tests are. The contract is deployed on PoW and Clique, but its 33 tests run on the Hardhat network only and no diploma has been issued on either network (\cref{sec:contract,sec:contract-tests,sec:results}).
 \end{itemize}
 
 \subsection{Limits of the approach}

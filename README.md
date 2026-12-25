@@ -396,6 +396,15 @@ On `pow`/`clique`, the script deploys with `getWallet("ministry-admin", provider
   "deployer": "0x…", "deployedAt": "2026-01-15T10:30:00.000Z" }
 ```
 
+**Deployed** (2026-12-25, deployer `0x2881cFa845743be83b15A5D91e730B3559462F59`, issuer `0x5968fEC6E470A4a9b1692867F833714647d244E7`). The address is the same on both networks because the Ministry account sent its first transaction on each chain:
+
+| Network | Contract | Deploy block | Deploy gas | `ISSUER_ROLE` grant (block, gas) |
+|---|---|---|---|---|
+| PoW (42) | `0x65f4dab8C64110BD5ba8B49e856561AD3ac0B3D9` | 1176 | 1,678,120 | 1179, 54,097 |
+| Clique (43) | `0x65f4dab8C64110BD5ba8B49e856561AD3ac0B3D9` | 1840 | 1,678,120 | 1843, 54,097 |
+
+Read through the RPC filter, `defaultAdmin()` is the Ministry admin, the University has `ISSUER_ROLE` and the admin does not. `check.sh` ends with `ALL CHECKS PASSED` on both networks. The 33 contract tests still run on the Hardhat network only, and no diploma has been issued yet. Evidence: `docs/screenshots/contract/<net>-deploy.txt` and `docs/screenshots/rpc-filter/<net>-check-after-deploy.txt`.
+
 On the `hardhat` and `localhost` networks it uses the test signers (`[0]` admin, `[1]` issuer), waits for 1 confirmation and only prints the result: no file is written.
 
 **After deploying**, restart the network (`network/<net>/scripts/stop.sh` then `start.sh`): `start.sh` reads the address from `deployments/<net>.json` and the RPC filter then only lets `eth_call` reach the registry (§4.5). Then run `network/rpc-filter/check.sh <net>`.

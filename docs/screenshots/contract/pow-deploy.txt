@@ -1,0 +1,14 @@
+$ npx hardhat run scripts/deploy.js --network pow
+network pow (chainId 42)
+deployer (ministry-admin): 0x2881cFa845743be83b15A5D91e730B3559462F59
+admin handover delay: 172800 s
+waiting for 3 confirmation(s)...
+CertificateRegistry: 0x65f4dab8C64110BD5ba8B49e856561AD3ac0B3D9 (block 1176, gasUsed 1678120)
+ISSUER_ROLE granted to 0x5968fEC6E470A4a9b1692867F833714647d244E7 (block 1179, gasUsed 54097)
+saved deployments/pow.json
+
+# Role reads through the RPC filter
+Read through the filter http://127.0.0.1:8080, contract 0x65f4dab8C64110BD5ba8B49e856561AD3ac0B3D9
+defaultAdmin() = 0x2881cFa845743be83b15A5D91e730B3559462F59  (ministry-admin 0x2881cFa845743be83b15A5D91e730B3559462F59): OK
+hasRole(ISSUER_ROLE, university-issuer 0x5968fEC6E470A4a9b1692867F833714647d244E7) = true: OK
+hasRole(ISSUER_ROLE, ministry-admin) = false: OK
