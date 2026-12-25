@@ -227,7 +227,7 @@ cd network/clique
 ./scripts/snapshot.sh        # evidence: same block number and hash on the 3 nodes, signers
 ./scripts/stop.sh            # stops the nodes, keeps the chain data
 # Console on a node: docker exec clique-university geth attach /data/geth.ipc
-# Regenerate after a change in config/accounts.json: node scripts/make-genesis.js (then init.sh --force)
+# Regenerate after a change in config/accounts.json: node network/clique/scripts/make-genesis.js (then init.sh --force)
 ```
 
 **PoW notes**
