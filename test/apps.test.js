@@ -229,6 +229,8 @@ describe("Applications", () => {
       expect(p.json.files[0].certHash).to.equal(lib.hashFile(pdf(12)));
       const otherPdf = await s.post("/api/approve", { net: "hardhat", as: "university-3", id: p.json.id, files: upload(pdf(11)) });
       expect(otherPdf.json.error).to.match(/^REFUSED/);
+      const noPdf = await s.post("/api/approve", { net: "hardhat", as: "university-3", id: p.json.id, files: [] });
+      expect(noPdf.json.error).to.match(/Select the PDF of this proposal/);
       expect((await s.post("/api/approve", { net: "hardhat", as: "university-3", id: p.json.id, files: upload(pdf(12)) })).json.executed).to.equal(true);
       expect((await core.verify(f.conn, { pdfBytes: new Uint8Array(fs.readFileSync(pdf(12))) })).result).to.equal("VALID");
 

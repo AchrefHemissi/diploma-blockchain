@@ -4,7 +4,7 @@
 \subsection{Perspectives}
 
 \begin{itemize}
-  \item \textbf{Finish the registry.} Run the validation scenarios (issue, verify, revoke) on both networks, and write the Merkle tooling and the two applications (\cref{sec:design,sec:functional}). The gas of single and batch issuance is measured (\cref{sec:results}).
+  \item \textbf{Real classes and a second reading node.} Issue classes of several hundred diplomas on both networks and time the whole proposal and approval, and let the verifier ask two independent nodes and compare their answers.
   \item \textbf{Public network.} The design of \cref{sec:public} is not built. A next step is to deploy the same contracts on a public Ethereum test network, publish the list of trusted issuers, and measure the fee of a batch, the time to inclusion and the time to finality.
   \item \textbf{More signers on separate hosts.} Run three or more signers on different machines. This tolerates one failure and makes the independence of signers real.
   \item \textbf{Repeat the resilience tests.} Several runs per test, including partial and flapping splits, and a split in a larger signer set, so that results can be given as means and deviations.
@@ -15,4 +15,10 @@
 
 \subsection{Conclusion}
 
-\todo{Final conclusion. Write it once the issuance on PoW and Clique and the validation scenarios are in the report. It should answer the feasibility question of \cref{sec:context} with those results.}
+We asked whether a private Ethereum blockchain can guarantee the integrity and the authenticity of digital diplomas, so that anyone can check a PDF without contacting the university. On the technical side, the answer is yes, and every scenario of the assignment confirms it on both networks. A class of 12 diplomas was issued as one Merkle root, and a late graduate individually. Each diploma was then verified by its fingerprint alone, through a read-only node, with no account and no fee. A modified PDF, a modified proof and another student's proof were rejected. A revocation hit one diploma and kept its reason. A stopped node caught up in about ten seconds. Only hashes are on chain, and the root is always read from the contract, never from the file a candidate sends.
+
+Clique fits a diploma registry much better than Proof of Work. It produced a block every 5.00 s, with a confirmation delay of 3.5 s, and its signers used 0.3\,\% of a CPU core while idle, against a full core for each PoW miner with nobody issuing anything. Merkle batches make the cost of a class almost independent of its size. Through the multisig, 100 diplomas cost 323\,967 gas as one batch, 78 times less than one by one. On a private network the real cost is running the nodes and keeping the keys, not gas.
+
+The security comes from the design more than from the chain itself. Records are kept per issuer, every action needs two of three University owners, and the approver checks the PDFs before signing. A compromised issuer can be cut off with a date. The limits are just as clear. Two signers on one machine protect against one failing party, not against their collusion. Clique has no finality. Geth~1.11 no longer receives security updates. And a recruiter trusts the one node it reads.
+
+A blockchain is therefore useful only when no single authority is trusted by every reader. One trusted ministry would be better served by a signed database, and several countries by a public network with Merkle batches. Between the two, for several institutions of one country, a Clique network with at least three signers on separate machines is a credible choice. Our prototype shows that it works. It does not show that it can run in production.

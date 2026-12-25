@@ -1,0 +1,80 @@
+verify-proof on Clique, read only through the RPC filter of the Verifier (2026-12-25 22:06 UTC)
+
+## Scenario 1: the late graduate, issued individually
+$ node merkle/verify-proof.js samples/late-graduate/diploma-13.pdf --network clique
+PDF        diploma-13.pdf
+SHA-256    0xae71af9c07fd0a91c00db692ec286939193ebc098b85b10e597f251b2f8e71bb
+Network    clique (chainId 43), read through http://127.0.0.1:9080 (RPC filter of the Verifier)
+Registry   0x5E5903Bcb2de9Cd30AE8126Ab2896288c43E2ef9
+Proof      none: diploma issued individually, issuer 0xb5a6d4894123Cdbc684709F675D886E5B7687A8B
+
+RESULT     VALID
+Issuer     0xb5a6d4894123Cdbc684709F675D886E5B7687A8B (University multisig, known issuer)
+Issued at  2026-12-25 22:03:24 UTC
+(exit code 0: 0 VALID, 1 REVOKED or UNKNOWN / INVALID, 3 network error)
+
+## Scenario 5: a batch diploma with its proof
+$ node merkle/verify-proof.js samples/diplomas/diploma-03.pdf samples/proofs/clique/batch-1/diploma-03.json --network clique
+PDF        diploma-03.pdf
+SHA-256    0xc519a6b6c565f9c3f99211b735edeaa76bf81b3a7441fe48643fca7ac0258d15
+Network    clique (chainId 43), read through http://127.0.0.1:9080 (RPC filter of the Verifier)
+Registry   0x5E5903Bcb2de9Cd30AE8126Ab2896288c43E2ef9
+Proof      diploma-03.json: batch 1, 4 hashes
+Root       0x5e7ecc22af8f80e3daf23cf86a7195c2f07e1f73170f41dcc98033741c40a7e6 (read from the contract)
+
+RESULT     VALID
+Issuer     0xb5a6d4894123Cdbc684709F675D886E5B7687A8B (University multisig, known issuer)
+Issued at  2026-12-25 22:02:39 UTC
+(exit code 0: 0 VALID, 1 REVOKED or UNKNOWN / INVALID, 3 network error)
+
+## Scenario 2: the same PDF with one byte changed
+$ node merkle/verify-proof.js samples/tampered/modified-diploma-03.pdf samples/proofs/clique/batch-1/diploma-03.json --network clique
+PDF        modified-diploma-03.pdf
+SHA-256    0x1cd64d8ebbf3f68d93db982e12d96bc1d0f458249080bcc97837714da04db668
+Network    clique (chainId 43), read through http://127.0.0.1:9080 (RPC filter of the Verifier)
+Registry   0x5E5903Bcb2de9Cd30AE8126Ab2896288c43E2ef9
+Proof      diploma-03.json: batch 1, 4 hashes
+
+RESULT     UNKNOWN / INVALID
+  - the PDF does not match this proof: its SHA-256 is 0x1cd64d8ebbf3f68d93db982e12d96bc1d0f458249080bcc97837714da04db668, the proof is for 0xc519a6b6c565f9c3f99211b735edeaa76bf81b3a7441fe48643fca7ac0258d15 (modified PDF, or the proof of another diploma)
+(exit code 1: 0 VALID, 1 REVOKED or UNKNOWN / INVALID, 3 network error)
+
+## Scenario 6: a modified proof, and another student's proof
+$ node merkle/verify-proof.js samples/diplomas/diploma-03.pdf samples/tampered/diploma-03-modified-proof-clique.json --network clique
+PDF        diploma-03.pdf
+SHA-256    0xc519a6b6c565f9c3f99211b735edeaa76bf81b3a7441fe48643fca7ac0258d15
+Network    clique (chainId 43), read through http://127.0.0.1:9080 (RPC filter of the Verifier)
+Registry   0x5E5903Bcb2de9Cd30AE8126Ab2896288c43E2ef9
+Proof      diploma-03-modified-proof-clique.json: batch 1, 4 hashes
+Root       0x5e7ecc22af8f80e3daf23cf86a7195c2f07e1f73170f41dcc98033741c40a7e6 (read from the contract)
+
+RESULT     UNKNOWN / INVALID
+  - the Merkle proof does not match the root stored on chain, or the batch does not exist
+(exit code 1: 0 VALID, 1 REVOKED or UNKNOWN / INVALID, 3 network error)
+
+$ node merkle/verify-proof.js samples/diplomas/diploma-03.pdf samples/proofs/clique/batch-1/diploma-04.json --network clique
+PDF        diploma-03.pdf
+SHA-256    0xc519a6b6c565f9c3f99211b735edeaa76bf81b3a7441fe48643fca7ac0258d15
+Network    clique (chainId 43), read through http://127.0.0.1:9080 (RPC filter of the Verifier)
+Registry   0x5E5903Bcb2de9Cd30AE8126Ab2896288c43E2ef9
+Proof      diploma-04.json: batch 1, 4 hashes
+
+RESULT     UNKNOWN / INVALID
+  - the PDF does not match this proof: its SHA-256 is 0xc519a6b6c565f9c3f99211b735edeaa76bf81b3a7441fe48643fca7ac0258d15, the proof is for 0xbf15f952199958404d9bc7f05413dc9f5d0465f63750b4502c370790f0ff2cb5 (modified PDF, or the proof of another diploma)
+(exit code 1: 0 VALID, 1 REVOKED or UNKNOWN / INVALID, 3 network error)
+
+## Scenario 3: the revoked diploma 05
+$ node merkle/verify-proof.js samples/diplomas/diploma-05.pdf samples/proofs/clique/batch-1/diploma-05.json --network clique
+PDF        diploma-05.pdf
+SHA-256    0x6b8ca2368af6a9eef3a4a6d456e16a6250106d915b5da457e4f1ca3690cbd128
+Network    clique (chainId 43), read through http://127.0.0.1:9080 (RPC filter of the Verifier)
+Registry   0x5E5903Bcb2de9Cd30AE8126Ab2896288c43E2ef9
+Proof      diploma-05.json: batch 1, 4 hashes
+Root       0x5e7ecc22af8f80e3daf23cf86a7195c2f07e1f73170f41dcc98033741c40a7e6 (read from the contract)
+
+RESULT     REVOKED
+Issuer     0xb5a6d4894123Cdbc684709F675D886E5B7687A8B (University multisig, known issuer)
+Issued at  2026-12-25 22:02:39 UTC
+Reason     fraud
+(exit code 1: 0 VALID, 1 REVOKED or UNKNOWN / INVALID, 3 network error)
+

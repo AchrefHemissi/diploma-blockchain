@@ -115,10 +115,19 @@ async function onPropose() {
 
 // ------------------------------------------------------------------ proposals
 
+// Several reloads can overlap (after a proposal, after a change of owner): only the latest one may
+// redraw the list, otherwise an older answer could wipe a file just selected. data-state tells when the
+// list on screen is the latest one.
+let proposalsLoad = 0;
+
 async function loadProposals() {
   const box = $("proposals");
+  const mine = ++proposalsLoad;
+  box.dataset.state = "loading";
   try {
     const { proposals } = await api(`/api/proposals?net=${net()}`);
+    if (mine !== proposalsLoad) return;
+    box.dataset.state = "ready";
     if (!proposals.length) return box.replaceChildren(el("p", { className: "hint", textContent: "No proposal yet." }));
     const rows = proposals.map((p) => {
       if (p.error) return el("tr", {}, el("td", { textContent: p.id }), el("td", { colSpan: 3, textContent: p.error }));
@@ -131,6 +140,8 @@ async function loadProposals() {
       el("thead", {}, el("tr", {}, ...["#", "Call", "Approvals", "Status"].map((t) => el("th", { textContent: t })))),
       el("tbody", {}, ...rows))));
   } catch (e) {
+    if (mine !== proposalsLoad) return;
+    box.dataset.state = "ready";
     failure(box, e);
   }
 }
@@ -144,7 +155,8 @@ function approveBox(p) {
   const already = p.approvedBy.includes(owner());
   const btn = el("button", { type: "button", className: "small", textContent: "Check and approve", disabled: already || !owner() });
   btn.addEventListener("click", async () => {
-    if (batch && !input.files.length) return message(out, "bad", `Proposal ${p.id}: select the PDFs of the class first.`);
+    // The approver always checks what it signs: the PDFs of a class, or the PDF of one diploma.
+    if (!input.files.length) return message(out, "bad", `Proposal ${p.id}: select ${batch ? "the PDFs of the class" : "the PDF"} first, so that the app can check it against the proposal.`);
     btn.disabled = true;
     message(out, "busy", `Approving proposal ${p.id} as ${owner()}…${CONFIRM_NOTE()}`);
     try {
@@ -161,7 +173,7 @@ function approveBox(p) {
   });
   const hint = already
     ? "You already approved it: another owner must approve."
-    : batch ? "Select the same PDFs of the class:" : "Select the PDF (recommended, its fingerprint is checked):";
+    : batch ? "Select the same PDFs of the class:" : "Select the PDF: its fingerprint is checked against the proposal.";
   return el("div", { className: "approve-box" }, el("span", { className: "hint", textContent: hint }), already ? null : input, btn);
 }
 

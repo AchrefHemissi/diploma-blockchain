@@ -1,0 +1,24 @@
+\clearpage
+\section{Merkle, issuance and verification tests}
+\label{app:tests}
+
+The groups of the 29 tests of \fpath{test/merkle.test.js} (\cref{sec:merkle-tests}). They run on the Hardhat network with the 12 sample diplomas and the version~3 deployment.
+
+\begin{table}[htbp]
+\centering
+\caption{Merkle, issuance and verification tests. All pass.}
+\label{tab:merkle-tests}
+% source: npx hardhat test (test/merkle.test.js)
+\begin{tabularx}{\textwidth}{@{}p{3.0cm}X@{}}
+\toprule
+Group & What is checked \\
+\midrule
+Library & The ABI of the scripts matches the compiled contracts; SHA-256 of a file; an empty list and duplicates are refused, with the file names; proofs have exactly the format of the example file. \\
+Batch of 12 & The 12 diplomas are issued as batch 1 and 12 proofs are written. All 12 are Valid. Refused: a modified PDF, a modified proof, another student's proof, a wrong chain id, a wrong contract address, an unknown issuer, a forged root in the file, an unknown batch. A revoked diploma reads Revoked with its reason, the other 11 stay Valid. \\
+One diploma & Valid with \texttt{verify(issuer, hash)}, Unknown for another issuer, Revoked after a revocation. \\
+Two owners & One approval issues nothing; a non-owner cannot propose; the proposer cannot approve; the approver refuses wrong PDFs or a wrong folder; a call that would fail is stopped before any proposal; a wrong reason is refused by the script and by the contract; an error returned through the multisig is explained. \\
+Files & The tree is saved before sending, even if the proposal then fails; a proof is never overwritten; the proofs of an executed batch can be rebuilt identically. \\
+Errors & A network error is reported as an error, never as Unknown or invalid. \\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -88,6 +88,7 @@ diploma.pdf ──SHA-256──► hash                   received.pdf ──SHA
 ├── scripts/
 │   ├── deploy.js               # two multisigs + registry, on pow / clique (and localhost)
 │   ├── check-deployment.js     # read-only check of a deployment
+│   ├── check-unauthorized.js   # scenario 4: simulates issue() as several accounts (read only)
 │   ├── issue.js                # propose one diploma to the University multisig
 │   ├── issue-batch.js          # propose a class as one Merkle root, then write the proofs
 │   ├── revoke.js               # propose a revocation (single or batch diploma)
@@ -104,7 +105,9 @@ diploma.pdf ──SHA-256──► hash                   received.pdf ──SHA
 │   ├── issuer/                 # University app: local server (server.js) + page (public/)
 │   └── verifier/               # Recruiter app: static page (index.html, main.js, core.js), built into dist/
 ├── samples/
-│   ├── diplomas/               # 12 fictitious diploma PDFs (FICTITIOUS - SPECIMEN)
+│   ├── diplomas/               # 12 fictitious diploma PDFs (FICTITIOUS - SPECIMEN): the class
+│   ├── late-graduate/          # diploma-13.pdf: issued individually after the class
+│   ├── tampered/               # a 1-byte modified PDF and modified proofs (scenarios 2 and 6)
 │   └── proofs/                 # example.json; <net>/batch-<id>/: one proof per PDF + tree.json
 ├── experiments/
 │   ├── consensus/              # block time, confirmation delay, CPU (scripts + CSV)
@@ -114,7 +117,9 @@ diploma.pdf ──SHA-256──► hash                   received.pdf ──SHA
 │   ├── GUIDE.md                # this file
 │   ├── bibliography.md         # Blockcerts, EBSI, ≥ 3 scientific references
 │   ├── stride.md
-│   └── screenshots/            # admin.peers, eth.blockNumber, hashes…
+│   ├── demo/demo.mp4           # demo video: the 8 validation scenarios on Clique
+│   └── screenshots/            # admin.peers, sync, RPC filter, contract, apps/ (issuance on PoW and Clique)
+├── tools/demo/                 # records the demo video (headless Chrome) and assembles it
 ├── hardhat.config.js
 ├── package.json
 └── .env.example                # key folder and account names — NEVER commit .env
@@ -242,6 +247,14 @@ cd network/clique
 # Console on a node: docker exec clique-university geth attach /data/geth.ipc
 # Regenerate after a change in config/accounts.json: node network/clique/scripts/make-genesis.js (then init.sh --force)
 ```
+
+**On Windows (Git Bash).** `init.sh`, `start.sh` and `stop.sh` work as they are, with Docker Desktop. `connect-peers.sh` and `snapshot.sh` do not: Git Bash rewrites the Linux paths `/data/geth.ipc` and `/tmp/...` that they pass to `docker exec` and to Node. Run those two in WSL, or query the nodes directly with path rewriting turned off for that one command, for example:
+
+```bash
+MSYS_NO_PATHCONV=1 docker exec clique-university geth attach --exec 'admin.peers.length + " " + eth.blockNumber' /data/geth.ipc
+```
+
+The peers do not need `connect-peers.sh` after a restart (`config.toml` reconnects them). Chain data copied from another machine works as it is (`network/<net>/data/`, never committed); check it with `node scripts/check-deployment.js <net>`.
 
 **PoW notes**
 - The first start takes about 40 s: each miner builds its Ethash DAG before the first block.
@@ -459,7 +472,7 @@ On `pow`/`clique`, `scripts/deploy.js` (version 3):
 
 Deployment gas (same on both): multisig 1,031,883 each, registry 1,884,596 (version 2: 1,678,120). Each network received 4 transfers of 0.1 ether (the four new owners), then the Ministry proposal `grantRole(ISSUER_ROLE, University multisig)` approved by `ministry-admin` and `ministry-2`.
 
-Read with `node scripts/check-deployment.js <net>` (no key, no transaction; registry through the RPC filter, multisig owners through the University RPC): the admin is the Ministry multisig, the University multisig has `ISSUER_ROLE`, `ministry-admin` and `university-issuer` have **no role**, and both multisigs have the expected three owners, all matching `config/accounts.json`. After the restart, `check.sh` ends with `ALL CHECKS PASSED` on both networks, and `snapshot.sh` was OK before the deployment. No diploma has been issued: `batchCount()` is 0. The 62 contract tests still run on the Hardhat network only. Evidence (version 3): `docs/screenshots/contract/<net>-deploy-v3.txt`, `<net>-state-v3.txt` and `docs/screenshots/rpc-filter/<net>-check-after-deploy-v3.txt`.
+Read with `node scripts/check-deployment.js <net>` (no key, no transaction; registry through the RPC filter, multisig owners through the University RPC): the admin is the Ministry multisig, the University multisig has `ISSUER_ROLE`, `ministry-admin` and `university-issuer` have **no role**, and both multisigs have the expected three owners, all matching `config/accounts.json`. After the restart, `check.sh` ends with `ALL CHECKS PASSED` on both networks, and `snapshot.sh` was OK before the deployment. At deployment no diploma was issued (`batchCount()` was 0); the diplomas issued afterwards are listed in §12. The 62 contract tests still run on the Hardhat network only. Evidence (version 3): `docs/screenshots/contract/<net>-deploy-v3.txt`, `<net>-state-v3.txt` and `docs/screenshots/rpc-filter/<net>-check-after-deploy-v3.txt`.
 
 **Version 2** (kept as history): `0x65f4dab8C64110BD5ba8B49e856561AD3ac0B3D9` on both networks (PoW block 1176, Clique block 1840). Its deployment files are in `deployments/old/<net>-v2.json` and its evidence in the files without the `-v3` suffix. That version is no longer used.
 
@@ -563,7 +576,7 @@ One JSON proof per diploma (format fixed on Day 0, `samples/proofs/example.json`
 
 1. Choose the network and **who you are** (only the owners whose key is on this machine are listed).
 2. **Issue:** a whole class (one Merkle root) or one diploma. *Check files* shows each file with its SHA-256 and the root, without sending anything. *Propose* saves the tree, then creates the proposal.
-3. **Proposals:** every proposal of the University multisig, decoded, with its approvals. A second owner selects the **same PDFs** and clicks *Check and approve*: the server rebuilds the root (or the hash) and refuses if it differs from the proposal. The proposer cannot approve its own proposal. When a class runs, the 12 proofs are written to `samples/proofs/<net>/batch-<id>/` and listed for download.
+3. **Proposals:** every proposal of the University multisig, decoded, with its approvals. A second owner must select the **same PDFs** (the same PDF for one diploma: the app refuses to approve without it) and clicks *Check and approve*: the server rebuilds the root (or the hash) and refuses if it differs from the proposal. The proposer cannot approve its own proposal. When a class runs, the 12 proofs are written to `samples/proofs/<net>/batch-<id>/` and listed for download.
 4. **Revoke:** a PDF, its proof for a class diploma, and one of the four reasons.
 5. **Proofs:** the proofs of every batch issued from this machine, one link per graduate.
 
@@ -736,31 +749,41 @@ Full table in `docs/stride.md` (category · consequences · existing protections
 
 ## 12. Validation scenarios
 
-| # | Scenario | Variant | Shown in |
-|---|---|---|---|
-| 1 | Diploma issued by the University node is verified from the Verifier node | A | Session A-I2, video |
-| 2 | Modified PDF is rejected | A | Session A-I2, video |
-| 3 | Revoked diploma is identified as revoked | A | Session A-I2, video |
-| 4 | Unauthorized account cannot issue | A | Session A-I2, video |
-| 5 | Batch diploma verified with its Merkle proof | A | Session A-I2, video |
-| 6 | Modified Merkle proof is rejected | A | Session A-I2, video |
-| 7 | Stopped node resyncs after restart | A | Session A-I3, video |
-| 8 | Network partition + reconnection, reorgs analyzed | A | Session A-I3, video |
+All 8 scenarios of the assignment were run on **both real networks** (25 December 2026), after the networks, the keys and the chain data were moved to a second machine (Windows 11, Docker Desktop, Git Bash). The University multisig issued the class of 12 (`samples/diplomas/`, one Merkle root), a late graduate individually (`samples/late-graduate/diploma-13.pdf`), and revoked diploma 05 (reason `fraud`). On **Clique** this was done with the **issuer app**, on **PoW** with the **scripts**, each time one owner proposing and another approving.
 
-Scenarios 1 to 6 with the scripts (`<net>` = `pow` or `clique`; replace `<id>` by the proposal id printed):
-
-| # | Command | Expected |
+| Transaction (2 of 3 University owners) | PoW | Clique |
 |---|---|---|
-| 1 | `node scripts/issue.js <pdf> --network <net>`, then `approve.js <id> --pdf <pdf>`; `node merkle/verify-proof.js <pdf> --network <net>` | VALID, read through the Verifier's filter |
-| 2 | `verify-proof.js` with a modified copy of the PDF | UNKNOWN / INVALID |
-| 3 | `node scripts/revoke.js <pdf> --reason fraud --network <net>` + `approve.js`, then `verify-proof.js` | REVOKED, reason fraud |
-| 4 | `node scripts/issue.js <pdf> --as outsider …` (not an owner), or one owner alone | refused (`outsider` is not a University owner); one approval issues nothing |
-| 5 | `node scripts/issue-batch.js samples/diplomas --network <net>` + `approve.js <id> --pdfs samples/diplomas`, then `verify-proof.js <pdf> samples/proofs/<net>/batch-<id>/<name>.json` | VALID |
-| 6 | `verify-proof.js` with one hash of `proof` changed, or another student's proof | UNKNOWN / INVALID |
+| Batch 1: the class of 12, one Merkle root `0x5e7e…a7e6` | block 1219 | block 2175 |
+| `issue`: the late graduate (diploma-13) | block 1227 | block 2184 |
+| `revokeFromBatch`: diploma-05, `fraud` | block 1235 | block 2193 |
 
-The same scenarios 1 to 6 can be shown in the two applications: issue and approve in the issuer app, then check the PDF (and a modified copy, another student's proof, a revoked diploma) in the verifier app.
+| # | Scenario | Result (PoW and Clique) | Evidence |
+|---|---|---|---|
+| 1 | Diploma issued by the University node, verified from the Verifier node | diploma-13 without proof: **VALID**, read through the Verifier's RPC filter | `docs/screenshots/apps/<net>-verify-proof.txt`, `clique-verifier-1-single-valid.png` |
+| 2 | Modified PDF rejected | `samples/tampered/modified-diploma-03.pdf` (1 byte changed): **UNKNOWN / INVALID** | same, `clique-verifier-3-modified-pdf.png` |
+| 3 | Revoked diploma identified | diploma-05 with its proof: **REVOKED**, reason `fraud` | same, `clique-verifier-6-revoked.png`, `pow-4-revoke.txt` |
+| 4 | Unauthorized account cannot issue | `scripts/check-unauthorized.js` (eth_call): outsider, one University owner alone, a Ministry owner and the Ministry multisig refused (`AccessControlUnauthorizedAccount`); only the University multisig accepted. One approval alone issues nothing | `<net>-scenario4-unauthorized.txt`, `clique-issuer-2-proposed.png` |
+| 5 | Batch diploma verified with its Merkle proof | diploma-03 + `samples/proofs/<net>/batch-1/diploma-03.json`: **VALID** | `<net>-verify-proof.txt`, `clique-verifier-2-batch-valid.png` |
+| 6 | Modified Merkle proof rejected | one proof hash changed, or the proof of diploma-04: **UNKNOWN / INVALID**; a Clique proof on PoW: wrong network and contract | same, `clique-verifier-4-modified-proof.png`, `clique-verifier-5-other-proof.png` |
+| 7 | Stopped node resyncs after restart | Verifier stopped 30 to 45 s while the chain advanced, then restarted: **same head and hash after 10.7 s (Clique) and 10.6 s (PoW)** | `<net>-scenario7-restart.txt`; full test a in `experiments/resilience/` |
+| 8 | Network partition, reconnection, reorganizations | from the resilience tests c + d (5-minute split): the longer branch wins, the other side's blocks are reorganized away, `conflictB` is lost | `experiments/resilience/README.md` |
 
-Demo video: **≤ 5 minutes**, all 8 scenarios.
+After the issuance, `check.sh` ended with `ALL CHECKS PASSED` on both networks (`<net>-check-after-issuance.txt`). The proofs of both batches are committed in `samples/proofs/<net>/batch-1/`.
+
+**Commands** (`<net>` = `pow` or `clique`; `<id>` = the proposal id printed by the first command):
+
+| # | Command |
+|---|---|
+| 1 | `node scripts/issue.js samples/late-graduate/diploma-13.pdf --network <net>`, `node scripts/approve.js <id> --as university-3 --pdf samples/late-graduate/diploma-13.pdf --network <net>`, then `node merkle/verify-proof.js samples/late-graduate/diploma-13.pdf --network <net>` |
+| 2 | `node merkle/verify-proof.js samples/tampered/modified-diploma-03.pdf samples/proofs/<net>/batch-1/diploma-03.json --network <net>` |
+| 3 | `node scripts/revoke.js samples/diplomas/diploma-05.pdf --reason fraud --proof samples/proofs/<net>/batch-1/diploma-05.json --network <net>` + `approve.js <id> --pdf …`, then `verify-proof.js` |
+| 4 | `node scripts/check-unauthorized.js samples/late-graduate/diploma-13.pdf --network <net>` |
+| 5 | `node scripts/issue-batch.js samples/diplomas --network <net>` + `approve.js <id> --as university-2 --pdfs samples/diplomas`, then `verify-proof.js samples/diplomas/diploma-03.pdf samples/proofs/<net>/batch-1/diploma-03.json --network <net>` |
+| 6 | `verify-proof.js samples/diplomas/diploma-03.pdf samples/tampered/diploma-03-modified-proof-<net>.json --network <net>` |
+| 7 | `docker stop <net>-verifier`, wait, `docker start <net>-verifier`, compare `eth.getBlock("latest")` on the 3 nodes (or `experiments/resilience/t1-verifier-stop.sh`) |
+| 8 | `experiments/resilience/t3-split-reconnect.sh` |
+
+**Demo video:** [`docs/demo/demo.mp4`](demo/demo.mp4), 2 min 28 s, Clique. `tools/demo/record.js` drove the two apps in headless Chrome on the real network (scenarios 1, 2, 3, 5, 6 and the two-owner rule), with a caption per scenario; scenarios 4, 7 and 8 are shown as slides with the real terminal outputs. `tools/demo/make-video.js` assembled the frames at their real timing; the 102 s spent waiting for confirmations were shortened, as the captions say. It has no narration.
 
 ---
 

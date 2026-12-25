@@ -89,64 +89,60 @@ The tests run on the Hardhat network, with the same two multisigs as \fpath{scri
 
 \paragraph{Checks on both networks.} After the deployment on PoW and on Clique, \fpath{snapshot.sh} reported the same block and hash on the three nodes before the deployment and \fpath{check.sh} ended with ``ALL CHECKS PASSED'' after the restart. \fpath{scripts/check-deployment.js} passed on both: the admin is the Ministry multisig, the University multisig holds the issuer role, \texttt{ministry-admin} and \texttt{university-issuer} hold no role, and the owners of both multisigs are the six expected accounts.
 
-\paragraph{Limit.} The 62 tests run on the Hardhat network only. On PoW and Clique we ran the deployment, with its one Ministry proposal (the issuer grant), the role and owner reads and the RPC filter checks. No diploma was issued on either network.
+\paragraph{Limit.} The 62 tests run on the Hardhat network only. On PoW and Clique we ran the deployment, with its one Ministry proposal (the issuer grant), the role and owner reads and the RPC filter checks. Diplomas were issued afterwards (\cref{sec:validation}).
 
-\subsection{Merkle, issuance and verification tests}
+\subsection{Merkle, issuance and application tests}
 \label{sec:merkle-tests}
-
-\fpath{test/merkle.test.js} runs 29 tests on the Hardhat network with the 12 sample diplomas. It uses the same code as the scripts and the version~3 deployment, so every issuance goes through the University multisig. With the 62 contract tests, the suite has 91 tests, all passing.
-
-\begin{table}[H]
-\centering
-\caption{Merkle, issuance and verification tests. All pass.}
-\label{tab:merkle-tests}
-% source: npx hardhat test (test/merkle.test.js)
-\begin{tabularx}{\textwidth}{@{}p{3.0cm}X@{}}
-\toprule
-Group & What is checked \\
-\midrule
-Library & The ABI of the scripts matches the compiled contracts; SHA-256 of a file; an empty list and duplicates are refused, with the file names; proofs have exactly the format of the example file. \\
-Batch of 12 & The 12 diplomas are issued as batch 1 and 12 proofs are written. All 12 are Valid. Refused: a modified PDF, a modified proof, another student's proof, a wrong chain id, a wrong contract address, an unknown issuer, a forged root in the file, an unknown batch. A revoked diploma reads Revoked with its reason, the other 11 stay Valid. \\
-One diploma & Valid with \texttt{verify(issuer, hash)}, Unknown for another issuer, Revoked after a revocation. \\
-Two owners & One approval issues nothing; a non-owner cannot propose; the proposer cannot approve; the approver refuses wrong PDFs or a wrong folder; a call that would fail is stopped before any proposal; a wrong reason is refused by the script and by the contract; an error returned through the multisig is explained. \\
-Files & The tree is saved before sending, even if the proposal then fails; a proof is never overwritten; the proofs of an executed batch can be rebuilt identically. \\
-Errors & A network error is reported as an error, never as Unknown or invalid. \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-To check that the tests detect faults, we removed, one at a time, the chain id check, the duplicate check, the approver's root check and the no-overwrite rule. Each change made at least one test fail.
-
-We also ran the whole flow on a local Hardhat node: a batch, a single diploma, revocations, the refusals and the verifications. We read the registry through the real RPC filter with \texttt{eth\_call} restricted to the registry. Valid, Revoked and single diplomas were read through it, and a read of the multisig was refused, as designed.
-
-\paragraph{Limit.} The issuance scripts have not been run on PoW or Clique at the time of writing. No diploma has been issued there yet, so the proofs of those networks do not exist yet.
-
-\subsection{Application tests}
 \label{sec:app-tests}
 
-\fpath{test/apps.test.js} runs 12 tests on the Hardhat network. For the verifier, they check the configuration built from the deployment files, the browser bundle, and the answers Valid, Revoked, invalid, Unknown and network error, plus a node on the wrong chain. For the issuer server, they check the whole HTTP flow: preview, a class proposed by one owner and approved by another, the refusals (proposer approving, 11 PDFs instead of 12, no PDF, wrong PDF, wrong reason, issuing again), proofs that download and verify, and the protections (another site's origin, a non-JSON request, a foreign host, an owner without key, bad file names, paths outside the proofs). The whole suite has 103 tests, all passing. Removing the origin check, the host check or the hiding of temporary paths each makes a test fail.
+\fpath{test/merkle.test.js} runs 29 tests with the 12 sample diplomas and the same code as the scripts, so every issuance goes through the University multisig (\cref{tab:merkle-tests}, \cref{app:tests}). \fpath{test/apps.test.js} runs 12 more tests. For the verifier, they check its configuration, the browser bundle and every answer, including a network error and a node on the wrong chain. For the issuer server, they check the HTTP flow with two owners, its refusals (the proposer approving, wrong or missing PDFs, a wrong reason, issuing again) and its protections (another site's origin, a non-JSON request, a foreign host, bad file names). With the 62 contract tests, the suite has 103 tests, all passing on the Hardhat network. To check that the tests detect faults, we removed one check at a time (chain id, duplicates, the approver's root check, no overwrite, origin, host): each change made at least one test fail.
 
-We also drove both pages in a real browser (headless Chrome, through the DevTools protocol) on a local node. The issuer flow worked end to end, and the verifier gave the expected answer in the six cases of \cref{tab:ui-run}.
+Both pages were also driven in a real browser (headless Chrome) on a local node. This found two timing bugs that the unit tests could not see: a reload of the proposal list wiped the next owner's file selection, and \emph{Verify} could run before a file chosen just before had been read. Both are fixed. The scripts were then used on PoW and the applications on Clique (\cref{sec:validation}).
 
-\begin{table}[H]
+\subsection{Validation scenarios on PoW and Clique}
+\label{sec:validation}
+
+\paragraph{Protocol.} We moved the two networks to a second machine (Windows~11, Docker Desktop): the chain data of the three nodes and the owner keys, sent encrypted, never through Git. Both chains started from the copied data (PoW at block 1212, Clique at 1972, the same block and hash on the three nodes), and \fpath{check-deployment.js} passed on both. We then issued the class of 12 sample diplomas as one Merkle root, a late graduate individually (\fpath{diploma-13}, from a September session), and revoked diploma~05 with the reason \texttt{fraud}. Every transaction went through the University multisig: one owner proposed and another approved. On Clique we used the issuer application, on PoW the scripts (\cref{tab:issued}).
+
+\begin{table}[htbp]
 \centering
-\caption{The verifier page in a real browser, on a local node, after a class was issued and diploma~05 revoked with the issuer page.}
-\label{tab:ui-run}
-% source: headless Chrome run of apps/verifier (see PR of the applications)
-\begin{tabularx}{\textwidth}{@{}Xl@{}}
+\caption{Transactions on the two networks, each approved by two of the three University owners.}
+\label{tab:issued}
+% source: docs/screenshots/apps/pow-*.txt and clique-*.png
+\begin{tabularx}{\textwidth}{@{}Xcc@{}}
 \toprule
-Input & Result shown \\
+Transaction & PoW (scripts) & Clique (issuer app) \\
 \midrule
-Diploma 03 and its proof & VALID \\
-Diploma 05 and its proof & REVOKED, reason fraud \\
-Diploma 03 with one byte changed, and its proof & UNKNOWN / INVALID \\
-Diploma 03 and the proof of diploma 04 & UNKNOWN / INVALID \\
-Diploma 03 without a proof (never issued alone) & UNKNOWN / INVALID \\
-Diploma 03 on PoW, filter not running & NETWORK ERROR \\
+Batch 1: the class of 12, one root (152\,093 gas for the approval) & block 1219 & block 2175 \\
+\texttt{issue}: the late graduate & block 1227 & block 2184 \\
+\texttt{revokeFromBatch}: diploma 05, reason \texttt{fraud} & block 1235 & block 2193 \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-This browser run found two bugs that the unit tests could not see, and both are fixed. After an approval, the page reloaded the list of proposals four seconds later and wiped the file selection of the next owner. And \emph{Verify} could run before a file chosen just before had been read.
+\Cref{tab:scenarios} gives the result of the eight scenarios of the assignment. Verification used \fpath{verify-proof.js} on both networks and the verifier application on Clique, reading only through the RPC filter of the Verifier.
 
-\paragraph{Limit.} The applications have not been used on PoW or Clique at the time of writing.
+\begin{table}[htbp]
+\centering
+\caption{The eight validation scenarios. The same result on PoW and on Clique.}
+\label{tab:scenarios}
+% source: docs/screenshots/apps/<net>-verify-proof.txt, <net>-scenario4-unauthorized.txt, <net>-scenario7-restart.txt
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{4.6cm}X@{}}
+\toprule
+\# & Scenario & Observed \\
+\midrule
+1 & Issued by the University, verified from the Verifier & Late graduate, no proof: Valid \\
+2 & Modified PDF & One byte changed: Unknown / invalid \\
+3 & Revoked diploma & Diploma 05 with its proof: Revoked, reason \texttt{fraud} \\
+4 & Unauthorized account & \texttt{issue} simulated as the outsider, one University owner alone, a Ministry owner and the Ministry multisig: all refused; only the University multisig accepted \\
+5 & Batch diploma with its proof & Diploma 03: Valid \\
+6 & Modified proof & One proof hash changed, or the proof of diploma 04: Unknown / invalid \\
+7 & Node stopped, then restarted & Verifier stopped 30--45 s while the chain advanced; same head and hash 10.7 s (Clique) and 10.6 s (PoW) after the restart \\
+8 & Partition and reconnection & From the resilience tests c and d (\cref{sec:results}): the longer branch wins, the other side's blocks are dropped \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+After the issuance, \fpath{check.sh} passed on both networks. The proofs of both batches are in \fpath{samples/proofs/}. The demo video (\fpath{docs/demo/demo.mp4}, 2 min 28 s) shows the scenarios on Clique. A script drove the two applications in a headless browser, with a caption per scenario. Scenarios 4, 7 and 8 appear as slides with the real terminal outputs. The confirmation waits are shortened.
+
+Rehearsing the video on a local node found one more bug in the issuer page. A slow reload of the proposal list could wipe the PDF just selected by the second owner, and the approval of a single diploma then went through without its hash check, because that PDF was optional. The application now requires the PDF for every approval, on the page and on the server, and only the latest reload redraws the list.
