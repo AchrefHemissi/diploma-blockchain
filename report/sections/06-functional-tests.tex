@@ -90,3 +90,33 @@ The tests run on the Hardhat network, with the same two multisigs as \fpath{scri
 \paragraph{Checks on both networks.} After the deployment on PoW and on Clique, \fpath{snapshot.sh} reported the same block and hash on the three nodes before the deployment and \fpath{check.sh} ended with ``ALL CHECKS PASSED'' after the restart. \fpath{scripts/check-deployment.js} passed on both: the admin is the Ministry multisig, the University multisig holds the issuer role, \texttt{ministry-admin} and \texttt{university-issuer} hold no role, and the owners of both multisigs are the six expected accounts.
 
 \paragraph{Limit.} The 62 tests run on the Hardhat network only. On PoW and Clique we ran the deployment, with its one Ministry proposal (the issuer grant), the role and owner reads and the RPC filter checks. No diploma was issued on either network.
+
+\subsection{Merkle, issuance and verification tests}
+\label{sec:merkle-tests}
+
+\fpath{test/merkle.test.js} runs 29 tests on the Hardhat network with the 12 sample diplomas. It uses the same code as the scripts and the version~3 deployment, so every issuance goes through the University multisig. With the 62 contract tests, the suite has 91 tests, all passing.
+
+\begin{table}[H]
+\centering
+\caption{Merkle, issuance and verification tests. All pass.}
+\label{tab:merkle-tests}
+% source: npx hardhat test (test/merkle.test.js)
+\begin{tabularx}{\textwidth}{@{}p{3.0cm}X@{}}
+\toprule
+Group & What is checked \\
+\midrule
+Library & The ABI of the scripts matches the compiled contracts; SHA-256 of a file; an empty list and duplicates are refused, with the file names; proofs have exactly the format of the example file. \\
+Batch of 12 & The 12 diplomas are issued as batch 1 and 12 proofs are written. All 12 are Valid. Refused: a modified PDF, a modified proof, another student's proof, a wrong chain id, a wrong contract address, an unknown issuer, a forged root in the file, an unknown batch. A revoked diploma reads Revoked with its reason, the other 11 stay Valid. \\
+One diploma & Valid with \texttt{verify(issuer, hash)}, Unknown for another issuer, Revoked after a revocation. \\
+Two owners & One approval issues nothing; a non-owner cannot propose; the proposer cannot approve; the approver refuses wrong PDFs or a wrong folder; a call that would fail is stopped before any proposal; a wrong reason is refused by the script and by the contract; an error returned through the multisig is explained. \\
+Files & The tree is saved before sending, even if the proposal then fails; a proof is never overwritten; the proofs of an executed batch can be rebuilt identically. \\
+Errors & A network error is reported as an error, never as Unknown or invalid. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+To check that the tests detect faults, we removed, one at a time, the chain id check, the duplicate check, the approver's root check and the no-overwrite rule. Each change made at least one test fail.
+
+We also ran the whole flow on a local Hardhat node: a batch, a single diploma, revocations, the refusals and the verifications. We read the registry through the real RPC filter with \texttt{eth\_call} restricted to the registry. Valid, Revoked and single diplomas were read through it, and a read of the multisig was refused, as designed.
+
+\paragraph{Limit.} The issuance scripts have not been run on PoW or Clique at the time of writing. No diploma has been issued there yet, so the proofs of those networks do not exist yet.

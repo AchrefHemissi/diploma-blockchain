@@ -242,6 +242,25 @@ Admin change & Two steps, a 3-day wait the admin can cancel; admin and issuer ne
 
 \paragraph{Why the date must be in the contract and not only in our app.} A recruiter may use our application, another one, or read the chain directly. If the date lived only in our application, other readers would still see the fakes as Valid. In the contract, \texttt{verify} itself answers Revoked for the doubtful period, so every reader gets the same answer. The date is set by 2 Ministry keys and written with a public event, so no single person can set it.
 
-\subsection{Merkle tooling and applications}
+\subsection{Merkle tooling and issuance scripts}
+\label{sec:merkle-tooling}
 
-\todo{Write after they exist: the Merkle tree builder, the issuer application and the verifier application (README sections 6 and 7). They are not built at the time of writing.}
+The tools that prepare and check diplomas are command-line scripts in Node.js with ethers.js~6. The shared functions are in \fpath{merkle/lib.js}, so the two applications can reuse them later. Everything in it also runs in a browser, except the two functions that read files.
+
+\paragraph{Sample diplomas.} \fpath{scripts/make-diplomas.js} generates 12 fictitious diploma PDFs with pdf-lib: invented names and student numbers, ``FICTITIOUS - SPECIMEN'' on every page, no logo and no signature. The script refuses to run if one of the files exists, because a regenerated PDF would have another hash and every proof built from the committed files would stop matching. For the same reason, Git treats PDFs as binary files, so their bytes never change.
+
+\paragraph{Tree and proofs.} A diploma hash is the SHA-256 of the PDF bytes, as \texttt{bytes32}. The tree is an OpenZeppelin \texttt{StandardMerkleTree} with leaf type \texttt{bytes32} (\cref{sec:contract}). The builder refuses an empty list and duplicate hashes, and names the files that are the same. Each diploma gets one JSON proof in the format fixed on day~0: batch id, hash, proof, root, contract address, chain id and issuer. \fpath{merkle/build-tree.js} prints the files, their hashes and the root without sending anything. For the 12 samples, the root is \texttt{0x5e7e\ldots a7e6}.
+
+\paragraph{Issuing through the multisig.} The issuer is the University multisig, so issuing takes two people. \fpath{issue.js}, \fpath{issue-batch.js} and \fpath{revoke.js} only \emph{propose} the registry call as one owner. A different owner runs \fpath{approve.js}, and the second approval runs the call. Three checks make this two-person rule useful in practice:
+\begin{itemize}
+  \item \textbf{Before proposing}, the call is simulated as the multisig. A proposal itself always succeeds, so without this check a call that would fail (for example \texttt{AlreadyIssued}) would only fail at approval time.
+  \item \textbf{The approver sees what it signs.} \fpath{approve.js} decodes the proposal. For a batch it rebuilds the root from the folder of PDFs and refuses if the root differs. Otherwise the second owner would approve a hash it cannot check.
+  \item \textbf{The tree is saved before sending.} The batch id is known only after execution, from the \texttt{BatchIssued} event. The run that executes the batch then writes one proof per PDF. If anything fails in between, the saved tree rebuilds the proofs. Existing proofs are never overwritten.
+\end{itemize}
+Revocation reasons are checked before sending, and contract errors, including those returned through the multisig, are explained in plain words. On PoW and Clique, every transaction waits for three confirmations.
+
+\paragraph{Verification.} \fpath{merkle/verify-proof.js} is the recruiter's check, read only. On PoW and Clique it talks only to the RPC filter of the Verifier. It hashes the PDF locally, compares the proof with our own configuration (hash, chain id, contract address, known issuer), then calls \texttt{verify(issuer, hash)} or \texttt{verifyBatch}. The contract uses the root it stores. The root written in the proof file is only compared, never used. The result is Valid, Revoked with the reason, or Unknown / invalid, with the issuer and the date. A network error is reported as an error and never as ``invalid'', because a recruiter must not reject a genuine diploma because a node was down.
+
+\subsection{Applications}
+
+\todo{Write after they exist: the issuer application and the verifier application (README section 7). They will reuse \fpath{merkle/lib.js}. They are not built at the time of writing.}
