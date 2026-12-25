@@ -203,7 +203,7 @@ const MESSAGES = {
   EmptyRoot: "The Merkle root is zero.",
   EmptyBatch: "The batch is empty (size 0).",
   IssuerIsCompromised: "This issuer was marked as compromised and can never issue again.",
-  AccessControlUnauthorizedAccount: "The caller has no ISSUER_ROLE (is the University multisig still the issuer?).",
+  AccessControlUnauthorizedAccount: "This account does not have the required role (only the University multisig holds ISSUER_ROLE).",
   NotOwner: "This account is not an owner of the multisig.",
   AlreadyApproved: "This owner already approved this proposal: a different owner must approve it.",
   AlreadyExecuted: "This proposal has already run.",
