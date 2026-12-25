@@ -396,7 +396,7 @@ On `pow`/`clique`, the script deploys with `getWallet("ministry-admin", provider
   "deployer": "0x…", "deployedAt": "2026-01-15T10:30:00.000Z" }
 ```
 
-**Deployed** (2026-12-25, deployer `0x2881cFa845743be83b15A5D91e730B3559462F59`, issuer `0x5968fEC6E470A4a9b1692867F833714647d244E7`). The address is the same on both networks because the Ministry account sent its first transaction on each chain:
+**Deployed** (2026-12-25, deployer `0x2881cFa845743be83b15A5D91e730B3559462F59`, issuer `0x5968fEC6E470A4a9b1692867F833714647d244E7`). The address is the same on both networks because the deployer and its transaction number (nonce 1) are the same on both chains:
 
 | Network | Contract | Deploy block | Deploy gas | `ISSUER_ROLE` grant (block, gas) |
 |---|---|---|---|---|
