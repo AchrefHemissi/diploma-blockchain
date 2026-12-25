@@ -1,13 +1,14 @@
-// Generates the 12 fictitious diploma PDFs of samples/diplomas/ (GUIDE §2). Invented names and numbers,
-// no logo, no signature, and "FICTITIOUS - SPECIMEN" on every page.
+// Generates the fictitious diploma PDFs (GUIDE §2): the class of 12 in samples/diplomas/ (issued as one
+// Merkle batch) and one late graduate in samples/late-graduate/ (issued individually, after the class).
+// Invented names and numbers, no logo, no signature, and "FICTITIOUS - SPECIMEN" on every page.
 //   node scripts/make-diplomas.js
-// It refuses to run if any of the files already exists: a regenerated PDF would have a different
-// SHA-256, so every hash and proof built from the committed files would stop matching.
+// It never overwrites a PDF: an existing file is kept as it is and only missing files are written. A
+// different PDF would have a different SHA-256, and every hash and proof built from it would stop matching.
 const fs = require("fs");
 const path = require("path");
 const { PDFDocument, StandardFonts, rgb, degrees } = require("pdf-lib");
 
-const OUT = path.join(__dirname, "..", "samples", "diplomas");
+const SAMPLES = path.join(__dirname, "..", "samples");
 const MARK = "FICTITIOUS - SPECIMEN";
 const DATE = new Date("2026-06-30T10:00:00Z"); // fixed metadata dates
 
@@ -27,9 +28,12 @@ const STUDENTS = [
   ["Maya Strand", "26/06/2003", "Assez bien"],
 ];
 
+// A graduate of the September resit session, after the class was issued: issued individually.
+const LATE = [["Yanis Corlette", "04/04/2003", "Passable"]];
+
 const fileName = (i) => `diploma-${String(i + 1).padStart(2, "0")}.pdf`;
 
-async function makeDiploma([name, born, grade], i) {
+async function makeDiploma([name, born, grade], i, issuedOn = "30/06/2026") {
   const doc = await PDFDocument.create();
   doc.setTitle(`${MARK} - Diplôme fictif ${i + 1}`);
   doc.setAuthor("Université Fictive de Démonstration");
@@ -61,25 +65,32 @@ async function makeDiploma([name, born, grade], i) {
   center(name, height - 306, 26, bold);
   center(`né(e) le ${born}  -  N° d'étudiant : SPEC-2026-${String(i + 1).padStart(4, "0")}`, height - 336, 12);
   center(`Mention : ${grade}  -  Promotion 2026`, height - 360, 13);
-  center("Fait le 30/06/2026", height - 400, 12);
+  center(`Fait le ${issuedOn}`, height - 400, 12);
   center("Document fictif généré pour un projet universitaire. Aucune valeur légale.", 56, 10, regular, red);
 
   return doc.save();
 }
 
+const GROUPS = [
+  { dir: "diplomas", students: STUDENTS, first: 0, issuedOn: "30/06/2026" },
+  { dir: "late-graduate", students: LATE, first: STUDENTS.length, issuedOn: "15/09/2026" },
+];
+
 async function main() {
-  const existing = STUDENTS.map((_, i) => fileName(i)).filter((f) => fs.existsSync(path.join(OUT, f)));
-  if (existing.length) {
-    throw new Error(
-      `${existing.length} diploma(s) already exist in samples/diplomas/ (${existing.join(", ")}). ` +
-        "Nothing was written: a new PDF would have a new hash. Delete them on purpose first if you really want new ones."
-    );
-  }
-  fs.mkdirSync(OUT, { recursive: true });
-  for (const [i, student] of STUDENTS.entries()) {
-    const bytes = await makeDiploma(student, i);
-    fs.writeFileSync(path.join(OUT, fileName(i)), bytes, { flag: "wx" }); // wx: never overwrite
-    console.log(`samples/diplomas/${fileName(i)}  ${student[0]}`);
+  for (const g of GROUPS) {
+    const out = path.join(SAMPLES, g.dir);
+    fs.mkdirSync(out, { recursive: true });
+    for (const [k, student] of g.students.entries()) {
+      const i = g.first + k;
+      const rel = `samples/${g.dir}/${fileName(i)}`;
+      if (fs.existsSync(path.join(out, fileName(i)))) {
+        console.log(`${rel}  kept (never overwritten)`);
+        continue;
+      }
+      const bytes = await makeDiploma(student, i, g.issuedOn);
+      fs.writeFileSync(path.join(out, fileName(i)), bytes, { flag: "wx" }); // wx: never overwrite
+      console.log(`${rel}  ${student[0]}`);
+    }
   }
 }
 
