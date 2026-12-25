@@ -1,5 +1,7 @@
 > **About this file.** This is the full technical guide of the project (it was the README). The section numbers (§1 to §15) are kept on purpose: comments in the code and the report say "README section N", and they mean the section N of this file. The short overview is in the [README](../README.md).
 
+The report is [report.pdf](report.pdf), built from [`report/`](../report/): rebuild `docs/report.pdf` each time the report changes (`cd report && latexmk -pdf main.tex && cp main.pdf ../docs/report.pdf`).
+
 # Diploma Integrity and Authenticity without a Single Point of Trust: A Private Blockchain Approach
 
 **Module:** Blockchain — GL5, INSAT (AY 2026–2027)
@@ -152,6 +154,9 @@ npm run compile
 npm test
 ```
 
+> [!WARNING]
+> `scripts/create-accounts.sh --force` deletes the existing keys. Never use it on a machine whose keys control a deployed contract.
+
 `scripts/create-accounts.sh` creates 5 accounts (`university-signer`, `ministry-signer`, `university-issuer`, `ministry-admin`, `outsider`) with the Geth 1.11.6 image. Each gets a random password in `keys/<name>/password.txt`. It refuses to overwrite existing accounts unless run with `--force` (which loses the old keys: never use it once a contract is deployed).
 
 **The 4 other multisig owners** (`ministry-2`, `ministry-3`, `university-2`, `university-3`) are created with the **safe mode** `npm run accounts:missing` (`scripts/create-accounts.sh --missing`). It creates **only the keys that do not exist yet**, never touches an existing key, keeps every existing address of `config/accounts.json` unchanged, adds the new addresses, and stops if an address no longer matches its key. Running it again changes nothing. The 6 owners of the multisigs are therefore `ministry-admin`, `ministry-2`, `ministry-3` (Ministry) and `university-issuer`, `university-2`, `university-3` (University). The genesis files are not affected: they only read the signers and the funded accounts, and the new owners get their gas from `ministry-admin` in `deploy.js`.
@@ -209,6 +214,9 @@ P2P traffic stays inside each Docker network (static IPs), so no P2P port needs 
 **RPC namespaces:** `--http.api eth,net,web3` on every node. `admin`, `personal`, `miner` and `clique` are used **only** from the local console (`docker exec … geth attach`), never over HTTP.
 
 ### 4.3 Run it
+
+> [!WARNING]
+> `init.sh --force` erases the existing chain. Use it only on a new clone, never on a machine that already holds a deployed chain.
 
 ```bash
 # PoW (built)
