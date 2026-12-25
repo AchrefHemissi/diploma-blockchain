@@ -213,18 +213,4 @@ Your accounts have different addresses from ours, so `config/accounts.json`, the
 
 The full list is in the [guide §14](docs/GUIDE.md#14-known-limits), and the report compares a private blockchain, a public network and a central database with a recommendation by situation.
 
-## Repository map
-
-```text
-contracts/    CertificateRegistry, MultiSig, interface
-test/         62 Hardhat tests
-scripts/      deploy, check-deployment, account creation
-network/      pow/, clique/ (Docker nodes) and rpc-filter/
-deployments/  addresses of the contracts on our two networks
-experiments/  consensus, resilience and gas: scripts, results, charts
-docs/         GUIDE.md (full guide), screenshots/ (recorded evidence), assets/
-report/       LaTeX report (build: cd report && latexmk -pdf main.tex)
-config/       networks and account addresses (no key)
-```
-
 **More:** [full technical guide](docs/GUIDE.md) · [report sources](report/) · [consensus results](experiments/consensus/results/summary.md) · [resilience results](experiments/resilience/README.md) · [gas results](experiments/gas/results/summary.md) · [bibliography note](docs/bibliography/note.pdf)
