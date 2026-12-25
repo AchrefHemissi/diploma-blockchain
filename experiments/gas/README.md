@@ -62,7 +62,7 @@ Reading:
 - A batch costs about the same for N = 1 and N = 100 (the contract stores a root, the issuer, the date and the size), so the cost per diploma falls as 1/N. Among the tested sizes the batch is cheaper from N = 10; a batch of 1 costs more than a single `issue()`. Sizes between 1 and 10 were not measured.
 - In return, each diploma needs its JSON proof (6.6 hashes on average at N = 100), and `revokeFromBatch()` costs more than `revoke()` (the difference grows from +3,319 to +8,340 gas), consistent with a longer proof; the two effects were not separated.
 - `verify` and `verifyBatch` are `eth_call`s: no transaction, no gas to pay for the recruiter.
-- The Clique values are inside the Hardhat range. Gas comes from the execution of the contract, not from the consensus; PoW itself was not measured.
+- The Clique values are inside the Hardhat range. Gas comes from the execution of the contract, not from the consensus: the official deployment used the same gas on PoW and Clique (1,678,120 and 54,097). Issuance itself was measured on Hardhat and Clique only.
 
 ## Limits
 

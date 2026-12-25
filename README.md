@@ -524,7 +524,7 @@ Main results (Hardhat, mean ± standard deviation over 10 runs):
 | 50 | 2,420,083 ± 30 | 93,525 ± 4 | 1,870.5 | 25.88 |
 | 100 | 4,840,146 ± 51 | 93,524 ± 5 | 935.2 | 51.75 |
 
-One by one costs about 48,401 gas per diploma at every N. A batch costs about 93,524 gas whatever N, so it is cheaper from N = 10 among the tested sizes (not from N = 1). In return, each diploma needs its JSON proof and `revokeFromBatch()` costs more than `revoke()` (+3,319 to +8,340 gas). Verification is an `eth_call` and costs the recruiter nothing. The Clique values are within the Hardhat range; PoW was not measured.
+One by one costs about 48,401 gas per diploma at every N. A batch costs about 93,524 gas whatever N, so it is cheaper from N = 10 among the tested sizes (not from N = 1). In return, each diploma needs its JSON proof and `revokeFromBatch()` costs more than `revoke()` (+3,319 to +8,340 gas). Verification is an `eth_call` and costs the recruiter nothing. The Clique values are within the Hardhat range, and the official deployment used the same gas on PoW and Clique (1,678,120 and 54,097); issuance itself was measured on Hardhat and Clique only. On our private network gas is not a financial cost (ether has no market value): it limits the work per block and reflects what every node stores, and the real cost is the nodes, which depend on the consensus (§10.1).
 
 ### 10.3 Resilience (both PoW and Clique)
 
