@@ -16,7 +16,7 @@ We build **one variant**, a private blockchain, with two consensus protocols (Po
 | **B** | **Public network**: the same contract on a public Ethereum network, with issuers authorized by their keys | **Discussed in the report only** |
 | **C** | **Traditional centralized system**: Ministry database + signed PDFs + transparency log | **Discussed in the report only** |
 
-> ⚠️ This guide is both our **plan** and our **reproduction guide**. Commands marked *(planned)* are completed as the corresponding scripts are committed. Every deliverable must be reproducible from this file.
+> ⚠️ This guide is our **reproduction guide**: every deliverable must be reproducible from this file.
 
 ---
 
@@ -461,7 +461,7 @@ On `pow`/`clique`, `scripts/deploy.js` (version 3):
   "adminDelay": 259200, "deployedAt": "2026-01-15T10:30:00.000Z" }
 ```
 
-`scripts/lib/multisig.js` has the reusable `propose`, `approve`, `readProposal` and `encodeCall` functions, for the scripts and later the apps. The four new owner keys were created with `npm run accounts:missing` (see Getting started), and version 3 is **deployed on `pow` and `clique`** (below).
+`scripts/lib/multisig.js` has the reusable `propose`, `approve`, `readProposal` and `encodeCall` functions, for the scripts and the apps. The four new owner keys were created with `npm run accounts:missing` (see Getting started), and version 3 is **deployed on `pow` and `clique`** (below).
 
 **Deployed, version 3** (2026-12-25, deployer `ministry-admin` `0x2881cFa845743be83b15A5D91e730B3559462F59`, no role in the registry, handover delay 259,200 s). The addresses differ between the networks, because `ministry-admin` had already sent a different number of transactions on each chain (on Clique, also the separate test registry of the version 2 gas check):
 
@@ -514,7 +514,7 @@ The registry sees the multisig's **address** as the caller, so replacing a key d
 
 The tree builder rejects **duplicate hashes** within a batch, and names the files that are the same. It also rejects an empty folder.
 
-**Tooling** (`merkle/lib.js`, shared by the scripts, the tests and later the apps; everything except reading files also works in a browser):
+**Tooling** (`merkle/lib.js`, shared by the scripts, the tests and the apps; everything except reading files also works in a browser):
 
 | Function | Does |
 |---|---|

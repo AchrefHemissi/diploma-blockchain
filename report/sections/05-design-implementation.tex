@@ -245,7 +245,7 @@ Admin change & Two steps, a 3-day wait the admin can cancel; admin and issuer ne
 \subsection{Merkle tooling and issuance scripts}
 \label{sec:merkle-tooling}
 
-The tools that prepare and check diplomas are command-line scripts in Node.js with ethers.js~6. The shared functions are in \fpath{merkle/lib.js}, so the two applications can reuse them later. Everything in it also runs in a browser, except the two functions that read files.
+The tools that prepare and check diplomas are command-line scripts in Node.js with ethers.js~6. The shared functions are in \fpath{merkle/lib.js}, and the two applications reuse them. Everything in it also runs in a browser, except the two functions that read files.
 
 \paragraph{Sample diplomas.} \fpath{scripts/make-diplomas.js} generates 12 fictitious diploma PDFs with pdf-lib: invented names and student numbers, ``FICTITIOUS - SPECIMEN'' on every page, no logo and no signature. The script refuses to run if one of the files exists, because a regenerated PDF would have another hash and every proof built from the committed files would stop matching. For the same reason, Git treats PDFs as binary files, so their bytes never change.
 
@@ -270,6 +270,15 @@ Both applications are written in JavaScript with ethers.js~6, the language of th
 
 A local server that can sign is a target for any web site open in the same browser. The page of such a site could send a request to \texttt{127.0.0.1} (cross-site request forgery), or use a domain name that resolves to \texttt{127.0.0.1} (DNS rebinding). The server refuses both. It accepts only requests whose \texttt{Host} is itself, and only JSON \texttt{POST} requests whose \texttt{Origin} is its own page.
 
-\paragraph{Verifier application.} The verifier is a static page with no server logic. A build step bundles the page with the shared library and ethers, and writes its configuration from our deployment files: for each network, the URL of the RPC filter, the registry address and the known issuer. The recruiter chooses the PDF and, for a class diploma, its JSON proof. The page checks the chain id of the node, compares the proof with its own configuration, then calls \texttt{verifyBatch} (root read from the contract) or \texttt{verify}. It talks only to the RPC filter of the Verifier, with \texttt{eth\_call} to the registry, so it needs no account and spends no gas. It shows Valid, Revoked with the reason, Unknown / invalid with the reasons, or a network error, which says explicitly that nothing can be concluded.
+\paragraph{Verifier application.} The verifier is a static page with no server logic. A build step bundles the page with the shared library and ethers, and writes its configuration from our deployment files: for each network, the URL of the RPC filter, the registry address and the known issuer. The recruiter chooses the PDF and, for a class diploma, its JSON proof. The page checks the chain id of the node, compares the proof with its own configuration, then calls \texttt{verifyBatch} (root read from the contract) or \texttt{verify}. It talks only to the RPC filter of the Verifier, with \texttt{eth\_call} to the registry, so it needs no account and spends no gas. It shows Valid, Revoked with the reason, Unknown / invalid with the reasons, or a network error, which says explicitly that nothing can be concluded. \Cref{fig:apps} shows both applications on Clique.
+
+\begin{figure}[htbp]
+\centering
+% source: docs/screenshots/apps/clique-issuer-3-batch-issued.png, clique-verifier-2-batch-valid.png (cropped to the result box)
+\includegraphics[width=0.522\textwidth,trim=234bp 363bp 308bp 133bp,clip]{clique-issuer-3-batch-issued.png}\hfill
+\includegraphics[width=0.47\textwidth,trim=290bp 88bp 325bp 440bp,clip]{clique-verifier-2-batch-valid.png}
+\caption{The applications on Clique. Left: the issuer application after the second owner approved the class of 12. Right: the verifier application on diploma~03 with its Merkle proof.}
+\label{fig:apps}
+\end{figure}
 
 \paragraph{Limit.} The verifier trusts the one node it reads. Asking two independent nodes and comparing their answers would remove this trust, but only the Verifier has a public filter in our networks.

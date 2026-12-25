@@ -10,7 +10,7 @@ A registry on a private Ethereum-style blockchain where universities publish the
 ![Node 22+](https://img.shields.io/badge/Node.js-22%2B-3c873a)
 ![Status: feasibility study](https://img.shields.io/badge/status-feasibility%20study-lightgrey)
 
-📄 **[Read the report (PDF, work in progress)](docs/report.pdf)**
+📄 **[Read the report (PDF)](docs/report.pdf)**
 
 > **A feasibility study on one machine, not a product.** The networks and the contract are built and measured. The Merkle tooling, the issuance scripts and the two applications (issuer and verifier) are built, and diplomas were issued and verified on both PoW and Clique: all 8 validation scenarios are shown in the [demo video](docs/demo/demo.mp4). See [Limits](#limits).
 
@@ -219,4 +219,4 @@ Your accounts have different addresses from ours, so `config/accounts.json`, the
 
 The full list is in the [guide §14](docs/GUIDE.md#14-known-limits), and the report compares a private blockchain, a public network and a central database with a recommendation by situation.
 
-**More:** [demo video (2 min 28 s)](docs/demo/demo.mp4) · [full technical guide](docs/GUIDE.md) · [Read the report (PDF, work in progress)](docs/report.pdf) · [report sources](report/) · [consensus results](experiments/consensus/results/summary.md) · [resilience results](experiments/resilience/README.md) · [gas results](experiments/gas/results/summary.md) · [bibliography note](docs/bibliography/note.pdf)
+**More:** [demo video (2 min 28 s)](docs/demo/demo.mp4) · [full technical guide](docs/GUIDE.md) · [Read the report (PDF)](docs/report.pdf) · [report sources](report/) · [consensus results](experiments/consensus/results/summary.md) · [resilience results](experiments/resilience/README.md) · [gas results](experiments/gas/results/summary.md) · [bibliography note](docs/bibliography/note.pdf)
