@@ -1,0 +1,27 @@
+$ node scripts/check-deployment.js clique
+Registry 0x5E5903Bcb2de9Cd30AE8126Ab2896288c43E2ef9 read through the filter http://127.0.0.1:9080
+  defaultAdmin()          = 0x4fa05C979D93B744976de080C308db893B5eA972
+  defaultAdminDelay()     = 259200 s
+  batchCount()            = 0
+  PASS  the admin is the Ministry multisig
+  PASS  Ministry multisig has DEFAULT_ADMIN_ROLE
+  PASS  University multisig has ISSUER_ROLE
+  PASS  ministry-admin (0x2881cFa845743be83b15A5D91e730B3559462F59) has no role
+  PASS  university-issuer (0x5968fEC6E470A4a9b1692867F833714647d244E7) has no role
+  PASS  Ministry multisig has no ISSUER_ROLE
+Multisig owners, read through the University RPC http://127.0.0.1:9042
+  Ministry multisig 0x4fa05C979D93B744976de080C308db893B5eA972
+    owner 1: 0x2881cFa845743be83b15A5D91e730B3559462F59 (ministry-admin)
+    owner 2: 0x7f4ecd584428b97B5643023CBf167e0e973fc15D (ministry-2)
+    owner 3: 0x45B3Ac0A8aA0B661815c76ed1E9363357796b7d4 (ministry-3)
+    threshold 2 of 3, proposals so far: 1
+  PASS  Ministry owners are ministry-admin, ministry-2, ministry-3
+  PASS  Ministry owners match config/accounts.json
+  University multisig 0xb5a6d4894123Cdbc684709F675D886E5B7687A8B
+    owner 1: 0x5968fEC6E470A4a9b1692867F833714647d244E7 (university-issuer)
+    owner 2: 0x10126fDf9751063311C6f010094b954237031F1C (university-2)
+    owner 3: 0x9Fcee568801472C784DB75a6159346F3aB24BAC0 (university-3)
+    threshold 2 of 3, proposals so far: 0
+  PASS  University owners are university-issuer, university-2, university-3
+  PASS  University owners match config/accounts.json
+DEPLOYMENT CHECK PASSED

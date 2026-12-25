@@ -150,9 +150,13 @@ npm run compile
 npm test
 ```
 
-`scripts/create-accounts.sh` creates 5 accounts (`university-signer`, `ministry-signer`, `university-issuer`, `ministry-admin`, `outsider`) with the Geth 1.11.6 image. Each gets a random password in `keys/<name>/password.txt`. It refuses to overwrite existing accounts unless run with `--force`. **Never commit `keys/` or `.env`.** Compile, tests and the `hardhat`/`localhost` networks work without any keys.
+`scripts/create-accounts.sh` creates 5 accounts (`university-signer`, `ministry-signer`, `university-issuer`, `ministry-admin`, `outsider`) with the Geth 1.11.6 image. Each gets a random password in `keys/<name>/password.txt`. It refuses to overwrite existing accounts unless run with `--force` (which loses the old keys: never use it once a contract is deployed).
 
-**Sharing keys (one person creates, the other receives).** Only the machine that ran `accounts:create` has `keys/`. Send the folder to your teammate as an encrypted zip or through a password manager, **never through Git**. The teammate must **not** run the script (it would create different accounts that no longer match `config/accounts.json`). Scripts should pick accounts by name with `getWallet("ministry-admin", provider)` from `config/load-keys.js`, not by position. On `pow`/`clique`, `getSigners()` order is admin, issuer, outsider; if any key is missing the list is empty.
+**The 4 other multisig owners** (`ministry-2`, `ministry-3`, `university-2`, `university-3`) are created with the **safe mode** `npm run accounts:missing` (`scripts/create-accounts.sh --missing`). It creates **only the keys that do not exist yet**, never touches an existing key, keeps every existing address of `config/accounts.json` unchanged, adds the new addresses, and stops if an address no longer matches its key. Running it again changes nothing. The 6 owners of the multisigs are therefore `ministry-admin`, `ministry-2`, `ministry-3` (Ministry) and `university-issuer`, `university-2`, `university-3` (University). The genesis files are not affected: they only read the signers and the funded accounts, and the new owners get their gas from `ministry-admin` in `deploy.js`.
+
+**Never commit `keys/` or `.env`.** Compile, tests and the `hardhat`/`localhost` networks work without any keys.
+
+**Sharing keys (one person creates, the other receives).** Only the machine that ran `accounts:create` (and `accounts:missing`) has `keys/`. Send the folder to your teammate as an encrypted zip or through a password manager, **never through Git**. The teammate must **not** run the script, not even `--missing` (it would create different accounts that no longer match `config/accounts.json`). Scripts should pick accounts by name with `getWallet("ministry-admin", provider)` from `config/load-keys.js`, not by position. On `pow`/`clique`, `getSigners()` order is admin, issuer, outsider; if any key is missing the list is empty.
 
 Shared interfaces fixed on Day 0: `contracts/ICertificateRegistry.sol` (version 3: multisig and `markIssuerCompromised`; since version 2, `verify` takes the issuer, see §5), `samples/proofs/example.json`, `deployments/example.json`, `config/networks.json`, `config/accounts.json`. `scripts/make-example-proof.js` regenerates the example proof.
 
@@ -417,7 +421,7 @@ npx hardhat run scripts/deploy.js --network clique
 
 On `pow`/`clique`, `scripts/deploy.js` (version 3):
 
-1. **Checks first, sends nothing if a check fails:** `deployments/<network>.json` must not exist (it is **never overwritten**), and the six owner keys must exist in `KEYS_DIR` (`ministry-admin`, `ministry-2`, `ministry-3`, `university-issuer`, `university-2`, `university-3`), otherwise it stops with a message that lists the missing ones. `ministry-admin` and `university-issuer` must match `config/accounts.json`.
+1. **Checks first, sends nothing if a check fails:** `deployments/<network>.json` must not exist (it is **never overwritten**), and the six owner keys must exist in `KEYS_DIR` (`ministry-admin`, `ministry-2`, `ministry-3`, `university-issuer`, `university-2`, `university-3`), otherwise it stops with a message that lists the missing ones and names the safe mode (`scripts/create-accounts.sh --missing`). **All six** keys must match `config/accounts.json`.
 2. `ministry-admin` sends 0.1 ether to each of the 4 new accounts for gas.
 3. It deploys the Ministry multisig, the University multisig and the registry (`initialAdmin` = Ministry multisig, handover delay **3 days**). The deployer is one of the Ministry owners but has no role in the registry.
 4. `ministry-admin` proposes `grantRole(ISSUER_ROLE, University multisig)` and `ministry-2` approves it, which runs it. Each transaction waits for **3 confirmations**, because neither network has finality (D10).
@@ -429,16 +433,20 @@ On `pow`/`clique`, `scripts/deploy.js` (version 3):
   "adminDelay": 259200, "deployedAt": "2026-01-15T10:30:00.000Z" }
 ```
 
-`scripts/lib/multisig.js` has the reusable `propose`, `approve`, `readProposal` and `encodeCall` functions, for the scripts and later the apps. The real keys of the four new owners are **not** created yet, and version 3 is **not deployed** on `pow` or `clique` yet; the script is tested on the Hardhat network.
+`scripts/lib/multisig.js` has the reusable `propose`, `approve`, `readProposal` and `encodeCall` functions, for the scripts and later the apps. The four new owner keys were created with `npm run accounts:missing` (see Getting started), and version 3 is **deployed on `pow` and `clique`** (below).
 
-**Deployed, version 2** (2026-12-25, deployer `0x2881cFa845743be83b15A5D91e730B3559462F59`, issuer `0x5968fEC6E470A4a9b1692867F833714647d244E7`). The address is the same on both networks because the deployer and its transaction number (nonce 1) are the same on both chains:
+**Deployed, version 3** (2026-12-25, deployer `ministry-admin` `0x2881cFa845743be83b15A5D91e730B3559462F59`, no role in the registry, handover delay 259,200 s). The addresses differ between the networks, because `ministry-admin` had already sent a different number of transactions on each chain (on Clique, also the separate test registry of the version 2 gas check):
 
-| Network | Contract | Deploy block | Deploy gas | `ISSUER_ROLE` grant (block, gas) |
+| Network | Ministry multisig | University multisig | Registry (`address`) | Blocks (Ministry ms, University ms, registry) |
 |---|---|---|---|---|
-| PoW (42) | `0x65f4dab8C64110BD5ba8B49e856561AD3ac0B3D9` | 1176 | 1,678,120 | 1179, 54,097 |
-| Clique (43) | `0x65f4dab8C64110BD5ba8B49e856561AD3ac0B3D9` | 1840 | 1,678,120 | 1843, 54,097 |
+| PoW (42) | `0xBA16d1Fc860d20D192Bbe08adb3A5A35990844A4` | `0x44cCD1112083F2Ea5fE43ebf5a70817a9368300A` | `0x4fa05C979D93B744976de080C308db893B5eA972` | 1195, 1198, 1202 |
+| Clique (43) | `0x4fa05C979D93B744976de080C308db893B5eA972` | `0xb5a6d4894123Cdbc684709F675D886E5B7687A8B` | `0x5E5903Bcb2de9Cd30AE8126Ab2896288c43E2ef9` | 1901, 1904, 1907 |
 
-Read through the RPC filter, `defaultAdmin()` is the Ministry admin, the University has `ISSUER_ROLE` and the admin does not. `check.sh` ends with `ALL CHECKS PASSED` on both networks. The 33 contract tests still run on the Hardhat network only, and no diploma has been issued yet. Evidence: `docs/screenshots/contract/<net>-deploy.txt` and `docs/screenshots/rpc-filter/<net>-check-after-deploy.txt`.
+Deployment gas (same on both): multisig 1,031,883 each, registry 1,884,596 (version 2: 1,678,120). Each network received 4 transfers of 0.1 ether (the four new owners), then the Ministry proposal `grantRole(ISSUER_ROLE, University multisig)` approved by `ministry-admin` and `ministry-2`.
+
+Read with `node scripts/check-deployment.js <net>` (no key, no transaction; registry through the RPC filter, multisig owners through the University RPC): the admin is the Ministry multisig, the University multisig has `ISSUER_ROLE`, `ministry-admin` and `university-issuer` have **no role**, and both multisigs have the expected three owners, all matching `config/accounts.json`. After the restart, `check.sh` ends with `ALL CHECKS PASSED` on both networks, and `snapshot.sh` was OK before the deployment. No diploma has been issued: `batchCount()` is 0. The 62 contract tests still run on the Hardhat network only. Evidence (version 3): `docs/screenshots/contract/<net>-deploy-v3.txt`, `<net>-state-v3.txt` and `docs/screenshots/rpc-filter/<net>-check-after-deploy-v3.txt`.
+
+**Version 2** (kept as history): `0x65f4dab8C64110BD5ba8B49e856561AD3ac0B3D9` on both networks (PoW block 1176, Clique block 1840). Its deployment files are in `deployments/old/<net>-v2.json` and its evidence in the files without the `-v3` suffix. That version is no longer used.
 
 On the `hardhat` and `localhost` networks it uses the first six test signers (in the order of the owner names above), waits for 1 confirmation and only prints the result: no file is written.
 
@@ -558,24 +566,45 @@ All measurements: **≥ 10 repetitions**, reported as **mean ± standard deviati
 
 ### 10.2 Gas cost
 
+Measured on **version 3** with `reason = "withdrawn"`, in two ways: **a) direct** calls by the issuer (comparable with version 2) and **b) through the University multisig**, where every call is a proposal (`propose` by owner 1, then `approve` by owner 2, which runs the call). One by one means **one proposal per diploma**.
+
 | Case | Sizes |
 |---|---|
 | N diplomas issued one by one (`issue()`) | 1, 10, 50, 100 |
 | N diplomas as one Merkle batch (`issueBatch()`, first batch of a contract; the second is recorded too) | 1, 10, 50, 100 |
 | `revoke()` and `revokeFromBatch()` of one diploma | at each N |
 
-Source: `gasUsed` in the receipts, 10 runs per case on the Hardhat network (new contract and new random hashes each run), plus one short check on Clique with a separate test registry. Commands, method, tables and charts: `experiments/gas/README.md`.
+Source: `gasUsed` in the receipts, 10 runs per case on the Hardhat network (new contracts and new random hashes each run), plus a short check on Clique with **separate test contracts** (a multisig and a registry; 1 issue, a batch of 10, a batch of 100, all through the multisig). The official registry stayed untouched: `batchCount()` was 0 before and after. Commands, method, all tables and charts: `experiments/gas/README.md`. The version 2 results are kept in `experiments/gas/results/v2/`.
 
-Main results (Hardhat, mean ± standard deviation over 10 runs):
+**a) Direct calls** (mean ± standard deviation over 10 runs):
 
 | N | One by one: total | Batch (first): total | Batch: per diploma | Ratio |
 |---:|---:|---:|---:|---:|
-| 1 | 48,399 ± 6 | 93,525 ± 4 | 93,524.8 | 0.52 |
-| 10 | 484,013 ± 13 | 93,526 ± 0 | 9,352.6 | 5.18 |
-| 50 | 2,420,083 ± 30 | 93,525 ± 4 | 1,870.5 | 25.88 |
-| 100 | 4,840,146 ± 51 | 93,524 ± 5 | 935.2 | 51.75 |
+| 1 | 48,401 ± 5 | 93,526 ± 0 | 93,526.0 | 0.52 |
+| 10 | 484,017 ± 12 | 93,525 ± 4 | 9,352.5 | 5.18 |
+| 50 | 2,420,072 ± 30 | 93,524 ± 5 | 1,870.5 | 25.88 |
+| 100 | 4,840,142 ± 43 | 93,525 ± 4 | 935.2 | 51.75 |
 
-One by one costs about 48,401 gas per diploma at every N. A batch costs about 93,524 gas whatever N, so it is cheaper from N = 10 among the tested sizes (not from N = 1). In return, each diploma needs its JSON proof and `revokeFromBatch()` costs more than `revoke()` (+3,319 to +8,340 gas). Verification is an `eth_call` and costs the recruiter nothing. The Clique values are within the Hardhat range, and the official deployment used the same gas on PoW and Clique (1,678,120 and 54,097); issuance itself was measured on Hardhat and Clique only. On our private network gas is not a financial cost (ether has no market value): it limits the work per block and reflects what every node stores, and the real cost is the nodes, which depend on the consensus (§10.1).
+Version 3 costs the same as version 2 for issuing (differences of a few gas, from the random hashes). A revocation costs about 288 gas more (`revoke()`: 74,864 in version 2, 75,151 in version 3), consistent with the added check of the reason.
+
+**b) Through the multisig** (propose + approve, mean of 10 runs, after one unmeasured first proposal; see Limits in `experiments/gas/README.md`):
+
+| N | One by one: total | Extra over direct | Batch (first): total | Extra over direct | `revoke()` | `revokeFromBatch()` |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 254,148 | 205,747 | 323,968 | 230,442 | 334,876 | 392,105 |
+| 10 | 2,541,475 | 2,057,458 | 323,968 | 230,443 | 334,877 | 495,802 |
+| 50 | 12,707,420 | 10,287,348 | 323,967 | 230,443 | 334,877 | 554,184 |
+| 100 | 25,414,731 | 20,574,590 | 323,967 | 230,442 | 334,874 | 582,111 |
+
+- **One diploma issued through the multisig costs 254,148 gas, about 5.25 times the direct 48,401**: 149,281 for `propose` (which stores the call data) and 104,867 for `approve` (which also runs the call).
+- **A batch costs a fixed extra of about 230,000 gas** whatever N (323,968 instead of 93,525 for the first batch), because a batch is one proposal. The saving of the batch is therefore even larger through the multisig: at N = 100, 25,414,731 gas one by one against 323,967 for one batch (ratio 78.4). Among the tested sizes the batch is cheaper from N = 10, as with direct calls.
+- A revocation through the multisig costs about 260,000 gas more for `revoke()` and 314,000 to 499,000 more for `revokeFromBatch()`: the proof is part of the stored call data, so the extra grows with the proof length.
+- **Clique**: the three cases are inside the Hardhat range (254,150 for one issue, 323,969 for a batch of 10, 306,869 for a batch of 100). Gas comes from the execution, not from the consensus.
+- Verification is an `eth_call`: no gas for the recruiter, with or without the multisig.
+
+Charts (`experiments/gas/charts/`): ![Total gas](experiments/gas/charts/gas-total.svg) ![Gas per diploma](experiments/gas/charts/gas-per-diploma.svg)
+
+On our private network gas is not a financial cost (ether has no market value): it limits the work per block and reflects what every node stores. The multisig multiplies the gas of an issuance by about 5 (one by one) or adds a fixed 230,000 gas (batch), in exchange for the protection against one stolen or lost key (§5.5, §11). The real cost is still the nodes (§10.1).
 
 ### 10.3 Resilience (both PoW and Clique)
 

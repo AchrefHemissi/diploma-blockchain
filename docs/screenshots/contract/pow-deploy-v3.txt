@@ -1,0 +1,18 @@
+$ npx hardhat run scripts/deploy.js --network pow
+network pow (chainId 42)
+deployer (ministry-admin, no role in the registry): 0x2881cFa845743be83b15A5D91e730B3559462F59
+admin handover delay: 259200 s (3 days)
+0.1 ETH to ministry-2 0x7f4ecd584428b97B5643023CBf167e0e973fc15D (block 1182, gasUsed 21000)
+0.1 ETH to ministry-3 0x45B3Ac0A8aA0B661815c76ed1E9363357796b7d4 (block 1185, gasUsed 21000)
+0.1 ETH to university-2 0x10126fDf9751063311C6f010094b954237031F1C (block 1188, gasUsed 21000)
+0.1 ETH to university-3 0x9Fcee568801472C784DB75a6159346F3aB24BAC0 (block 1191, gasUsed 21000)
+Ministry MultiSig (block 1195, gasUsed 1031883)
+  0xBA16d1Fc860d20D192Bbe08adb3A5A35990844A4
+University MultiSig (block 1198, gasUsed 1031883)
+  0x44cCD1112083F2Ea5fE43ebf5a70817a9368300A
+CertificateRegistry (block 1202, gasUsed 1884596)
+  0x4fa05C979D93B744976de080C308db893B5eA972
+Ministry proposal 1: grantRole(ISSUER_ROLE, University MultiSig), approved by ministry-admin
+approved by ministry-2, executed: true
+proposal 1: executed true, 2 approvals
+saved deployments/pow.json

@@ -1,0 +1,314 @@
+{
+  "hardhat": {
+    "1": {
+      "oneByOneTotal": {
+        "mean": 48399.4,
+        "sd": 5.796550698475775,
+        "n": 10,
+        "min": 48391,
+        "max": 48403
+      },
+      "oneByOnePer": {
+        "mean": 48399.4,
+        "sd": 5.796550698475775,
+        "n": 10,
+        "min": 48391,
+        "max": 48403
+      },
+      "batchFirstTotal": {
+        "mean": 93524.8,
+        "sd": 3.794733192202055,
+        "n": 10,
+        "min": 93514,
+        "max": 93526
+      },
+      "batchFirstPer": {
+        "mean": 93524.8,
+        "sd": 3.794733192202055,
+        "n": 10,
+        "min": 93514,
+        "max": 93526
+      },
+      "batchSecondTotal": {
+        "mean": 76424.8,
+        "sd": 3.7947331922020555,
+        "n": 10,
+        "min": 76414,
+        "max": 76426
+      },
+      "batchSecondPer": {
+        "mean": 76424.8,
+        "sd": 3.7947331922020555,
+        "n": 10,
+        "min": 76414,
+        "max": 76426
+      },
+      "proofLen": {
+        "mean": 0,
+        "sd": 0,
+        "n": 10,
+        "min": 0,
+        "max": 0
+      },
+      "ratioFirst": 0.5175033787829538,
+      "ratioSecond": 0.6332944279867269,
+      "revoke": {
+        "mean": 74863.4,
+        "sd": 5.796550698475776,
+        "n": 10,
+        "min": 74855,
+        "max": 74867
+      },
+      "revokeFromBatch": {
+        "mean": 78182.8,
+        "sd": 3.794733192202055,
+        "n": 10,
+        "min": 78172,
+        "max": 78184
+      }
+    },
+    "10": {
+      "oneByOneTotal": {
+        "mean": 484013.2,
+        "sd": 12.89961239727768,
+        "n": 10,
+        "min": 483994,
+        "max": 484030
+      },
+      "oneByOnePer": {
+        "mean": 48401.31999999999,
+        "sd": 1.2899612397280988,
+        "n": 10,
+        "min": 48399.4,
+        "max": 48403
+      },
+      "batchFirstTotal": {
+        "mean": 93526,
+        "sd": 0,
+        "n": 10,
+        "min": 93526,
+        "max": 93526
+      },
+      "batchFirstPer": {
+        "mean": 9352.600000000002,
+        "sd": 1.9173831849720224e-12,
+        "n": 10,
+        "min": 9352.6,
+        "max": 9352.6
+      },
+      "batchSecondTotal": {
+        "mean": 76426,
+        "sd": 0,
+        "n": 10,
+        "min": 76426,
+        "max": 76426
+      },
+      "batchSecondPer": {
+        "mean": 7642.6,
+        "sd": 0,
+        "n": 10,
+        "min": 7642.6,
+        "max": 7642.6
+      },
+      "proofLen": {
+        "mean": 3.5,
+        "sd": 0.5270462766947299,
+        "n": 10,
+        "min": 3,
+        "max": 4
+      },
+      "ratioFirst": 5.175172679254967,
+      "ratioSecond": 6.333096066783556,
+      "revoke": {
+        "mean": 74864.6,
+        "sd": 5.059644256269407,
+        "n": 10,
+        "min": 74855,
+        "max": 74867
+      },
+      "revokeFromBatch": {
+        "mean": 80852.6,
+        "sd": 403.7926310482757,
+        "n": 10,
+        "min": 80462,
+        "max": 81245
+      }
+    },
+    "50": {
+      "oneByOneTotal": {
+        "mean": 2420082.8,
+        "sd": 29.50254226333724,
+        "n": 10,
+        "min": 2420054,
+        "max": 2420126
+      },
+      "oneByOnePer": {
+        "mean": 48401.656,
+        "sd": 0.5900508452651558,
+        "n": 10,
+        "min": 48401.08,
+        "max": 48402.52
+      },
+      "batchFirstTotal": {
+        "mean": 93524.8,
+        "sd": 3.794733192202055,
+        "n": 10,
+        "min": 93514,
+        "max": 93526
+      },
+      "batchFirstPer": {
+        "mean": 1870.4960000000003,
+        "sd": 0.07589466384404397,
+        "n": 10,
+        "min": 1870.28,
+        "max": 1870.52
+      },
+      "batchSecondTotal": {
+        "mean": 76426,
+        "sd": 0,
+        "n": 10,
+        "min": 76426,
+        "max": 76426
+      },
+      "batchSecondPer": {
+        "mean": 1528.5200000000002,
+        "sd": 2.396728981215028e-13,
+        "n": 10,
+        "min": 1528.52,
+        "max": 1528.52
+      },
+      "proofLen": {
+        "mean": 5.7,
+        "sd": 0.48304589153964794,
+        "n": 10,
+        "min": 5,
+        "max": 6
+      },
+      "ratioFirst": 25.87637503635399,
+      "ratioSecond": 31.665700154397715,
+      "revoke": {
+        "mean": 74865.8,
+        "sd": 3.794733192202055,
+        "n": 10,
+        "min": 74855,
+        "max": 74867
+      },
+      "revokeFromBatch": {
+        "mean": 82526.6,
+        "sd": 368.30036051510393,
+        "n": 10,
+        "min": 81980,
+        "max": 82766
+      }
+    },
+    "100": {
+      "oneByOneTotal": {
+        "mean": 4840146.4,
+        "sd": 50.848795462626256,
+        "n": 10,
+        "min": 4840084,
+        "max": 4840228
+      },
+      "oneByOnePer": {
+        "mean": 48401.46400000001,
+        "sd": 0.5084879546265251,
+        "n": 10,
+        "min": 48400.84,
+        "max": 48402.28
+      },
+      "batchFirstTotal": {
+        "mean": 93523.6,
+        "sd": 5.059644256269407,
+        "n": 10,
+        "min": 93514,
+        "max": 93526
+      },
+      "batchFirstPer": {
+        "mean": 935.2360000000001,
+        "sd": 0.050596442562695985,
+        "n": 10,
+        "min": 935.14,
+        "max": 935.26
+      },
+      "batchSecondTotal": {
+        "mean": 76424.8,
+        "sd": 3.7947331922020555,
+        "n": 10,
+        "min": 76414,
+        "max": 76426
+      },
+      "batchSecondPer": {
+        "mean": 764.2480000000002,
+        "sd": 0.03794733192202199,
+        "n": 10,
+        "min": 764.14,
+        "max": 764.26
+      },
+      "proofLen": {
+        "mean": 6.6,
+        "sd": 0.5163977794943223,
+        "n": 10,
+        "min": 6,
+        "max": 7
+      },
+      "ratioFirst": 51.75320881574277,
+      "ratioSecond": 63.33214349268824,
+      "revoke": {
+        "mean": 74863.4,
+        "sd": 5.796550698475775,
+        "n": 10,
+        "min": 74855,
+        "max": 74867
+      },
+      "revokeFromBatch": {
+        "mean": 83203.8,
+        "sd": 393.5128968661637,
+        "n": 10,
+        "min": 82740,
+        "max": 83525
+      }
+    }
+  },
+  "crossover": {
+    "first": 10,
+    "second": 10
+  },
+  "clique": [
+    {
+      "what": "issue, 1 diploma",
+      "clique": 48403,
+      "hardhatMean": 48399.4,
+      "hardhatMin": 48391,
+      "hardhatMax": 48403,
+      "inRange": true,
+      "diffPct": 0.007438108736890214
+    },
+    {
+      "what": "issue one by one, 10 diplomas (total)",
+      "clique": 484018,
+      "hardhatMean": 484013.2,
+      "hardhatMin": 483994,
+      "hardhatMax": 484030,
+      "inRange": true,
+      "diffPct": 0.0009917084905941564
+    },
+    {
+      "what": "issueBatch, 10 diplomas (first batch)",
+      "clique": 93526,
+      "hardhatMean": 93526,
+      "hardhatMin": 93526,
+      "hardhatMax": 93526,
+      "inRange": true,
+      "diffPct": 0
+    },
+    {
+      "what": "issueBatch, 100 diplomas (second batch)",
+      "clique": 76426,
+      "hardhatMean": 76424.8,
+      "hardhatMin": 76414,
+      "hardhatMax": 76426,
+      "inRange": true,
+      "diffPct": 0.0015701709392690333
+    }
+  ]
+}

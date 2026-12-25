@@ -1,0 +1,14 @@
+{
+  "network": "clique",
+  "chainId": 43,
+  "registry": "0x2a48CF5adA5c4f9cAdaE09B0042D2467BF2aD922",
+  "universityMultisig": "0xa3eafe1f76cAd1a4c3fe9105Cd28378a47eDA3f3",
+  "deployer": "0x2881cFa845743be83b15A5D91e730B3559462F59",
+  "owners": [
+    "0x5968fEC6E470A4a9b1692867F833714647d244E7",
+    "0x10126fDf9751063311C6f010094b954237031F1C",
+    "0x9Fcee568801472C784DB75a6159346F3aB24BAC0"
+  ],
+  "measuredAt": "2026-12-25T16:16:42.326Z",
+  "note": "Separate test contracts for the gas check. Not the official contracts of deployments/clique.json."
+}
