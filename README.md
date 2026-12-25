@@ -205,7 +205,7 @@ Your accounts have different addresses from ours, so `config/accounts.json`, the
 
 ## Limits
 
-- One machine: all nodes and both signers run on one computer, and all owner keys are on one PC. The independence of the signers is not demonstrated.
+- One machine: the nodes are separate Docker containers, but they all run on one computer and share its disk, clock and network, and all owner keys are on one PC. Docker separates the processes, not the institutions, so the independence of the signers is not demonstrated.
 - Two signers protect against one compromised party, not against both of them together. Clique has no finality, so a client waits for confirmations.
 - The Ministry is still the only institution that authorizes universities, and it can mark an issuer as compromised.
 - Two stolen or two lost keys of one institution break its multisig. `MultiSig.sol` is our own code and has no external audit.
