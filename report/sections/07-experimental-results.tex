@@ -302,10 +302,34 @@ $N$ & Direct & Multisig & Direct & Multisig & Direct & Multisig \\
   \item \textbf{Gas does not depend on the consensus.} The deployments used the same gas on both networks, and the Clique measurements are inside the Hardhat range (\cref{tab:gas-clique}). Issuance was not measured on PoW.
 \end{itemize}
 
-\paragraph{What this cost means on a private network.} On a public network, independent validators are paid, so gas has a market price. On our network the institutions run the nodes because they need the service, and the ether has no market value, so gas is not a financial cost. The real cost is one node per institution: machine, electricity, maintenance and key management. We did not measure it in money. The consensus changes this cost: an idle PoW miner used about 99\,\% of a core and a Clique signer 0.3\,\% (\cref{tab:consensus}), while gas does not. Gas still limits the work per block (30 million gas in our genesis files; the 100 single issues used 4\,840\,142 directly and 25\,414\,731 through the multisig, spread over 200 transactions) and it reflects the data that every node must store. So the batch is still better, with two transactions instead of 200, but here its advantage is less work and less storage for every node, not money. On a public network it would also be money. The extra gas of the multisig is the price of the protection against one stolen or lost key (\cref{sec:review}).
-
 \paragraph{Limits.}
 \begin{itemize}
   \item Hardhat is an in-process network; Clique has one run per case and PoW none. The multisig numbers are for a usual proposal with 2 approvals (not the very first proposal, a third approval or a cancelled one). A few gas units of variation come from the random hashes.
   \item One short reason was used, and revocation was measured for one diploma per $N$. Not measured: building the tree, the JSON proof size, batches above 100, the administration functions (\texttt{markIssuerCompromised}, \texttt{replaceOwner}) and the price of gas in any currency.
 \end{itemize}
+
+\subsection{The real cost: running the nodes, not gas}
+\label{sec:real-cost}
+
+On our private network gas is not money, because the ether has no market value. The real cost is running one node per institution, and PoW wastes a full CPU core per miner even when nobody issues a diploma. \Cref{tab:real-cost} sets the two private networks next to the public network of \cref{sec:public}.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{What an institution pays for, by type of network.}
+\label{tab:real-cost}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & Private PoW & Private Clique & Public network (designed, not built) \\
+\midrule
+Is gas real money? & No & No & Yes \\
+Who runs the nodes? & The institutions & The institutions & The public network's validators; readers may use a node provider \\
+CPU used while idle & 99\,\% of a core per miner & 0.3\,\% of a core per signer & Not measured \\
+What a Merkle batch saves & Work and storage & Work and storage & Work, storage and money \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The institutions run the private nodes because they need the service. Each node costs a machine, electricity, maintenance and key management. We did not measure this cost in money. The consensus changes it (\cref{tab:consensus}), but it does not change the gas.
+
+Gas still matters: it limits the work per block, which is 30 million gas in our genesis files. The 100 single issues used 4\,840\,142 gas directly and 25\,414\,731 through the multisig, spread over 200 transactions. A batch needs two transactions instead. The extra gas of the multisig is the price of the protection against one stolen or lost key (\cref{sec:review}).
