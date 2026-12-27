@@ -1,0 +1,29 @@
+\section{Work division}
+\label{app:work}
+
+Based on the Git history of the repository (authors of the commits and of the present lines).
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Who did what.}
+\label{tab:work}
+% source: git log and git blame, state of 2026-12-27
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Area & Mohamed Achref Hemissi & Khalil Ghimaji \\
+\midrule
+Project setup & Hardhat project, shared interface and proof format, account scripts & \\
+PoW and Clique networks & Genesis files, containers, scripts & Start settings that limit \texttt{eth\_call} to the registry \\
+RPC filter & Filter, tests, fix of the key-case bypass & Restriction of \texttt{eth\_call} to the registry \\
+Smart contracts & Multisig; registry version 3 & First version of the registry and its security hardening \\
+Contract tests & Multisig and governance tests & Registry tests \\
+Deployment & Deployment of version 3 on both networks, deployment check & Deployment script \\
+Merkle tooling and scripts & Multisig helper & Tree and proof library, issuance, revocation and verification scripts, sample diplomas, tests \\
+Applications & & Issuer and verifier applications and their tests \\
+Validation and demo & & The validation scenarios on both networks, demo video \\
+Experiments & Consensus, resilience and gas measurements & \\
+Documentation & Bibliography note; most of the report, README and guide & Parts of the report, README and guide on the contract, the Merkle tooling, the applications and their tests \\
+\bottomrule
+\end{tabularx}
+\end{table}
