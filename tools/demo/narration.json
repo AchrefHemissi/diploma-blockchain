@@ -2,7 +2,7 @@
   "intro": "Démonstration : vérifier des diplômes avec une blockchain privée Ethereum, sur le réseau Clique. Voici les huit scénarios de validation du projet.",
   "issuer_open": "Voici l'application de délivrance de l'université. Elle tourne sur la machine de l'université, et les clés des signataires ne quittent jamais cette machine.",
   "issuer_owner": "Nous agissons d'abord en tant que university issuer, l'un des trois propriétaires du multisig de l'université. Chaque action en demande deux.",
-  "drag_class": "Scénario cinq. On sélectionne les dix diplômes de la promotion Réseaux et Télécommunications, et on les dépose dans l'application.",
+  "drag_class": "Scénario cinq. On sélectionne les dix diplômes de la deuxième promotion, et on les dépose dans l'application.",
   "check": "Le bouton Check files calcule l'empreinte S.H.A. 256 de chaque PDF, puis la racine de Merkle. Tout se fait localement : rien n'est encore envoyé.",
   "propose": "On propose l'émission du lot : une seule racine de Merkle pour toute la promotion. C'est la première approbation sur deux.",
   "one_approval": "Scénario quatre, en partie : avec une seule approbation, rien n'est émis. Le proposant ne peut pas approuver sa propre proposition.",

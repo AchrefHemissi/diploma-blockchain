@@ -38,9 +38,10 @@ const CLASS_B = Array.from({ length: 10 }, (_, i) => B(14 + i));
 const logFile = path.join(out, "log.txt");
 const log = (...a) => { const l = a.join(" "); console.log(l); fs.appendFileSync(logFile, l + "\n"); };
 
-// Duration of each voice clip (WAV, 24 kHz, 16 bit, mono: 48 000 bytes per second after the 44-byte header).
+// Duration of each voice clip, read from its WAV header.
+const { readWav } = require("./wav");
 const voice = {};
-for (const f of fs.readdirSync(VOICE).filter((f) => f.endsWith(".wav"))) voice[f.slice(0, -4)] = (fs.statSync(path.join(VOICE, f)).size - 44) / 48000;
+for (const f of fs.readdirSync(VOICE).filter((f) => f.endsWith(".wav"))) voice[f.slice(0, -4)] = readWav(path.join(VOICE, f)).seconds;
 
 // ------------------------------------------------------------------ DevTools protocol
 let ws, seq = 0;
