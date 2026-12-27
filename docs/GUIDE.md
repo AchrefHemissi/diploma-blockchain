@@ -176,7 +176,7 @@ npm test
 
 **Sharing keys (one person creates, the other receives).** Only the machine that ran `accounts:create` (and `accounts:missing`) has `keys/`. Send the folder to your teammate as an encrypted zip or through a password manager, **never through Git**. The teammate must **not** run the script, not even `--missing` (it would create different accounts that no longer match `config/accounts.json`). Scripts should pick accounts by name with `getWallet("ministry-admin", provider)` from `config/load-keys.js`, not by position. On `pow`/`clique`, `getSigners()` order is admin, issuer, outsider; if any key is missing the list is empty.
 
-Shared interfaces fixed on Day 0: `contracts/ICertificateRegistry.sol` (version 3: multisig and `markIssuerCompromised`; since version 2, `verify` takes the issuer, see §5), `samples/proofs/example.json`, `deployments/example.json`, `config/networks.json`, `config/accounts.json`. `scripts/make-example-proof.js` regenerates the example proof.
+Shared interfaces: `contracts/ICertificateRegistry.sol` (version 3: multisig and `markIssuerCompromised`; since version 2, `verify` takes the issuer, see §5), `samples/proofs/example.json`, `deployments/example.json`, `config/networks.json`, `config/accounts.json`. `scripts/make-example-proof.js` regenerates the example proof.
 
 ---
 
@@ -317,7 +317,7 @@ Evidence (text outputs): `docs/screenshots/rpc-filter/` (`unit-tests.txt`, `pow-
 
 `contracts/CertificateRegistry.sol` implements `contracts/ICertificateRegistry.sol` with OpenZeppelin 5 `AccessControlDefaultAdminRules` + `MerkleProof` (Solidity 0.8.24, `evmVersion: paris`). **Version 3 (multisig).** The admin is the **Ministry multisig** and the issuer is the **University multisig**: two copies of `contracts/MultiSig.sol`, a 2-of-3 wallet (5.5). The constructor takes the admin (`constructor(adminDelay, initialAdmin)`), and the **deployer gets no role**. The deploy script deploys both multisigs and the registry, then grants `ISSUER_ROLE` to the University multisig through a Ministry proposal approved by 2 owners. The Ministry can manage issuers but **cannot issue** itself, and neither institution can act with one key.
 
-> **Interface v2 (security review).** The Day 0 interface stored single diplomas by hash only, so one issuer could "squat" another issuer's hash (see 5.2). Version 2 stores them per **(issuer, hash)**, so `verify(certHash)` became **`verify(issuer, certHash)`**, and adds the error `EmptyBatch`. `verifyBatch`, the events and the JSON proof format are unchanged.
+> **Interface v2 (security review).** The first interface stored single diplomas by hash only, so one issuer could "squat" another issuer's hash (see 5.2). Version 2 stores them per **(issuer, hash)**, so `verify(certHash)` became **`verify(issuer, certHash)`**, and adds the error `EmptyBatch`. `verifyBatch`, the events and the JSON proof format are unchanged.
 
 > **Interface v3 (multisig).** Adds `markIssuerCompromised(issuer, since)`, `compromisedSince(issuer)`, the event `IssuerCompromised` and the errors `InvalidReason`, `InvalidSince`, `IssuerIsCompromised`. The constructor gets a second argument (the admin). Revocation reasons are now limited to four codes. The signatures of `issue`, `issueBatch`, `revoke`, `revokeFromBatch`, `verify` and `verifyBatch` and the JSON proof format are **unchanged**, so the apps do not change.
 
@@ -558,7 +558,7 @@ node scripts/issue-batch.js --proofs-for <batchId> --network <net> [--pdfs <fold
 - **Revocation** targets one diploma: `revoke` for a diploma issued individually, `revokeFromBatch` when `--proof` gives its JSON proof (checked against our config first).
 - Contract errors are explained in plain words, including those returned through the multisig.
 
-One JSON proof per diploma (format fixed on Day 0, `samples/proofs/example.json`). `issuer` is the University multisig:
+One JSON proof per diploma (format of `samples/proofs/example.json`). `issuer` is the University multisig:
 
 ```json
 {
@@ -855,25 +855,19 @@ Discussed in depth in the report:
 
 ## 15. Project organization
 
-Work is split by **layer**, so each part has a clear owner:
+Work division, based on the Git history of the repository (authors of the commits and of the present lines). The same table is in appendix F of the [report](report.pdf).
 
-| Role | Owns |
-|---|---|
-| **M1: Infrastructure & security** | Geth networks (PoW + Clique), Docker, peers and sync, RPC filter, consensus measurements, resilience tests, STRIDE |
-| **M2: Contract & applications** | `CertificateRegistry`, Hardhat tests, deployment, Merkle tree, issuer and verifier apps, gas measurements |
-| **Both** | Bibliography, report, demo video, final review; each tests the other's part |
-
-**Working rules**
-- Each member works on **their own branches** and opens **pull requests**; the other reviews. Every step ends with a pull request merged into `main`.
-- **Parts in sequence:** (1) Day 0 together, where every shared interface is fixed: contract interface (§5.1, committed as `contracts/ICertificateRegistry.sol`), JSON proof format (§7.1), `config/networks.json`, `deployments/<network>.json` format. (2) Two **independent tracks**, each using only what is merged in `main`. (3) **Integration sessions**: A-I1 deploy, A-I2 demo rehearsal, A-I3 final run (see the table below).
-- M2 develops and tests on a **local Hardhat node**; M1 generates its own test traffic (`traffic.js`). Neither track needs the other's scripts.
-
-Order: Day 0, then Variant A. Variants B and C are only discussed in the report.
-
-| | Infrastructure (M1) | Smart contract & apps (M2) | Integration (together) |
-|---|---|---|---|
-| **Day 0** | Repo, tools, accounts, `config/networks.json` | Hardhat project, `ICertificateRegistry.sol`, example JSON proof, deployments format | — |
-| **A · Private blockchain** | 1. PoW network · 2. Clique network · 3. First measurements · 4. RPC filter · 5. Measurement scripts + `traffic.js` · 6. Full consensus measurements · 7. Resilience tests | 1. Contract v1 · 2. Finish the contract · 3. Tests · 4. Deploy + CLI scripts · 5. Merkle tooling · 6. Issuer app · 7. Verifier app · 8. Demo data · 9. Gas measurements | A-I1 Deploy (after A1-4, A2-4) · A-I2 Demo rehearsal (after A1-5, A2-8) · A-I3 Final run (after A1-7, A2-9) |
-| **Shared** | Bibliography (EBSI, Certificate Transparency, 2 papers) · STRIDE lead · report assembly · video 7–8 | Bibliography (Blockcerts, Wüst & Gervais) · STRIDE review · video 1–6 + editing | — |
-
-A deliverable counts only if it is **in the repo and reproducible from this guide**.
+| Area | Mohamed Achref Hemissi | Khalil Ghimaji |
+|---|---|---|
+| Project setup | Hardhat project, shared interface and proof format, account scripts |  |
+| PoW and Clique networks | Genesis files, containers, scripts | Start settings that limit `eth_call` to the registry |
+| RPC filter | Filter, tests, fix of the key-case bypass | Restriction of `eth_call` to the registry |
+| Smart contracts | Multisig; registry version 3 | First version of the registry and its security hardening |
+| Contract tests | Multisig and governance tests | Registry tests |
+| Deployment | Deployment of version 3 on both networks, deployment check | Deployment script |
+| Merkle tooling and scripts | Multisig helper | Tree and proof library, issuance, revocation and verification scripts, sample diplomas, tests |
+| Applications |  | Issuer and verifier applications and their tests |
+| Validation and demo |  | The validation scenarios on both networks, demo video |
+| Security analysis | STRIDE analysis and RPC filter review | Security hardening of the first registry, with STRIDE threats 9 and 10 |
+| Experiments | Consensus, resilience and gas measurements |  |
+| Documentation | Bibliography note; most of the report, README and guide | Parts of the report, README and guide on the contract, the Merkle tooling, the applications and their tests |

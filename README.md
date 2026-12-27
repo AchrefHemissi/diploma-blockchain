@@ -10,9 +10,9 @@ A registry on a private Ethereum-style blockchain where universities publish the
 ![Node 22+](https://img.shields.io/badge/Node.js-22%2B-3c873a)
 ![Status: feasibility study](https://img.shields.io/badge/status-feasibility%20study-lightgrey)
 
-📄 **[Read the report (PDF)](docs/report.pdf)**
+📄 **[Read the report (PDF)](docs/report.pdf)** · 🎬 **[Watch the demo (4 min 7 s, French voice-over)](docs/demo/demo.mp4)**
 
-> **A feasibility study on one machine, not a product.** The networks and the contract are built and measured. The Merkle tooling, the issuance scripts and the two applications (issuer and verifier) are built, and diplomas were issued and verified on both PoW and Clique: all 8 validation scenarios are shown in the [demo video](docs/demo/demo.mp4). See [Limits](#limits).
+> **Everything is built. This is a feasibility study on one machine, not a product.** See [Limits](#limits).
 
 ## The problem and the idea
 
@@ -46,6 +46,23 @@ flowchart LR
   class A res;
 ```
 
+## The two applications
+
+Screenshots from the demo on Clique. Click one to enlarge it.
+
+<table>
+  <tr>
+    <td width="33%"><a href="docs/screenshots/apps/clique-v2-issuer-3-batch-issued.png"><img src="docs/screenshots/apps/clique-v2-issuer-3-batch-issued.png" alt="Issuer app: batch 2 issued with its 10 proofs, listed for download."></a></td>
+    <td width="33%"><a href="docs/screenshots/apps/clique-v2-verifier-2-batch-valid.png"><img src="docs/screenshots/apps/clique-v2-verifier-2-batch-valid.png" alt="Verifier app: a diploma of the class reads Valid."></a></td>
+    <td width="33%"><a href="docs/screenshots/apps/clique-v2-verifier-6-revoked.png"><img src="docs/screenshots/apps/clique-v2-verifier-6-revoked.png" alt="Verifier app: a revoked diploma reads Revoked, reason fraud."></a></td>
+  </tr>
+  <tr>
+    <td><b>Issuer:</b> a class of 10 issued, one proof per graduate.</td>
+    <td><b>Verifier:</b> a diploma of the class is Valid.</td>
+    <td><b>Verifier:</b> a revoked diploma, with its reason.</td>
+  </tr>
+</table>
+
 ## Key results
 
 All numbers come from this repository. Click the source to see the full table.
@@ -54,9 +71,10 @@ All numbers come from this repository. Click the source to see the full table.
 |---|---|---|
 | Idle cost of consensus | A PoW miner uses **99 %** of one CPU core with nobody issuing, a Clique signer **0.3 %** (mean of 10 runs) | [consensus summary](experiments/consensus/results/summary.md) |
 | Cost of a class | One batch of 100 diplomas costs **323,967 gas**, 100 single issues through the multisig cost 25,414,731: **78 times less** | [gas summary](experiments/gas/results/summary.md) |
-| Validation scenarios | **8 of 8** on the real networks: a class of 12 as one Merkle root, a late graduate and a revocation on PoW and Clique, each approved by 2 of 3 owners; modified PDFs and proofs rejected | [guide §12](docs/GUIDE.md#12-validation-scenarios), [video](docs/demo/demo.mp4) |
+| The real cost | On a private network gas is not money. The cost is running **one node per institution**, and PoW wastes a full CPU core per miner even when nobody issues a diploma | [report §7.5](docs/report.pdf) |
+| Validation scenarios | **8 of 8** on the real networks: a class of 12 as one Merkle root, a late graduate and a revocation on PoW and Clique, each approved by 2 of 3 owners; modified PDFs and proofs rejected. A second class of 10 diplomas was issued on Clique for the video | [guide §12](docs/GUIDE.md#12-validation-scenarios), [video](docs/demo/demo.mp4) |
 | Reads while a signer is stopped | **28 of 28** reads worked through the filter while the Ministry signer was stopped for 2 minutes (PoW and Clique). Clique stopped producing blocks, as expected with 2 signers | [test e](experiments/resilience/README.md#e-stop-the-ministry-for-2-minutes) |
-| Tests | **103** tests pass: 62 contract (31 registry, 17 governance, 12 multisig, 2 interface), 29 Merkle, issuance and verification with the 12 sample diplomas, 12 applications | [`test/`](test/) |
+| Tests | **103** tests pass: 62 contract (31 registry, 17 governance, 12 multisig, 2 interface), 29 Merkle, issuance and verification with the 12 sample diplomas, 12 applications | [`test/`](test/), outputs: [tests](docs/screenshots/contract/hardhat-tests.txt), [gas report](docs/screenshots/contract/gas-report.txt), [coverage](docs/screenshots/contract/coverage.txt) |
 
 <table>
   <tr>
