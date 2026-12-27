@@ -28,3 +28,27 @@
   \item \textbf{The verifier trusts the node that answers.} A compromised node can return any status. Asking two independent nodes reduces this risk.
   \item \textbf{Operational cost.} Every institution must run a node, manage keys and learn new tools.
 \end{itemize}
+
+\subsection{A future threat: quantum computers}
+\label{sec:quantum}
+
+This threat is theoretical today. Ethereum signs with ECDSA, which links a private key and a public key. Today nobody can find the private key from the public key. A large quantum computer could, with Shor's algorithm \cite{nistir8547}. The public key of an account is visible once the account has signed \cite{ethquantum}.
+
+SHA-256 and keccak256 are only weakened, so the diploma hashes and the Merkle proofs stay usable. But an attacker who has the owners' keys can register the hash of a fake diploma without breaking any hash. The multisig does not help: its three keys use the same algorithm. On Clique, an attacker with the keys of \emph{both} signers could also build a second chain from an old block. It would replace ours only if it became the heavier chain. One signer's key is not enough. PoW blocks are not signed.
+
+This matters because a diploma must stay verifiable for decades. NIST plans to deprecate ECDSA after 2030 and to disallow it in its standards after 2035 \cite{nistir8547}.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.29\linewidth}p{0.08\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Part} & \textbf{Risk} & \textbf{Proposed solution} \\
+\midrule
+Diploma hashes and Merkle proofs & low & None needed today. \\
+Owner keys (Ministry, University) & high & A new multisig that checks post-quantum signatures, such as ML-DSA (NIST FIPS 204) \cite{fips204}. \\
+Block signatures (Clique) & high & The client itself must change. Geth 1.11.6 does not support it. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The solution has a price. An ML-DSA-44 signature is 2\,420 bytes \cite{fips204}, against 65 bytes for ECDSA in Ethereum, so it means more data and more gas. This solution is designed, not built.

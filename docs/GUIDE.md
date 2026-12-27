@@ -823,6 +823,7 @@ Discussed in depth in the report:
 - **Two signers = weak protection:** it holds against **one** compromised party, not against **collusion** of both.
 - **Prototype on a single host:** all signers run on one machine, so the "independent signers" assumption does not hold. In production, each signer would be run by a different institution on its own infrastructure.
 - **No finality in Clique:** reorgs are possible, as the partition test shows.
+- **Quantum computers (theoretical today):** a large one would break the ECDSA signatures, not the SHA-256 hashes. Post-quantum signatures (ML-DSA) for keys and blocks are proposed, not built.
 - **Obsolete stack:** Geth 1.11 is required because newer versions removed PoW and Clique, so it receives no security updates.
 - **The hash checks the file, not its content:** a re-saved or scanned genuine PDF fails verification.
 - **A valid hash does not prove who is presenting it.**

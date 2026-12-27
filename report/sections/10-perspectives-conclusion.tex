@@ -11,6 +11,7 @@
   \item \textbf{Harden the filter.} TLS, authentication, and the client address taken from a trusted reverse proxy.
   \item \textbf{Keys in production.} Each owner key on a hardware wallet held by a different person, and monitoring of the issuance events.
   \item \textbf{Anchoring.} Build the middle solution of \cref{sec:public}: publish the hash of the Clique chain head on a public network at intervals, to make a collusion of the two signers detectable.
+  \item \textbf{Post-quantum signatures.} Replace ECDSA for the owner keys and for the blocks, as proposed in \cref{sec:quantum}.
 \end{itemize}
 
 \subsection{Conclusion}
