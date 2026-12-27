@@ -1,0 +1,140 @@
+{
+  "network": "clique",
+  "chainId": 43,
+  "contractAddress": "0x5E5903Bcb2de9Cd30AE8126Ab2896288c43E2ef9",
+  "issuer": "0xb5a6d4894123Cdbc684709F675D886E5B7687A8B",
+  "merkleRoot": "0xeab363c97651e5c3ca241464f56bc68cce9b1284b20609c5929e27bbd41a1704",
+  "size": 10,
+  "files": [
+    {
+      "file": "diploma-14.pdf",
+      "certHash": "0x06f39cdb02cacf3fdf22953391ad04f1420607c68ec218ba9dc403f24608c757"
+    },
+    {
+      "file": "diploma-15.pdf",
+      "certHash": "0x3da7ca134ea9dbc66b6a706df1486e698cfa90bf759fd71cbeabc7796add8e2f"
+    },
+    {
+      "file": "diploma-16.pdf",
+      "certHash": "0x943251e6ce2591d0957b7592be8bda4bb706ad24def6290220976e49c8913ed8"
+    },
+    {
+      "file": "diploma-17.pdf",
+      "certHash": "0x700ea024368a38c6979ff4cdb8a26aec67ae1966c9350c4ff700942a7c0acde6"
+    },
+    {
+      "file": "diploma-18.pdf",
+      "certHash": "0x1b0ff0f0620c2a71124f8537238f38a5a5bc654ebb2a6b3f90cecec58ce59780"
+    },
+    {
+      "file": "diploma-19.pdf",
+      "certHash": "0xf164ea36c7579c10ab872792656bbf56064a140550289054fdf538874601fa13"
+    },
+    {
+      "file": "diploma-20.pdf",
+      "certHash": "0xa8a58a8c90a1653f19f2fe4efdebf755161a24cf7595b3eeb171afcd8b91bbf7"
+    },
+    {
+      "file": "diploma-21.pdf",
+      "certHash": "0x5edabfb8d681f727e5d709ac74c230a1fa83f6e5bc7644298b80adf8b1787251"
+    },
+    {
+      "file": "diploma-22.pdf",
+      "certHash": "0x6bb401c548d190fdb54ab7f916b08d53ff34f5d30b29833b123fac333b35fe2e"
+    },
+    {
+      "file": "diploma-23.pdf",
+      "certHash": "0xb6cd6deaf0f598826eea2d0d2b6971ce3be0f85aa831f41846e969a09b121223"
+    }
+  ],
+  "tree": {
+    "format": "standard-v1",
+    "leafEncoding": [
+      "bytes32"
+    ],
+    "tree": [
+      "0xeab363c97651e5c3ca241464f56bc68cce9b1284b20609c5929e27bbd41a1704",
+      "0x6db43ee7d62c5b5faf5481b3cf4cac871c2cd2c4ae523bdd649dbf3508c619fd",
+      "0xdd5ff8384662ac876c2a6266228f2e621c8c8e645305f15336fa638589dd4315",
+      "0xe396a83463d8f5966d75daf7b9534b7e2cab398e5af0e968077577a81508472a",
+      "0x359f2b6080e5b14c6a6e712da36613bf094a71934386861b396c30f07f85cbd7",
+      "0xb7a5a8f54d7a3ad3c699ed81a19adc5ada27308dda86a6b04e0c97baf18eaa68",
+      "0x55383ebf23984f71191d00638e5003c7a8203db5f9e9885cbcaab3f5541311d3",
+      "0xd03ca1794ee221a2efb747b96eeef95c2dcbd5b9dfb41544516c4bbceab1a197",
+      "0xba1ac118aacb90f83cebd1783f4195e9dad22d450d41249337be962b3c405532",
+      "0xdac890bf31e0477c80bc52b5dddcc2caea682f1d14626984764b814765b483ad",
+      "0xa4c9c7718b8b5cf0223e954590329bb3bd8cfae8d9aaa9e029f1cca9c963f313",
+      "0x73d805d5e1b748a09b919fc2d4d5fc3431e7517e5d0849c1da38f740ab4d0b42",
+      "0x6699dc0653de016ff225bbd3b58a2383ec891863e61576a96e522d8a81c65a91",
+      "0x543a79552c48523533c10b660490f23bf23204038fada311ea8198f0acdc312f",
+      "0x4bba93a98e546f42499094c02843455f7258f8a01b565012a7171d795ae68a8f",
+      "0x48a5e9af362ebe335384d325f45e3f6174486dfbc608f64f93c14f11a12f00eb",
+      "0x1f1e5c1d7136ea1631f1c4bee22d891bc049909199448a845e1b59529706a558",
+      "0x0f258ba28cee9c200a891ca0d836b03e3ef3c238ee8891f65682a1798c316984",
+      "0x0c9b618da4c23bf921d3e0705f7600a335a0f14b06bb3d0993c777a55dff0d76"
+    ],
+    "values": [
+      {
+        "value": [
+          "0x06f39cdb02cacf3fdf22953391ad04f1420607c68ec218ba9dc403f24608c757"
+        ],
+        "treeIndex": 16
+      },
+      {
+        "value": [
+          "0x3da7ca134ea9dbc66b6a706df1486e698cfa90bf759fd71cbeabc7796add8e2f"
+        ],
+        "treeIndex": 10
+      },
+      {
+        "value": [
+          "0x943251e6ce2591d0957b7592be8bda4bb706ad24def6290220976e49c8913ed8"
+        ],
+        "treeIndex": 17
+      },
+      {
+        "value": [
+          "0x700ea024368a38c6979ff4cdb8a26aec67ae1966c9350c4ff700942a7c0acde6"
+        ],
+        "treeIndex": 18
+      },
+      {
+        "value": [
+          "0x1b0ff0f0620c2a71124f8537238f38a5a5bc654ebb2a6b3f90cecec58ce59780"
+        ],
+        "treeIndex": 11
+      },
+      {
+        "value": [
+          "0xf164ea36c7579c10ab872792656bbf56064a140550289054fdf538874601fa13"
+        ],
+        "treeIndex": 14
+      },
+      {
+        "value": [
+          "0xa8a58a8c90a1653f19f2fe4efdebf755161a24cf7595b3eeb171afcd8b91bbf7"
+        ],
+        "treeIndex": 15
+      },
+      {
+        "value": [
+          "0x5edabfb8d681f727e5d709ac74c230a1fa83f6e5bc7644298b80adf8b1787251"
+        ],
+        "treeIndex": 13
+      },
+      {
+        "value": [
+          "0x6bb401c548d190fdb54ab7f916b08d53ff34f5d30b29833b123fac333b35fe2e"
+        ],
+        "treeIndex": 12
+      },
+      {
+        "value": [
+          "0xb6cd6deaf0f598826eea2d0d2b6971ce3be0f85aa831f41846e969a09b121223"
+        ],
+        "treeIndex": 9
+      }
+    ]
+  },
+  "batchId": 2
+}
