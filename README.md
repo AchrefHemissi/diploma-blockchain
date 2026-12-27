@@ -234,6 +234,7 @@ Your accounts have different addresses from ours, so `config/accounts.json`, the
 - Two signers protect against one compromised party, not against both of them together. Clique has no finality, so a client waits for confirmations.
 - The Ministry is still the only institution that authorizes universities, and it can mark an issuer as compromised.
 - Geth 1.11.6 no longer receives security updates. It is needed because newer versions removed PoW and Clique.
+- Quantum computers are a theoretical threat today. A large one would break the signatures, not the SHA-256 hashes. The proposed solution, not built, is post-quantum signatures (ML-DSA) for the keys and for the blocks ([report](docs/report.pdf), section 10.3).
 
 The full list is in the [guide §14](docs/GUIDE.md#14-known-limits), and the report compares a private blockchain, a public network and a central database with a recommendation by situation.
 
