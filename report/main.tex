@@ -20,6 +20,8 @@
 \usepackage[style=numeric,sorting=none,backend=biber]{biblatex}
 \usepackage{csquotes}
 \usepackage{multicol}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,columns=fullflexible,keepspaces=true,frame=single,showstringspaces=false}
 \usepackage[hidelinks]{hyperref}
 \usepackage{cleveref}
 
@@ -55,18 +57,20 @@
 
 \begin{titlepage}
   \centering
-  \vspace*{2cm}
+  \vspace*{0.5cm}
   {\large Institut National des Sciences Appliqu\'ees et de Technologie (INSAT)\par}
   {\large Computer Science Engineering, GL5\par}
   \vspace{0.5cm}
   {\large Module: Blockchain\par}
   {\large Academic year 2026--2027\par}
-  \vspace{2.5cm}
+  \vspace{1.2cm}
   {\huge\bfseries Diploma Integrity and Authenticity without a Single Point of Trust: A Private Blockchain Approach\par}
   \vspace{0.8cm}
   {\Large Feasibility study: consensus, security and resilience\par}
-  \vspace{3cm}
+  \vspace{1cm}
   {\large Authors: Mohamed Achref Hemissi and Khalil Ghimaji\par}
+  \vfill
+  \input{sections/00-abstract}
   \vfill
   {\large December 2026\par}
 \end{titlepage}
@@ -98,5 +102,6 @@
 \input{sections/appendix-gas}
 \input{sections/appendix-notes}
 \input{sections/appendix-tests}
+\input{sections/appendix-code}
 
 \end{document}
