@@ -145,6 +145,6 @@ Batch 2: group B, 10 diplomas (demo video) & -- & block 2266 \\
 \end{tabularx}
 \end{table}
 
-After the issuance, \fpath{check.sh} passed on both networks. The proofs of both batches are in \fpath{samples/proofs/}. The demo video (\fpath{docs/demo/demo.mp4}, 4 min 44 s, French voice-over) shows the scenarios on Clique with a second class (group B), the first being already issued. A script played both applications like a person (pointer, clicks, files dragged from an explorer panel); scenarios 4, 7 and 8 are slides with the real outputs, and the confirmation waits are shortened.
+After the issuance, \fpath{check.sh} passed on both networks. The proofs of both batches are in \fpath{samples/proofs/}. The demo video (\fpath{docs/demo/demo.mp4}, 4 min 7 s, French voice-over) shows the scenarios on Clique with a second class (group B), the first being already issued. A script played both applications like a person (pointer, clicks, files dragged from an explorer panel); scenarios 4, 7 and 8 are slides with the real outputs, and the confirmation waits are shortened.
 
 Rehearsing the recordings found two more bugs, now fixed. A slow reload of the proposal list could wipe the PDF just selected by the second owner, so a single approval went through without its hash check: every approval in the application now requires its PDF. And \emph{Clear} on the verifier page also reset the network menu: it now keeps the chosen network.
