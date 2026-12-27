@@ -133,7 +133,10 @@ function start() {
   dropZone($("proof-drop"), $("proof"));
   $("form").addEventListener("submit", onSubmit);
   $("clear").addEventListener("click", () => {
+    // Clear the files, not the network: form.reset() would silently go back to the first network.
+    const chosen = $("network").value;
     $("form").reset();
+    $("network").value = chosen;
     Object.assign(state, { pdf: null, proof: null });
     $("result").hidden = true;
     showNetwork();

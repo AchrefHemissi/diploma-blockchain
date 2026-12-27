@@ -1,5 +1,6 @@
 // Generates the fictitious diploma PDFs (GUIDE §2): the class of 12 in samples/diplomas/ (issued as one
-// Merkle batch) and one late graduate in samples/late-graduate/ (issued individually, after the class).
+// Merkle batch) and one late graduate in samples/late-graduate/ (issued individually, after the class);
+// then group B, a class of 10 of another department in samples/diplomas-b/, and its late graduate.
 // Invented names and numbers, no logo, no signature, and "FICTITIOUS - SPECIMEN" on every page.
 //   node scripts/make-diplomas.js
 // It never overwrites a PDF: an existing file is kept as it is and only missing files are written. A
@@ -31,9 +32,24 @@ const STUDENTS = [
 // A graduate of the September resit session, after the class was issued: issued individually.
 const LATE = [["Yanis Corlette", "04/04/2003", "Passable"]];
 
+// Group B: the class of another department (Réseaux et Télécommunications), and its late graduate.
+const STUDENTS_B = [
+  ["Adam Velorin", "09/02/2003", "Bien"],
+  ["Sarra Moutel", "21/06/2003", "Très bien"],
+  ["Bilel Arcand", "03/10/2002", "Assez bien"],
+  ["Emna Torvik", "15/01/2003", "Bien"],
+  ["Ghassen Lirot", "27/07/2002", "Passable"],
+  ["Meriem Calvas", "11/04/2003", "Très bien"],
+  ["Tarek Ombrel", "06/12/2002", "Assez bien"],
+  ["Yasmine Delcour", "18/08/2003", "Bien"],
+  ["Walid Fernac", "29/03/2002", "Passable"],
+  ["Asma Quintel", "02/11/2003", "Bien"],
+];
+const LATE_B = [["Rayen Malvoy", "13/05/2003", "Assez bien"]];
+
 const fileName = (i) => `diploma-${String(i + 1).padStart(2, "0")}.pdf`;
 
-async function makeDiploma([name, born, grade], i, issuedOn = "30/06/2026") {
+async function makeDiploma([name, born, grade], i, issuedOn = "30/06/2026", specialty = "Génie Logiciel") {
   const doc = await PDFDocument.create();
   doc.setTitle(`${MARK} - Diplôme fictif ${i + 1}`);
   doc.setAuthor("Université Fictive de Démonstration");
@@ -60,7 +76,7 @@ async function makeDiploma([name, born, grade], i, issuedOn = "30/06/2026") {
   center("Université Fictive de Démonstration", height - 100, 22, bold);
   center("École Supérieure d'Ingénierie Imaginaire", height - 126, 14);
   center("DIPLÔME D'INGÉNIEUR (SPÉCIMEN)", height - 190, 28, bold);
-  center("Spécialité : Génie Logiciel", height - 222, 15);
+  center(`Spécialité : ${specialty}`, height - 222, 15);
   center("est décerné à", height - 270, 13);
   center(name, height - 306, 26, bold);
   center(`né(e) le ${born}  -  N° d'étudiant : SPEC-2026-${String(i + 1).padStart(4, "0")}`, height - 336, 12);
@@ -71,9 +87,12 @@ async function makeDiploma([name, born, grade], i, issuedOn = "30/06/2026") {
   return doc.save();
 }
 
+const NETWORKS_SPECIALTY = "Réseaux et Télécommunications";
 const GROUPS = [
   { dir: "diplomas", students: STUDENTS, first: 0, issuedOn: "30/06/2026" },
   { dir: "late-graduate", students: LATE, first: STUDENTS.length, issuedOn: "15/09/2026" },
+  { dir: "diplomas-b", students: STUDENTS_B, first: 13, issuedOn: "30/06/2026", specialty: NETWORKS_SPECIALTY },
+  { dir: "late-graduate", students: LATE_B, first: 23, issuedOn: "15/09/2026", specialty: NETWORKS_SPECIALTY },
 ];
 
 async function main() {
@@ -87,7 +106,7 @@ async function main() {
         console.log(`${rel}  kept (never overwritten)`);
         continue;
       }
-      const bytes = await makeDiploma(student, i, g.issuedOn);
+      const bytes = await makeDiploma(student, i, g.issuedOn, g.specialty);
       fs.writeFileSync(path.join(out, fileName(i)), bytes, { flag: "wx" }); // wx: never overwrite
       console.log(`${rel}  ${student[0]}`);
     }
