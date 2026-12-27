@@ -9,7 +9,7 @@ Both networks run as Docker containers on one machine, one container per node, o
 \centering
 \caption{Network parameters.}
 \label{tab:params}
-% source: README.md section 4.2; experiments/conditions.md; network/clique/genesis.json
+% source: docs/GUIDE.md section 4.2; experiments/conditions.md; network/clique/genesis.json
 \begin{tabularx}{\textwidth}{@{}lXX@{}}
 \toprule
 Parameter & PoW & Clique \\
@@ -249,7 +249,7 @@ The tools that prepare and check diplomas are command-line scripts in Node.js wi
 
 \paragraph{Sample diplomas.} \fpath{scripts/make-diplomas.js} generates 12 fictitious diploma PDFs with pdf-lib: invented names and student numbers, ``FICTITIOUS - SPECIMEN'' on every page, no logo and no signature. The script refuses to run if one of the files exists, because a regenerated PDF would have another hash and every proof built from the committed files would stop matching. For the same reason, Git treats PDFs as binary files, so their bytes never change.
 
-\paragraph{Tree and proofs.} A diploma hash is the SHA-256 of the PDF bytes, as \texttt{bytes32}. The tree is an OpenZeppelin \texttt{StandardMerkleTree} with leaf type \texttt{bytes32} (\cref{sec:contract}). The builder refuses an empty list and duplicate hashes, and names the files that are the same. Each diploma gets one JSON proof in the format fixed on day~0: batch id, hash, proof, root, contract address, chain id and issuer. \fpath{merkle/build-tree.js} prints the files, their hashes and the root without sending anything. For the 12 samples, the root is \texttt{0x5e7e\ldots a7e6}.
+\paragraph{Tree and proofs.} A diploma hash is the SHA-256 of the PDF bytes, as \texttt{bytes32}. The tree is an OpenZeppelin \texttt{StandardMerkleTree} with leaf type \texttt{bytes32} (\cref{sec:contract}). The builder refuses an empty list and duplicate hashes, and names the files that are the same. Each diploma gets one JSON proof with these fields: batch id, hash, proof, root, contract address, chain id and issuer. \fpath{merkle/build-tree.js} prints the files, their hashes and the root without sending anything. For the 12 samples, the root is \texttt{0x5e7e\ldots a7e6}.
 
 \paragraph{Issuing through the multisig.} The issuer is the University multisig, so issuing takes two people. \fpath{issue.js}, \fpath{issue-batch.js} and \fpath{revoke.js} only \emph{propose} the registry call as one owner. A different owner runs \fpath{approve.js}, and the second approval runs the call. Three checks make this two-person rule useful in practice:
 \begin{itemize}
@@ -264,7 +264,7 @@ Revocation reasons are checked before sending, and contract errors, including th
 \subsection{Applications}
 \label{sec:apps}
 
-Both applications are written in JavaScript with ethers.js~6, the language of the contract tests and the scripts (D11). The browser computes SHA-256 locally, so a PDF never has to be sent anywhere. Both reuse \fpath{merkle/lib.js}, so the applications, the scripts and the tests run the same checks.
+Both applications are written in JavaScript with ethers.js~6, the language of the contract tests and the scripts. The browser computes SHA-256 locally, so a PDF never has to be sent anywhere. Both reuse \fpath{merkle/lib.js}, so the applications, the scripts and the tests run the same checks.
 
 \paragraph{Issuer application.} Issuing needs the keys of two University owners, and keys must not live in a web page. The issuer application is therefore a small Node.js server on \texttt{127.0.0.1} of the University machine. It serves one page and runs the tested issuance code of \cref{sec:merkle-tooling}. The page picks the PDFs. The server hashes them, shows the fingerprints and the root before anything is sent, then proposes as the owner who uses the page. A second owner sees the open proposals, decoded. To approve, that owner selects the same PDFs, and the server refuses if the rebuilt root or hash differs. When a class is issued, the server writes one proof per graduate and offers them for download. Revocation takes a PDF, its proof for a class diploma, and one of the four reason codes.
 

@@ -1,0 +1,146 @@
+\clearpage
+\section{Key code and evidence}
+\label{app:code}
+
+\subsection{Four functions of the registry}
+
+Copied from \fpath{contracts/CertificateRegistry.sol} (lines 88--92, 97--108, 166--176, 220--222). \texttt{issue} records one diploma, \texttt{issueBatch} records the root of a class, \texttt{verifyBatch} is the free read used for a class diploma, and \texttt{\_leaf} computes the leaf of the Merkle tree.
+
+\begin{lstlisting}
+    function issue(bytes32 certHash) external onlyRole(ISSUER_ROLE) {
+        if (certificates[msg.sender][certHash] != 0) revert AlreadyIssued();
+        certificates[msg.sender][certHash] = uint64(block.timestamp);
+        emit CertificateIssued(certHash, msg.sender);
+    }
+
+    function issueBatch(bytes32 merkleRoot, uint32 size) external onlyRole(ISSUER_ROLE) returns (uint256 batchId) {
+        if (merkleRoot == bytes32(0)) revert EmptyRoot();
+        if (size == 0) revert EmptyBatch();
+        batchId = ++batchCount;
+        batches[batchId] = Batch({
+            merkleRoot: merkleRoot,
+            issuer: msg.sender,
+            issuedAt: uint64(block.timestamp),
+            size: size
+        });
+        emit BatchIssued(batchId, merkleRoot, size, msg.sender);
+    }
+
+    function verifyBatch(uint256 batchId, bytes32 certHash, bytes32[] calldata proof)
+        external
+        view
+        returns (Status status, address issuer, uint64 issuedAt, string memory reason)
+    {
+        Batch storage batch = batches[batchId];
+        if (batch.merkleRoot == bytes32(0) || !MerkleProof.verifyCalldata(proof, batch.merkleRoot, _leaf(certHash))) {
+            return (Status.Unknown, address(0), 0, "");
+        }
+        return _status(batch.issuer, batch.issuedAt, certHash);
+    }
+
+    function _leaf(bytes32 certHash) private pure returns (bytes32) {
+        return keccak256(bytes.concat(keccak256(abi.encode(certHash))));
+    }
+\end{lstlisting}
+
+\subsection{One JSON proof}
+
+The proof of diploma~03 of the class on Clique (\fpath{samples/proofs/clique/batch-1/diploma-03.json}).
+
+\begin{lstlisting}
+{
+  "version": 1,
+  "batchId": 1,
+  "certHash": "0xc519a6b6c565f9c3f99211b735edeaa76bf81b3a7441fe48643fca7ac0258d15",
+  "proof": [
+    "0x9500556cb6ac20854a8060981cbe4f3076744e27a3765214a3a903ae6b93c10d",
+    "0x0c124850a456a68a1be9e052aa113c2c389e1fc797b45f6680a4dd0c769baed4",
+    "0xaf803f60c858bfde7a20e722eda2b64c22e09e84a69e60f3e77f2574d7bbca51",
+    "0x4f8d621288eaadcd76ff91e82462c4e9548221acdabf015e9a9225d7650f3e7f"
+  ],
+  "merkleRoot": "0x5e7ecc22af8f80e3daf23cf86a7195c2f07e1f73170f41dcc98033741c40a7e6",
+  "contractAddress": "0x5E5903Bcb2de9Cd30AE8126Ab2896288c43E2ef9",
+  "chainId": 43,
+  "issuer": "0xb5a6d4894123Cdbc684709F675D886E5B7687A8B"
+}
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Fields of a JSON proof.}
+\label{tab:proof-fields}
+% source: merkle/lib.js (checkProof, verifyDiploma)
+\begin{tabularx}{\textwidth}{@{}p{2.8cm}X@{}}
+\toprule
+Field & Meaning and use by the verifier \\
+\midrule
+\texttt{version} & Version of the proof format (1). \\
+\texttt{batchId} & Number of the class on the contract; given to \texttt{verifyBatch}. \\
+\texttt{certHash} & SHA-256 of the PDF. It must equal the hash that the verifier computes from the PDF received. \\
+\texttt{proof} & The sibling hashes from the leaf up to the root: four for a class of 12. \\
+\texttt{merkleRoot} & Root of the class, for information. The contract uses the root it stores; a difference is reported. \\
+\texttt{contractAddress} & Must be the registry in the verifier's own configuration. \\
+\texttt{chainId} & Must be the network in the verifier's own configuration (43 for Clique). \\
+\texttt{issuer} & Address of the University multisig. It must be in the verifier's list of known issuers. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{The three answers of the verifier}
+
+Screenshots of the verifier application on Clique, cropped to the answer. They come from the first recorded run of the validation scenarios (\fpath{docs/screenshots/apps/}).
+
+\begin{minipage}{\textwidth}\centering
+\includegraphics[width=0.72\textwidth,trim={276 87 276 493},clip]{clique-verifier-1-single-valid.png}\\[2pt]
+{\small Valid: the diploma of the late graduate, issued individually.}\end{minipage}\par\medskip
+\begin{minipage}{\textwidth}\centering
+\includegraphics[width=0.72\textwidth,trim={276 87 276 414},clip]{clique-verifier-6-revoked.png}\\[2pt]
+{\small Revoked: class diploma 05, with the stored reason.}\end{minipage}\par\medskip
+\begin{minipage}{\textwidth}\centering
+\includegraphics[width=0.72\textwidth,trim={276 88 276 440},clip]{clique-verifier-3-modified-pdf.png}\\[2pt]
+{\small Unknown or invalid: diploma 03 with one byte of the PDF changed.}\end{minipage}\par\medskip
+
+\subsection{Peers and blocks on both networks}
+
+Read on each node from the local console with \texttt{geth attach} (read only) on 2026-12-25 at 16:38 UTC. The full output is in \fpath{docs/screenshots/pow/admin-peers.txt} and \fpath{docs/screenshots/clique/admin-peers.txt}. Each node has two peers, and the three nodes of a network agree on the block number and hash.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{\texttt{eth.blockNumber} and \texttt{admin.peers} of the six nodes.}
+\label{tab:peers}
+% source: docs/screenshots/{pow,clique}/admin-peers.txt
+\begin{tabularx}{\textwidth}{@{}lllX@{}}
+\toprule
+Node & Block & Block hash & Peers (remote address) \\
+\midrule
+\texttt{pow-university} & 1212 & \texttt{0xa17911d3\ldots} & Ministry (\texttt{172.25.0.12}), Verifier (\texttt{172.25.0.13}) \\
+\texttt{pow-ministry} & 1212 & \texttt{0xa17911d3\ldots} & University (\texttt{172.25.0.11}), Verifier (\texttt{172.25.0.13}) \\
+\texttt{pow-verifier} & 1212 & \texttt{0xa17911d3\ldots} & University (\texttt{172.25.0.11}), Ministry (\texttt{172.25.0.12}) \\
+\midrule
+\texttt{clique-university} & 1972 & \texttt{0xc2f29449\ldots} & Ministry (\texttt{172.26.0.12}), Verifier (\texttt{172.26.0.13}) \\
+\texttt{clique-ministry} & 1972 & \texttt{0xc2f29449\ldots} & University (\texttt{172.26.0.11}), Verifier (\texttt{172.26.0.13}) \\
+\texttt{clique-verifier} & 1972 & \texttt{0xc2f29449\ldots} & University (\texttt{172.26.0.11}), Ministry (\texttt{172.26.0.12}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+An extract of the console output of the PoW University node (\texttt{...} marks removed lines):
+
+\begin{lstlisting}
+eth.blockNumber = 1212
+hash of block 1212 = 0xa17911d3009ca1ea090713f704a25c03157e049972b3541b895a78dd6b0c3ff8
+peer count = 2
+admin.peers = [
+  {
+    "name": "Geth/v1.11.6-stable-ea9e62ca/linux-amd64/go1.20.3",
+      ...
+      "remoteAddress": "172.25.0.12:34430",
+      ...
+  },
+  ...
+]
+\end{lstlisting}
+
+\paragraph{Test outputs.} The outputs of \texttt{npx hardhat test} (103 tests passing), of the same command with \texttt{REPORT\_GAS=true}, and of \texttt{npx hardhat coverage} are in \fpath{docs/screenshots/contract/} (\fpath{hardhat-tests.txt}, \fpath{gas-report.txt}, \fpath{coverage.txt}).

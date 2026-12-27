@@ -1,0 +1,6 @@
+\begin{minipage}{\textwidth}
+\centering\textbf{Abstract}\par\smallskip
+\setlength{\leftskip}{0pt}\setlength{\rightskip}{0pt}\setlength{\parfillskip}{0pt plus 1fil}
+A recruiter who receives a diploma as a PDF cannot tell from the file whether the named university issued it, or whether it was changed afterwards. Asking the university depends on one party being available and honest. We study a registry on a private Ethereum blockchain that stores only the SHA-256 hashes of diplomas, or one Merkle root for a whole class, and that anyone can read for free. We built a three-node network with Proof of Work and with Clique Proof of Authority. The Ministry, which authorizes universities, and the University, which issues and revokes, are each a 2-of-3 multisignature contract. Diplomas were issued, verified and revoked on both networks, and altered files and proofs were rejected. Clique produced a block every 5.00\,s and each idle signer used 0.3\,\% of a processor core, against a full core for each Proof of Work miner. Through the multisignature contract, 100 diplomas cost 323\,967 gas as one batch, 78 times less than one by one. The main limit is that this is a feasibility study: all nodes and owner keys are on one machine, so the independence of the institutions is not demonstrated in practice.
+\par
+\end{minipage}\par

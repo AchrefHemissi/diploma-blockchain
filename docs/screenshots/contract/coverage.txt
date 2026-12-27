@@ -1,0 +1,172 @@
+◇ injected env (0) from .env
+
+Version
+=======
+> solidity-coverage: v0.8.17
+
+Instrumenting for coverage...
+=============================
+
+> CertificateRegistry.sol
+> ICertificateRegistry.sol
+> MultiSig.sol
+
+Compilation:
+============
+
+Compiled 16 Solidity files successfully (evm target: paris).
+
+Network Info
+============
+> HardhatEVM: v2.30.0
+> network:    hardhat
+
+
+
+  CertificateRegistry
+    ✔ 1. issues a diploma (43ms)
+    ✔ 2. rejects double issuance
+    ✔ 3. rejects issuance by an unauthorized account
+    ✔ 4. verifies a diploma (Valid), and an unknown or modified one (Unknown)
+    ✔ 5. revokes a diploma
+    ✔ 6. verifies a revoked diploma (Revoked + reason)
+    ✔ 7. accepts a valid Merkle proof (every leaf of the batch) (38ms)
+    ✔ 8. rejects an incorrect Merkle proof (Unknown)
+    extra cases
+      ✔ rejects revocation by a non-original issuer (single and batch)
+      ✔ revokes one diploma of a batch; the others stay valid
+      ✔ rejects revokeFromBatch with a wrong proof or an unknown batch
+      ✔ rejects revocation of an unknown single diploma
+      ✔ lets the admin grant and remove ISSUER_ROLE
+      ✔ lets only the admin manage roles
+      ✔ emits BatchIssued with the right arguments and numbers batches from 1
+      ✔ returns the batch id from issueBatch
+      ✔ emits events with the right arguments (issue, revoke)
+    additional cases
+      ✔ gives DEFAULT_ADMIN_ROLE only to the initial admin: the admin cannot issue
+      ✔ rejects an empty Merkle root
+      ✔ rejects a double revocation (single and batch)
+      ✔ never lets an issuer re-issue a hash it revoked
+      ✔ rejects an empty batch (size 0)
+      ✔ keeps two issuers independent when the same hash is in both of their batches
+      ✔ matches the OpenZeppelin leaf convention (example proof from samples/)
+    hash squatting between issuers
+      ✔ lets an issuer issue its hash even if another issuer published it first
+      ✔ answers Unknown when the diploma is checked against the wrong issuer
+      ✔ keeps revocations of a shared hash separate per issuer
+    admin safety
+      ✔ has exactly one admin, with the handover delay set at deployment
+      ✔ hands the admin role over in two steps, only after the delay
+      ✔ lets the admin cancel a pending handover
+      ✔ never lets one account be admin and issuer
+
+  Governance with multisigs (version 3)
+    ✔ the admin is the Ministry multisig, the issuer is the University multisig, the deployer has no role
+    ✔ lost key: the two others replace it, then revoke an OLD diploma; the University address does not change
+    ✔ stolen key: its approval no longer counts after the replacement
+    ✔ admin handover: the Ministry multisig begins it, and it works only after 3 days
+    one key alone cannot, two keys can
+      ✔ issue
+      ✔ revoke
+      ✔ add a university
+      ✔ replace an owner
+      ✔ the University multisig cannot manage roles, and the Ministry multisig cannot issue
+    two stolen keys
+      ✔ the fakes become Revoked 'issuer-compromised'; older diplomas stay Valid (single and batch) (58ms)
+      ✔ the thief can no longer issue or revoke, and a normal revocation keeps its own reason (76ms)
+      ✔ the admin can correct the date later (60ms)
+    markIssuerCompromised
+      ✔ a compromised address can never get ISSUER_ROLE again
+      ✔ rejects a zero date and a future date
+      ✔ is admin only, and emits an event
+    revocation reasons
+      ✔ accepts corrected, fraud, error, withdrawn (74ms)
+      ✔ rejects any other reason (revoke and revokeFromBatch), including 'issuer-compromised' and '' (83ms)
+
+  MultiSig
+    ✔ rejects bad owners at construction (zero address, duplicate)
+    ✔ one owner alone cannot run anything: propose counts as 1 approval, not enough
+    ✔ two different owners run the call at once, and emit the events
+    ✔ rejects the same owner approving twice (the proposer included)
+    ✔ rejects an outsider (propose, approve, cancelApproval) and a replaced owner
+    ✔ rejects an unknown proposal and a target that is not a contract
+    ✔ runs a proposal only once: a 3rd approval after execution is rejected
+    ✔ a failed call reverts with the ORIGINAL error and does not mark the proposal as executed
+    ✔ an owner can take back its approval before execution
+    replaceOwner
+      ✔ cannot be called directly, not even by an owner
+      ✔ needs 2 owners; the new owner works, the old one is out
+      ✔ refuses a zero address, an existing owner and a replaced address (38ms)
+
+  Applications
+    verifier app
+      ✔ builds its configuration from config/ and deployments/ (filter URL, registry, known issuer)
+      ✔ bundles the page for the browser (55ms)
+      ✔ answers VALID, REVOKED, UNKNOWN / INVALID like the scripts (107ms)
+      ✔ reports a network error as ERROR, never as invalid
+      ✔ refuses a node on another chain
+    issuer server
+      ✔ lists the networks and the owners whose key is on this machine
+      ✔ previews hashes and the root, and names duplicate files
+      ✔ issues a class with two owners, refuses wrong PDFs, serves the proofs (94ms)
+      ✔ issues and revokes one diploma (91ms)
+      ✔ refuses requests from another site, non-JSON posts and a foreign Host
+      ✔ refuses an owner without a key, bad file names and paths outside the proofs
+      ✔ reports an unreachable node as a network error (502)
+
+  frozen interfaces
+Nothing to compile
+    ✔ compiles, with ICertificateRegistry available
+    ✔ example.json proof verifies against its root
+
+  Merkle tooling, issuance and verification (version 3)
+    ✔ a network error is an error, never Unknown or Invalid (73ms)
+    merkle/lib.js
+      ✔ merkle/abi.js matches the compiled contracts (same selectors)
+      ✔ hashes a file with SHA-256, as bytes32
+      ✔ rejects an empty list
+      ✔ rejects duplicate hashes and names the files that are the same
+      ✔ writes proofs in exactly the format of samples/proofs/example.json
+    batch of the 12 diplomas
+      ✔ issues them as batch 1 and writes one proof per diploma
+      ✔ all 12 diplomas are Valid with their proofs (75ms)
+      ✔ a modified PDF is rejected
+      ✔ a modified proof is rejected
+      ✔ another student's proof is rejected
+      ✔ a wrong chainId is rejected before any call
+      ✔ a wrong contract address is rejected before any call
+      ✔ an issuer that is not a known issuer is rejected before any call
+      ✔ never trusts the root written in the proof file
+      ✔ an unknown batch id gives Unknown
+      ✔ a revoked batch diploma reads Revoked with its reason; the other 11 stay Valid (80ms)
+    one diploma issued individually
+      ✔ is Valid with verify(issuer, hash), Unknown for another issuer, Revoked after revoke (86ms)
+    two owners, and checks before anything is sent
+      ✔ one approval alone issues nothing
+      ✔ an account that is not an owner cannot propose
+      ✔ the proposer cannot approve its own proposal
+      ✔ refuses to approve a batch whose PDFs give another root
+      ✔ refuses to approve a single proposal for another PDF
+      ✔ a call that would fail (AlreadyIssued) is stopped before any proposal
+      ✔ an invalid reason is refused by the script, and by the contract
+      ✔ the registry error comes back through the multisig and is explained (58ms)
+    files on disk
+      ✔ saves the tree before sending, even if the proposal then fails
+      ✔ never overwrites an existing proof
+      ✔ rebuilds the proofs of an executed batch from the PDFs (--proofs-for)
+
+
+  103 passing (2s)
+
+---------------------------|----------|----------|----------|----------|----------------|
+File                       |  % Stmts | % Branch |  % Funcs |  % Lines |Uncovered Lines |
+---------------------------|----------|----------|----------|----------|----------------|
+ contracts/                |      100 |    97.87 |      100 |      100 |                |
+  CertificateRegistry.sol  |      100 |    97.92 |      100 |      100 |                |
+  ICertificateRegistry.sol |      100 |      100 |      100 |      100 |                |
+  MultiSig.sol             |      100 |    97.83 |      100 |      100 |                |
+---------------------------|----------|----------|----------|----------|----------------|
+All files                  |      100 |    97.87 |      100 |      100 |                |
+---------------------------|----------|----------|----------|----------|----------------|
+
+> Istanbul reports written to ./coverage/ and ./coverage.json
