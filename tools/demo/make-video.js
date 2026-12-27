@@ -111,15 +111,17 @@ const vf = [
   "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=white",
   "format=yuv420p",
 ].join(",");
-const inputs = ["-f", "concat", "-safe", "0", "-i", list];
-for (const c of clips) inputs.push("-i", c.file);
-const args = ["-y", "-loglevel", "error", ...inputs];
-const delays = clips.map((c, i) => `[${i + 1}:a]atrim=start=${c.lead.toFixed(3)}:duration=${c.len.toFixed(3)},asetpts=PTS-STARTPTS,adelay=${Math.round(videoTime(c.from) * 1000)}:all=1[a${i}]`).join(";");
-const mix = `${clips.map((_, i) => `[a${i}]`).join("")}amix=inputs=${clips.length}:normalize=0:dropout_transition=0,apad=whole_dur=${T},aresample=48000,pan=stereo|c0=c0|c1=c0[aout]`;
-args.push("-filter_complex", `[0:v]${vf}[vout];${delays};${mix}`, "-map", "[vout]", "-map", "[aout]",
+// The sound is mixed to a plain WAV first, then encoded with the picture: encoding the mix directly gave
+// the AAC encoder irregular chunks, and it wrote thousands of 1-sample packets that stall the Windows player.
+const mixed = path.join(dir, "mix.wav");
+const delays = clips.map((c, i) => `[${i}:a]atrim=start=${c.lead.toFixed(3)}:duration=${c.len.toFixed(3)},asetpts=PTS-STARTPTS,aresample=48000,adelay=${Math.round(videoTime(c.from) * 1000)}:all=1[a${i}]`).join(";");
+const mix = `${clips.map((_, i) => `[a${i}]`).join("")}amix=inputs=${clips.length}:normalize=0:dropout_transition=0,apad=whole_dur=${T},pan=stereo|c0=c0|c1=c0[aout]`;
+execFileSync(ffmpeg, ["-nostdin", "-y", "-loglevel", "error", ...clips.flatMap((c) => ["-i", c.file]),
+  "-filter_complex", `${delays};${mix}`, "-map", "[aout]", "-t", T, "-c:a", "pcm_s16le", "-ar", "48000", mixed], { stdio: "inherit" });
+execFileSync(ffmpeg, ["-nostdin", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", list, "-i", mixed,
+  "-filter_complex", `[0:v]${vf}[vout]`, "-map", "[vout]", "-map", "1:a",
   "-t", T, "-r", String(FPS), "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-g", String(FPS * 2), "-keyint_min", String(FPS * 2),
-  "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-movflags", "+faststart", video);
-execFileSync(ffmpeg, args, { stdio: "inherit" });
+  "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-movflags", "+faststart", video], { stdio: "inherit" });
 
 // Check: the picture and the sound must both last the whole video (a filter that drops frames would end
 // the picture early, and a player would seem to hang there).
@@ -130,6 +132,11 @@ function trackEnd(stream) {
   const last = rows[rows.length - 1];
   return (+last[2] + +last[3]) / +tb[1];
 }
+// ...and the sound must come in regular packets of 1024 samples (only the last one may be shorter).
+const audioRows = execFileSync(ffmpeg, ["-nostdin", "-v", "error", "-i", video, "-map", "0:a", "-c", "copy", "-f", "framecrc", "-"], { maxBuffer: 1 << 28 })
+  .toString().split("\n").filter((l) => /^\s*\d+,/.test(l)).map((l) => +l.split(",")[3]);
+const odd = audioRows.slice(0, -1).filter((d) => d !== 1024).length;
+if (odd) throw new Error(`the audio track has ${odd} packets that are not 1024 samples long`);
 const ends = { video: trackEnd("0:v"), audio: trackEnd("0:a") };
 for (const [k, e] of Object.entries(ends)) {
   if (Math.abs(e - +T) > 0.2) throw new Error(`the ${k} track ends at ${e.toFixed(2)} s, the video should last ${T} s`);
